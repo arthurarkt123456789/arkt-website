@@ -72,3 +72,25 @@
   to = "https://www.lameulerieracletteclub.com/:splat"
   status = 301
   force = true
+
+# Proposition de refonte Hyper Copy : jamais indexée
+[[headers]]
+  for = "/hypercopy/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+[[redirects]]
+  from = "/hypeecopy/*"
+  to = "/hypercopy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/hypeecopy"
+  to = "/hypercopy/"
+  status = 301
+  force = true
