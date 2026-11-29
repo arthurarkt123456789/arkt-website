@@ -278,7 +278,28 @@ export function bookingEmailHtml(b, { cancelUrl, logoSrc } = {}) {
       ["Référence", esc(b.id.slice(0, 8).toUpperCase())],
     ],
     buttons: [{ label: "Ajouter à mon agenda", url: calendarUrl(b), primary: true }, { label: "Itinéraire", url: MAPS_URL }],
-    blocks: [INFOS_BLOCK, MENU_BLOCK, ...(cancelUrl ? [`<p style="margin:0;color:#555;font-size:13px;line-height:1.5">Un empêchement ? Annulation gratuite jusqu'à 48 h avant le service, remboursement intégral : <a href="${cancelUrl}" style="color:#0000FF">annuler ma réservation</a>.</p>`] : [])],
+    blocks: [INFOS_BLOCK, MENU_BLOCK, ...(cancelUrl ? [`<p style="margin:0;color:#555;font-size:13px;line-height:1.5">Un empêchement ? Annulation gratuite jusqu'à ${CONFIG.CANCEL_HOURS} h avant le service, remboursement intégral : <a href="${cancelUrl}" style="color:#0000FF">annuler ma réservation</a>.</p>`] : [])],
+  });
+}
+
+// Mail après modification par le restaurant (changement de créneau ou réduction du nombre de places)
+export function updateEmailHtml(b, { refundCents = 0, removed = 0, moved = false, cancelUrl, logoSrc } = {}) {
+  const lead = moved
+    ? `À votre demande, votre table est déplacée au <strong>${esc(fmtDate(b.date))} à ${esc(svcLabel(b))}</strong>. Voici le récapitulatif à jour.`
+    : `À votre demande, votre réservation passe à <strong>${b.seats} place${b.seats > 1 ? "s" : ""}</strong>${removed ? ` (${removed} de moins)` : ""}. Voici le récapitulatif à jour.`;
+  return emailLayout({
+    logoSrc, kicker: "Réservation modifiée", title: moved ? "Nouveau créneau" : "Réservation mise à jour",
+    lead,
+    rows: [
+      ["Date", `${esc(fmtDate(b.date))} à <strong>${esc(svcLabel(b))}</strong>`],
+      ["Forfaits", `${esc(tickets(b))} · ${b.seats} place${b.seats > 1 ? "s" : ""}`],
+      ["Bulle", bubbleLine(b)],
+      ["Au nom de", esc(b.name)],
+      ...(refundCents > 0 ? [["Remboursement", `<strong>${eur(refundCents)}</strong>, visible sur votre compte sous 5 à 10 jours ouvrés`]] : []),
+      ["Référence", esc(b.id.slice(0, 8).toUpperCase())],
+    ],
+    buttons: [{ label: "Ajouter à mon agenda", url: calendarUrl(b), primary: true }, { label: "Itinéraire", url: MAPS_URL }],
+    blocks: [INFOS_BLOCK, ...(cancelUrl ? [`<p style="margin:0;color:#555;font-size:13px;line-height:1.5">Un empêchement ? Annulation gratuite jusqu'à ${CONFIG.CANCEL_HOURS} h avant le service : <a href="${cancelUrl}" style="color:#0000FF">annuler ma réservation</a>.</p>`] : [])],
   });
 }
 

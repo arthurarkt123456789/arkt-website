@@ -99,7 +99,7 @@
     <input type="date" id="date" min="2026-11-27" max="2026-12-24" />
     <button class="ghost" style="color:#fff;border-color:#fff" id="next">▶</button>
     <button class="primary" id="today">Aujourd'hui</button>
-    <form id="searchForm" style="display:flex;gap:4px;margin:0"><input type="search" id="searchQ" placeholder="Nom, email ou tél." minlength="2" required style="width:170px" /><button type="submit">Chercher</button></form>
+    <form id="searchForm" style="display:flex;gap:4px;margin:0"><input type="search" id="searchQ" placeholder="Nom, email ou tél." minlength="2" required style="width:170px;color:#111;background:#fff;-webkit-text-fill-color:#111" /><button type="submit">Chercher</button></form>
     <button id="manualBtn">Résas manuelles</button>
     <button id="export">Export CSV</button>
     <a href="/finance/" style="color:#fff;font-weight:800;text-decoration:none;font-size:.85rem">Finance →</a>
@@ -193,6 +193,16 @@
       <div class="acts-row"><button class="blue" type="submit">Bloquer les places et générer le lien</button></div>
     </form>
   </div>
+  <div id="reduceBox" style="margin-top:14px;padding:12px;border:2px dashed var(--ink);border-radius:14px">
+    <b style="font-size:.9rem">Retirer des participants</b>
+    <p id="reduceInfo" style="font-size:.78rem;font-weight:600;color:#333;margin:4px 0 8px"></p>
+    <form class="f" method="dialog" id="formReduce">
+      <div class="row2"><div><label>Adultes en moins</label><input name="adults" type="number" min="0" max="9" value="1" /></div><div><label>Enfants en moins</label><input name="kids" type="number" min="0" max="9" value="0" /></div></div>
+      <div><label>Montant à rembourser (€)</label><input name="refund" type="number" step="0.01" min="0" /></div>
+      <label style="display:flex;gap:8px;align-items:center;text-transform:none;font-size:.85rem"><input type="checkbox" name="sendEmail" style="width:auto" checked /> <span>Envoyer le récapitulatif mis à jour au client</span></label>
+      <div class="acts-row"><button class="danger" type="submit">Retirer et rembourser</button></div>
+    </form>
+  </div>
 </dialog>
 
 <dialog id="dlgInvoice">
@@ -265,9 +275,14 @@
 </dialog>
 
 <dialog id="dlgMove">
-  <h3>Déplacer vers une autre bulle</h3>
+  <h3>Changer de créneau ou de bulle</h3>
   <p id="moveInfo" style="font-weight:600;margin-bottom:12px"></p>
-  <div class="f"><label>Bulle</label><select id="moveBubble"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+  <div class="f">
+    <div class="row2"><div><label>Date</label><input type="date" id="moveDate" min="2026-11-27" max="2026-12-24" /></div><div><label>Service</label><select id="moveService"><option value="12:00">12h00</option><option value="14:00">14h00</option><option value="19:00">19h00</option><option value="21:00">21h00</option></select></div></div>
+    <label>Bulle</label><select id="moveBubble"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+    <p id="moveFree" style="font-size:.78rem;font-weight:600;color:#333;margin:6px 0 0"></p>
+    <label style="display:flex;gap:8px;align-items:center;text-transform:none;font-size:.85rem;margin-top:8px"><input type="checkbox" id="moveMail" style="width:auto" checked /> <span>Prévenir le client par email si la date ou l'heure change</span></label>
+  </div>
   <div class="acts-row"><button class="ghost" onclick="dlgMove.close()">Retour</button><button class="primary" id="moveGo">Déplacer</button></div>
 </dialog>
 
@@ -416,7 +431,7 @@
         <td>${b.email ? `<a href="mailto:${esc(b.email)}">${esc(b.email)}</a><br>` : ''}${b.phone ? `<a href="tel:${esc(b.phone)}">${esc(b.phone)}</a>` : ''}</td>
         <td>${tickets}<br><small>${(b.amount_cents / 100).toLocaleString('fr-FR')} €</small></td><td style="max-width:220px">${esc(b.notes || '')}</td>
         <td><span class="pill ${b.status}">${b.status === 'hold' ? (b.source === 'admin' ? 'Attente paiement' : 'En cours') : ({ paid: 'Payé', manual: 'Manuel', cancelled: 'Annulé', expired: 'Expiré' }[b.status] || b.status)}</span>${b.status === 'hold' && b.expires_at ? `<br><small>jusqu'au ${new Date(b.expires_at).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</small>` : ''}${b.refund_id ? '<br><small>remboursé</small>' : ''}</td>
-        <td style="white-space:nowrap">${b.status === 'hold' && b.source === 'admin' ? `<button class="primary" style="font-size:.72rem;padding:4px 8px;box-shadow:none" data-link="${b.id}">Lien</button> <button style="font-size:.72rem;padding:4px 8px;box-shadow:none" data-extend="${b.id}">+24 h</button> <button class="blue" style="font-size:.72rem;padding:4px 8px;box-shadow:none" data-tomanual="${b.id}" title="Le client paie hors ligne (virement, facture) : la résa devient manuelle, sans lien de paiement">→ Manuelle</button> ` : ''}${b.status !== 'cancelled' ? `<button style="font-size:.72rem;padding:4px 8px;box-shadow:none" data-edit="${b.id}">Modifier</button> <button style="font-size:.72rem;padding:4px 8px;box-shadow:none" data-resend="${b.id}" title="Renvoyer au client le mail de confirmation (ou le lien de paiement)">Mail</button> ${b.group_id ? '' : `<button style="font-size:.72rem;padding:4px 8px;box-shadow:none" data-move="${b.id}">Bulle</button> `}<button class="danger" style="font-size:.72rem;padding:4px 8px;box-shadow:none" data-cancel="${b.id}">Annuler</button>` : ''}</td>`;
+        <td style="white-space:nowrap">${b.status === 'hold' && b.source === 'admin' ? `<button class="primary" style="font-size:.72rem;padding:4px 8px;box-shadow:none" data-link="${b.id}">Lien</button> <button style="font-size:.72rem;padding:4px 8px;box-shadow:none" data-extend="${b.id}">+24 h</button> <button class="blue" style="font-size:.72rem;padding:4px 8px;box-shadow:none" data-tomanual="${b.id}" title="Le client paie hors ligne (virement, facture) : la résa devient manuelle, sans lien de paiement">→ Manuelle</button> ` : ''}${b.status !== 'cancelled' ? `<button style="font-size:.72rem;padding:4px 8px;box-shadow:none" data-edit="${b.id}">Modifier</button> <button style="font-size:.72rem;padding:4px 8px;box-shadow:none" data-resend="${b.id}" title="Renvoyer au client le mail de confirmation (ou le lien de paiement)">Mail</button> ${b.group_id ? '' : `<button style="font-size:.72rem;padding:4px 8px;box-shadow:none" data-move="${b.id}">Créneau</button> `}<button class="danger" style="font-size:.72rem;padding:4px 8px;box-shadow:none" data-cancel="${b.id}">Annuler</button>` : ''}</td>`;
       tb.appendChild(tr);
     });
     tb.querySelectorAll('[data-cancel]').forEach((b) => b.addEventListener('click', () => openCancel(b.dataset.cancel)));
@@ -488,6 +503,13 @@
     $('editInfo').textContent = `${fmtLong(b.date)} · ${b.group_id ? b.groupLabel + ' · privatisation' : b.service.replace(':', 'h') + ' · bulle ' + b.bubble} · ${b.seats} place(s)`;
     const canAdd = !b.group_id && (b.status === 'paid' || b.status === 'manual');
     $('addSeatsBox').classList.toggle('hidden', !canAdd);
+    $('reduceBox').classList.toggle('hidden', !canAdd || b.seats < 2);
+    if (canAdd && b.seats >= 2) {
+      const fr = $('formReduce'); fr.reset(); delete fr.refund.dataset.touched; fr.dataset.id = b.id; fr.adults.max = b.adults; fr.kids.max = b.kids;
+      const perSeat = b.amount_cents / b.seats / 100;
+      $('reduceInfo').textContent = `${b.adults} adulte(s), ${b.kids} enfant(s) · réglé ${(b.amount_cents / 100).toFixed(2)} € (${perSeat.toFixed(2)} € par place). ${b.status === 'paid' ? 'Le remboursement part sur la carte du client via Stripe.' : 'Résa manuelle : le remboursement reste à faire de ton côté.'} Pour tout retirer, utilise Annuler.`;
+      syncReduce();
+    }
     if (canAdd) {
       const fam = day.bookings.filter((x) => (x.id === b.id || x.parent_id === b.id) && x.status !== 'cancelled' && x.status !== 'expired').reduce((n, x) => n + x.seats, 0);
       const others = day.bookings.filter((x) => x.service === b.service && x.bubble === b.bubble && x.id !== b.id && x.parent_id !== b.id && x.status !== 'cancelled' && x.status !== 'expired').reduce((n, x) => n + x.seats, 0);
@@ -515,6 +537,18 @@
       });
       tb.querySelectorAll('[data-open]').forEach((btn) => btn.addEventListener('click', () => { $('dlgSearch').close(); load(btn.dataset.open); }));
     } catch (err) { $('searchBody').innerHTML = `<tr><td colspan="7">${esc(err.message)}</td></tr>`; }
+  });
+  const syncReduce = () => { const fr = $('formReduce'); if (!fr.refund.dataset.touched) fr.refund.value = ((Number(fr.adults.value) || 0) * 36 + (Number(fr.kids.value) || 0) * 24).toFixed(2); };
+  $('formReduce').addEventListener('input', (e) => { if (e.target.name === 'refund') e.target.dataset.touched = '1'; else syncReduce(); });
+  $('formReduce').addEventListener('submit', async (e) => {
+    e.preventDefault(); const fr = e.target;
+    const n = (Number(fr.adults.value) || 0) + (Number(fr.kids.value) || 0);
+    if (!confirm(`Retirer ${n} place(s) et rembourser ${Number(fr.refund.value || 0).toFixed(2)} € ?`)) return;
+    try {
+      const r = await api('POST', { action: 'reduce', id: fr.dataset.id, adults: Number(fr.adults.value), kids: Number(fr.kids.value), refundCents: Math.round(Number(fr.refund.value || 0) * 100), sendEmail: fr.sendEmail.checked });
+      $('dlgEdit').close(); load(current); loadOverview(); loadStats();
+      toast(r.refundId ? `Réduite à ${r.booking.seats} place(s), ${(r.refundCents / 100).toFixed(2)} € remboursés` : r.manualRefund ? `Réduite à ${r.booking.seats} place(s). ${(r.refundCents / 100).toFixed(2)} € à rembourser manuellement` : `Réduite à ${r.booking.seats} place(s)`);
+    } catch (err) { toast(err.message, true); }
   });
   $('formAddSeats').addEventListener('submit', async (e) => {
     e.preventDefault(); const fa = e.target;
@@ -638,12 +672,25 @@
   let moveId = null;
   function openMove(id) {
     const b = day.bookings.find((x) => x.id === id); moveId = id;
-    $('moveInfo').textContent = `${b.name} · ${b.service.replace(':', 'h')} · actuellement bulle ${b.bubble} · ${b.seats} place(s)`;
-    $('moveBubble').value = String(b.bubble); $('dlgMove').showModal();
+    const fam = day.bookings.filter((x) => (x.id === b.id || x.parent_id === b.id) && x.status !== 'cancelled' && x.status !== 'expired').reduce((n, x) => n + x.seats, 0);
+    $('moveInfo').textContent = `${b.name} · actuellement ${fmtLong(b.date)} ${b.service.replace(':', 'h')} bulle ${b.bubble} · ${fam} place(s)${fam !== b.seats ? ' compléments inclus' : ''}`;
+    $('moveDate').value = b.date; $('moveService').value = b.service; $('moveBubble').value = String(b.bubble); $('moveFree').textContent = '';
+    checkMoveTarget(); $('dlgMove').showModal();
   }
+  async function checkMoveTarget() {
+    const d = $('moveDate').value, sv = $('moveService').value, bu = Number($('moveBubble').value);
+    try {
+      const r = d === current ? day : await api('GET', null, { action: 'day', date: d });
+      const slot = (r.slots || []).find((x) => x.service === sv && Number(x.bubble) === bu);
+      $('moveFree').textContent = !slot ? 'Créneau inconnu' : slot.status !== 'open' ? 'Créneau fermé' : `Bulle ${bu} le ${fmtLong(d)} ${sv.replace(':', 'h')} : ${Math.max(0, slot.free)} place(s) libre(s)`;
+    } catch { $('moveFree').textContent = ''; }
+  }
+  ['moveDate', 'moveService', 'moveBubble'].forEach((i) => $(i).addEventListener('change', checkMoveTarget));
   $('moveGo').addEventListener('click', async () => {
-    try { await api('POST', { action: 'move', id: moveId, bubble: Number($('moveBubble').value) }); $('dlgMove').close(); toast('Déplacée'); load(current); }
-    catch (e) { toast(e.message, true); }
+    try {
+      await api('POST', { action: 'move', id: moveId, date: $('moveDate').value, service: $('moveService').value, bubble: Number($('moveBubble').value), sendEmail: $('moveMail').checked });
+      $('dlgMove').close(); toast('Déplacée'); load($('moveDate').value); loadOverview();
+    } catch (e) { toast(e.message, true); }
   });
 
   if (key) { showApp(); boot(); }

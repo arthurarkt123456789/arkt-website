@@ -10,7 +10,7 @@
 // POST { action: 'move',    id, bubble }     -> déplace une résa vers une autre bulle du même service
 // POST { action: 'hold_service', date, services:[...], adults, kids, name, email, phone, notes, hours, amountCents?, sendEmail }
 //                                            -> privatise tous les services listés (5 bulles chacun), 1 lien de paiement
-import { CONFIG, json, checkAdmin, sbRpc, sbSelect, sbPatch, notifyConfirmation, sendEmail, fmtDate, hhmm, svcLabel, payUrlFor, holdEmailHtml, cancelEmailHtml, groupView, cancelBooking, isValidService, resendClientEmail } from "../lib/rc.mjs";
+import { CONFIG, json, checkAdmin, sbRpc, sbSelect, sbPatch, notifyConfirmation, sendEmail, fmtDate, hhmm, svcLabel, payUrlFor, holdEmailHtml, cancelEmailHtml, groupView, cancelBooking, isValidService, isValidDate, resendClientEmail, stripe, cancelUrlFor, updateEmailHtml } from "../lib/rc.mjs";
 import { pl, pennylaneEnabled, findOrCreateCustomer, invoiceBooking, getInvoice, sendInvoice, invoiceState } from "../lib/pennylane.mjs";
 
 /** Rafraîchit le statut Pennylane d'une résa manuelle ; passe « Encaissé » quand la facture est payée. */
@@ -343,18 +343,59 @@ export const handler = async (event) => {
         if (!b) return json(404, { error: "Introuvable" });
         if (b.group_id) return json(409, { error: "Une privatisation de service occupe toutes les bulles, rien à déplacer" });
         if (b.parent_id) return json(409, { error: "Déplace la réservation d'origine : ses compléments suivent" });
+        if (!["paid", "manual", "hold"].includes(b.status)) return json(409, { error: "Réservation annulée ou expirée" });
         const bubble = Number(d.bubble);
-        const usage = await sbSelect("rc_slot_usage", `date=eq.${b.date}&service=eq.${encodeURIComponent(b.service)}&bubble=eq.${bubble}&limit=1`);
+        const date = d.date && isValidDate(d.date) ? d.date : b.date;
+        const service = d.service && isValidService(d.service) ? d.service : b.service;
+        if (date === b.date && service === b.service && bubble === b.bubble) return json(400, { error: "Même créneau et même bulle" });
+        const usage = await sbSelect("rc_slot_usage", `date=eq.${date}&service=eq.${encodeURIComponent(service)}&bubble=eq.${bubble}&limit=1`);
         const target = usage[0];
         if (!target) return json(404, { error: "Bulle introuvable" });
+        if (target.status !== "open") return json(409, { error: "Ce créneau est fermé" });
         // La famille (origine + compléments actifs) se déplace ensemble
         const kids = await sbSelect("rc_bookings", `parent_id=eq.${b.id}&status=in.(paid,manual,hold)`);
         const family = [b, ...kids.filter((k) => k.status !== "hold" || new Date(k.expires_at) > new Date())];
         const seats = family.reduce((n, x) => n + x.seats, 0);
         if (seats >= CONFIG.PRIVATE_MIN ? target.used > 0 : target.free < seats) return json(409, { error: seats >= CONFIG.PRIVATE_MIN ? `Bulle ${bubble} déjà occupée, une privatisation exige une bulle vide` : `Bulle ${bubble} : ${target.free} place(s) libre(s), il en faut ${seats}` });
-        const upd = await sbPatch("rc_bookings", `id=eq.${b.id}`, { slot_id: target.slot_id, bubble });
-        if (kids.length) await sbPatch("rc_bookings", `parent_id=eq.${b.id}`, { slot_id: target.slot_id, bubble });
-        return json(200, { booking: upd[0] });
+        const patch = { slot_id: target.slot_id, date, service, bubble };
+        const upd = await sbPatch("rc_bookings", `id=eq.${b.id}`, patch);
+        if (kids.length) await sbPatch("rc_bookings", `parent_id=eq.${b.id}`, patch);
+        const moved = upd[0];
+        const changedSlot = date !== b.date || service !== b.service;
+        if (d.sendEmail && changedSlot && moved.email && (moved.status === "paid" || moved.status === "manual")) {
+          await sendEmail({ to: moved.email, subject: `Votre table est déplacée · Raclette Club ${fmtDate(moved.date)} à ${hhmm(moved.service)}`, html: updateEmailHtml({ ...moved, seats, adults: family.reduce((n, x) => n + x.adults, 0), kids: family.reduce((n, x) => n + x.kids, 0) }, { moved: true, cancelUrl: moved.status === "paid" ? cancelUrlFor(moved) : undefined }) });
+        }
+        return json(200, { booking: moved });
+      }
+
+      case "reduce": {
+        // Retire des places d'une résa payée ou manuelle, avec remboursement partiel Stripe si payée en ligne
+        const rows = await sbSelect("rc_bookings", `id=eq.${encodeURIComponent(d.id)}&limit=1`);
+        const b = rows[0];
+        if (!b) return json(404, { error: "Introuvable" });
+        if (b.group_id) return json(409, { error: "Une privatisation de service se modifie par annulation puis nouvelle résa" });
+        if (!["paid", "manual"].includes(b.status)) return json(409, { error: "Seule une réservation payée ou manuelle peut être réduite" });
+        const rmA = Number.parseInt(d.adults, 10) || 0, rmK = Number.parseInt(d.kids, 10) || 0;
+        if (rmA + rmK < 1) return json(400, { error: "Au moins une place à retirer" });
+        if (rmA > b.adults || rmK > b.kids) return json(400, { error: `Cette résa compte ${b.adults} adulte(s) et ${b.kids} enfant(s)` });
+        const adults = b.adults - rmA, kids = b.kids - rmK, seats = adults + kids;
+        if (seats < 1) return json(400, { error: "Pour tout retirer, annule la réservation" });
+        if (adults < 1) return json(400, { error: "Il faut au moins un adulte" });
+        const refund = Number.isInteger(d.refundCents) && d.refundCents >= 0 ? d.refundCents : rmA * CONFIG.ADULT_CENTS + rmK * CONFIG.KID_CENTS;
+        if (refund > b.amount_cents) return json(400, { error: `Remboursement supérieur au montant réglé (${(b.amount_cents / 100).toFixed(2)} €)` });
+        let refundId = null;
+        if (refund > 0 && b.status === "paid" && b.stripe_payment_intent && !b.refund_id) {
+          const r = await stripe("POST", "/refunds", { payment_intent: b.stripe_payment_intent, amount: refund }, `rc-reduce-${b.id}-${b.seats}-${seats}`);
+          refundId = r.id;
+        }
+        const stamp = new Date().toLocaleDateString("fr-FR", { timeZone: "Europe/Paris" });
+        const line = `Réduit de ${b.seats} à ${seats} place(s) le ${stamp}${refund > 0 ? ` · ${(refund / 100).toFixed(2)} € ${refundId ? "remboursé (Stripe " + refundId + ")" : "à rembourser manuellement"}` : ""}`;
+        const notes = [b.notes, line].filter(Boolean).join("\n").slice(0, 2000);
+        const exclusive = b.exclusive && seats >= CONFIG.PRIVATE_MIN; // en dessous de 8 la bulle redevient partageable
+        const upd = await sbPatch("rc_bookings", `id=eq.${b.id}`, { adults, kids, seats, amount_cents: b.amount_cents - refund, notes, exclusive });
+        const nb = upd[0];
+        if (d.sendEmail && nb.email) await sendEmail({ to: nb.email, subject: `Votre réservation est mise à jour · Raclette Club ${fmtDate(nb.date)} à ${hhmm(nb.service)}`, html: updateEmailHtml(nb, { refundCents: refundId || b.status === "manual" ? refund : 0, removed: rmA + rmK, cancelUrl: nb.status === "paid" ? cancelUrlFor(nb) : undefined }) });
+        return json(200, { booking: nb, refundId, refundCents: refund, manualRefund: refund > 0 && !refundId });
       }
 
       default:
