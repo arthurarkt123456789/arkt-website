@@ -50,7 +50,7 @@ p{font-size:28px;line-height:1.4;margin:0}
 .n{animation:count 1.4s ease-out both}
 @property --n{syntax:'<integer>';inherits:false;initial-value:0}
 @keyframes count{from{--n:0}}
-.source{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;opacity:.75}
+.source{position:absolute;left:128px;bottom:64px;width:1380px;font-size:24px;opacity:.75}
 /* bars */
 .bars{display:flex;align-items:flex-end;gap:48px;height:580px}
 .bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:16px}
@@ -154,13 +154,14 @@ ul{margin:0}
 <div id="stage">
 <section id="cover" class="blue" style="display:flex;flex-direction:column;justify-content:flex-end" data-transition="fade">
 <img src="img/cover50.jpg" alt="Driss et une vendeuse La Meulerie qui tiennent des plateaux de raclette devant la vitrine à fromages" style="position:absolute;left:1120px;top:0;width:800px;height:1080px;object-fit:cover">
-<p class="eyebrow rise d1">La Meulerie</p>
+<img class="rise d1" src="img/logo-blanc.png" alt="La Meulerie Marseille" style="width:520px;height:126px;margin-bottom:40px">
 <h1 class="rise d2" style="color:#F4EFE6;width:960px">Kick-off<br>annuel</h1>
 <p class="rise d3" style="font-family:'Poppins',Arial,sans-serif;font-weight:800;font-style:italic;font-size:44px;color:#F3E03B;text-transform:uppercase;margin-top:16px">Décembre 2026</p>
 <aside>Bienvenue. Un an après le dernier kick-off : on commence par un quiz, puis ce qu’on a fait, ce que disent les chiffres, ce qui arrive en 2027, et ce qu’on attend les uns des autres.</aside>
 </section>
 
 <section id="quizjoin" class="blue" style="display:flex;flex-direction:row;gap:96px;align-items:center">
+<img class="logo" src="img/logo-blanc.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
 <div class="col" style="flex:1;gap:28px">
 <p class="eyebrow rise d1">Le quiz cheese · 6 questions</p>
 <h2 class="rise d2" style="font-size:96px">Sortez vos téléphones</h2>
@@ -173,11 +174,13 @@ ul{margin:0}
 <aside>Laisser tout le monde se connecter. Flèche droite : lancer la question 1.</aside>
 </section>
 <section id="quizlive" class="yellow">
+<img class="logo" src="img/logo-bleu.png" alt="La Meulerie Marseille" style="position:absolute;left:64px;bottom:44px;width:220px;height:53px;z-index:2">
 <div id="qz"></div>
 <aside>Les questions passent en révélation dès que tout le monde a répondu (ou après 30 s). Flèche droite : question suivante. Après la 6e : classement final, puis flèche droite pour continuer la présentation.</aside>
 </section>
 
 <section id="rewind" class="lav">
+<img class="logo" src="img/logo-bleu.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
 <p class="eyebrow rise d1">Rewind · Kick-off décembre 2025</p>
 <h2 class="rise d2" style="margin:12px 0 48px">Il y a un an, on s’était dit…</h2>
 <div class="row">
@@ -207,6 +210,7 @@ ul{margin:0}
 </section>
 
 <section id="chiffres" class="blue" style="padding:128px 128px 160px">
+<img class="logo" src="img/logo-blanc.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
 <p class="eyebrow rise d1">Exercice 2025–2026 · 1er oct. → 30 sept.</p>
 <h2 class="rise d2" style="margin:12px 0 56px">+18 % en un an</h2>
 <div class="kpis">
@@ -222,6 +226,7 @@ ul{margin:0}
 </section>
 
 <section id="magasins" style="padding:128px 128px 160px">
+<img class="logo" src="img/logo-bleu.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
 <p class="eyebrow rise d1">CA HT par boutique · exercice 2025–2026</p>
 <h2 class="rise d2" style="margin:12px 0 24px;font-size:60px">Deux qui grimpent, une solide, une qui décolle</h2>
 <div class="bars" style="height:570px">
@@ -235,6 +240,7 @@ ul{margin:0}
 </section>
 
 <section id="pluie" class="blue" style="background:#10104A;padding:128px 128px 160px">
+<img class="logo" src="img/logo-blanc.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
 <p class="eyebrow rise d1">Début d’exercice · oct. → nov. 2026</p>
 <p class="big rise d2" style="font-size:56px;line-height:1.15;margin:16px 0 12px;color:#F4EFE6">« La vie, ce n’est pas d’attendre que l’orage passe, c’est d’apprendre à <span style="color:#F3E03B">danser sous la pluie</span>. »</p>
 <p class="rise d2" style="font-size:24px;color:#DCDDF7;margin-bottom:28px">Vivian Greene, souvent attribuée à Sénèque</p>
@@ -249,6 +255,7 @@ ul{margin:0}
 </section>
 
 <section id="panier" class="yellow" style="padding:128px 128px 160px">
+<img class="logo" src="img/logo-bleu.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
 <p class="eyebrow rise d1">Le levier qu’on contrôle</p>
 <h2 class="rise d2" style="margin:12px 0 48px">Chaque ticket compte</h2>
 <div class="row" style="gap:40px;align-items:stretch">
@@ -270,6 +277,7 @@ ul{margin:0}
 </section>
 
 <section id="recap">
+<img class="logo" src="img/logo-bleu.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
 <p class="eyebrow rise d1">2026 · Le recap</p>
 <h2 class="rise d2" style="margin:12px 0 48px">Ce qu’on a fait ensemble</h2>
 <div class="grid3">
@@ -284,6 +292,7 @@ ul{margin:0}
 </section>
 
 <section id="raclette" class="lav" style="display:flex;flex-direction:row;gap:72px;align-items:center">
+<img class="logo" src="img/logo-bleu.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
 <div class="col" style="flex:1;gap:28px">
 <p class="eyebrow rise d1">Raclette Club · Terrasses du Port · saison 2</p>
 <h2 class="rise d2">Ça fond déjà fort</h2>
@@ -299,6 +308,7 @@ ul{margin:0}
 </section>
 
 <section id="collabs" class="blue collabs" style="display:flex;flex-direction:row;gap:56px;align-items:center">
+<img class="logo" src="img/logo-blanc.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
 <div class="col" style="flex:1;gap:28px">
 <p class="eyebrow rise d1">2026 · Les collabs</p>
 <h2 class="rise d2" style="font-size:72px">La Meulerie joue avec les grands</h2>
@@ -315,6 +325,7 @@ ul{margin:0}
 </section>
 
 <section id="recap2" class="lav" style="display:flex;flex-direction:row;gap:72px;align-items:center">
+<img class="logo" src="img/logo-bleu.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
 <div class="col" style="flex:1;gap:28px">
 <p class="eyebrow rise d1">2026 · En coulisses</p>
 <h2 class="rise d2">On a construit la machine</h2>
@@ -330,6 +341,7 @@ ul{margin:0}
 </section>
 
 <section id="avenir" class="blue" style="background:#10104A;display:flex;flex-direction:row;gap:72px;align-items:center">
+<img class="logo" src="img/logo-blanc.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
 <img class="photo pop d2" src="img/scooter60.jpg" alt="Un plateau de raclette La Meulerie sur un scooter jaune" style="width:520px;height:780px;transform:rotate(-2deg)">
 <div class="col" style="flex:1;gap:28px">
 <p class="eyebrow rise d1">2027 · La suite</p>
@@ -345,6 +357,7 @@ ul{margin:0}
 </section>
 
 <section id="esprit">
+<img class="logo" src="img/logo-bleu.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
 <p class="eyebrow rise d1">L’esprit cheese</p>
 <h2 class="rise d2" style="margin:12px 0 48px">Ce qu’on attend les uns des autres</h2>
 <div class="letters" style="grid-template-columns:repeat(6,1fr);gap:20px">
@@ -359,6 +372,7 @@ ul{margin:0}
 </section>
 
 <section id="sacha" class="lav" style="display:flex;flex-direction:row;gap:64px;align-items:center">
+<img class="logo" src="img/logo-bleu.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
 <div class="col" style="flex:1;gap:24px">
 <p class="eyebrow rise d1">La parole à Sacha</p>
 <h2 class="rise d2">1 an au bureau</h2>
@@ -377,6 +391,7 @@ ul{margin:0}
 </section>
 
 <section id="awards" class="yellow">
+<img class="logo" src="img/logo-bleu.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
 <p class="eyebrow rise d1">Play hard</p>
 <h2 class="rise d2" style="margin:12px 0 48px">Les Cheese Awards 2026 🏆</h2>
 <div class="grid3" style="grid-template-columns:repeat(5,1fr);gap:20px">
@@ -394,6 +409,7 @@ ul{margin:0}
 <p class="eyebrow rise d1">Work hard · Play hard</p>
 <h1 class="rise d2" style="color:#F4EFE6;width:960px">Merci<br>à tous !</h1>
 <p class="rise d3" style="font-family:'Poppins',Arial,sans-serif;font-weight:800;font-style:italic;font-size:44px;color:#F3E03B;text-transform:uppercase;margin-top:16px;width:960px">On fait fondre 2027 ensemble</p>
+<img class="logo" src="img/logo-blanc.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
 <aside>Fin. Place à la fête.</aside>
 </section>
 
