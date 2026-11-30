@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1717E0">
+<title>Le quiz cheese · La Meulerie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,700;0,800;1,800;1,900&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--blue:#1717E0;--yellow:#F3E03B;--cream:#F4EFE6;--ink:#10104A}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--blue);color:var(--cream);font-family:'DM Sans',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+main{min-height:100dvh;padding:28px 22px 36px;display:flex;flex-direction:column;gap:18px;max-width:560px;margin:0 auto}
+.brand{font-family:'Poppins',sans-serif;font-weight:800;letter-spacing:3px;text-transform:uppercase;font-size:13px;color:var(--yellow)}
+h1{font-family:'Poppins',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:38px;line-height:1.02;margin:0}
+h2{font-family:'Poppins',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:26px;line-height:1.1;margin:0}
+p{margin:0;font-size:18px;line-height:1.4}
+input{width:100%;font:700 22px 'DM Sans',sans-serif;padding:18px 20px;border-radius:18px;border:0;background:var(--cream);color:var(--ink)}
+button{font-family:'Poppins',sans-serif;font-weight:800;border:0;border-radius:20px;cursor:pointer}
+.cta{width:100%;font-size:20px;padding:18px;background:var(--yellow);color:var(--ink);text-transform:uppercase}
+.cta:disabled{opacity:.5}
+.opts{display:grid;gap:14px;margin-top:6px}
+.opt{display:flex;align-items:center;gap:16px;text-align:left;padding:20px;font-size:21px;background:var(--cream);color:var(--ink);min-height:78px}
+.opt b{font-style:italic;font-weight:900;font-size:26px;color:var(--blue);width:28px}
+.opt.sel{background:var(--yellow)}
+.opt:disabled{opacity:.55}.opt.sel:disabled{opacity:1}
+.card{background:rgba(244,239,230,.1);border:1px solid rgba(244,239,230,.25);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.big{font-family:'Poppins',sans-serif;font-style:italic;font-weight:900;font-size:56px;line-height:1;color:var(--yellow)}
+.good{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.good .big{color:var(--blue)}
+.timer{height:8px;border-radius:9px;background:rgba(244,239,230,.2);overflow:hidden}.timer div{height:100%;background:var(--yellow)}
+.muted{color:#C9CCF5;font-size:15px}
+.err{color:var(--yellow);font-weight:700}
+</style>
+</head>
+<body>
+<main id="app"><p class="brand">La Meulerie · Le quiz cheese</p><p>Chargement…</p></main>
+<script>
+(() => {
+  const API = '/api/seminaire';
+  const app = document.getElementById('app');
+  let me = JSON.parse(localStorage.getItem('lm-quiz') || 'null');
+  let st = null, offset = 0, myAnswer = {}, sending = false, lastKey = '', err = '';
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const head = '<p class="brand">La Meulerie · Le quiz cheese</p>';
+
+  async function poll() {
+    try {
+      const r = await fetch(API, { cache: 'no-store' }); st = await r.json(); offset = st.now - Date.now();
+      if (me && me.game !== st.game) { me = null; myAnswer = {}; localStorage.removeItem('lm-quiz'); }
+      if (me) { const saved = JSON.parse(localStorage.getItem('lm-ans-' + st.game) || '{}'); myAnswer = saved; }
+      render();
+    } catch (e) {}
+  }
+
+  function render(force) {
+    if (!st) return;
+    const key = [me && me.pid, st.game, st.phase, st.q, JSON.stringify(myAnswer[st.q] ?? null), err].join('|');
+    if (key === lastKey && !force) { tick(); return; }
+    lastKey = key;
+    if (!me) {
+      app.innerHTML = `${head}<h1>Entre ton prénom</h1><p>Réponds vite : la rapidité rapporte des points.</p>
+        <input id="nm" maxlength="24" autocomplete="given-name" placeholder="Ton prénom">
+        <button class="cta" id="go">C’est parti</button>${err ? `<p class="err">${esc(err)}</p>` : ''}`;
+      const nm = document.getElementById('nm'); nm.focus();
+      const go = async () => {
+        const name = nm.value.trim(); if (!name || sending) return; sending = true;
+        try {
+          const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ op: 'join', name }) });
+          const j = await r.json(); if (!r.ok) throw new Error(j.error);
+          me = j; localStorage.setItem('lm-quiz', JSON.stringify(me)); err = '';
+        } catch (e) { err = e.message || 'Erreur, réessaie'; }
+        sending = false; render(true);
+      };
+      document.getElementById('go').onclick = go; nm.onkeydown = e => { if (e.key === 'Enter') go(); };
+      return;
+    }
+    const mine = st.scores && st.scores[me.pid];
+    const lb = st.leaderboard || [];
+    const rank = lb.findIndex(p => p.pid === me.pid) + 1;
+    if (st.phase === 'lobby') {
+      app.innerHTML = `${head}<h1>Bienvenue ${esc(me.name)} !</h1><div class="card"><p>Tu es dans la partie. Regarde l’écran : la première question arrive.</p></div>`;
+    } else if (st.phase === 'question') {
+      const Q = st.question, a = myAnswer[st.q];
+      app.innerHTML = `${head}<p class="muted">Question ${Q.index + 1} / ${Q.total}</p><h2>${esc(Q.text)}</h2>
+        <div class="timer"><div id="tb"></div></div>
+        <div class="opts">${Q.options.map((o, i) => `<button class="opt ${a === i ? 'sel' : ''}" data-i="${i}" ${a !== undefined ? 'disabled' : ''}><b>${'ABCD'[i]}</b><span>${esc(o)}</span></button>`).join('')}</div>
+        ${a !== undefined ? '<div class="card"><p><b>Réponse enregistrée.</b> Résultat sur l’écran dans un instant.</p></div>' : ''}${err ? `<p class="err">${esc(err)}</p>` : ''}`;
+      app.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(Number(b.dataset.i)));
+      tick();
+    } else if (st.phase === 'reveal') {
+      const rv = st.reveal, a = myAnswer[st.q], ok = a === rv.correct;
+      const pts = mine ? mine.last : 0;
+      app.innerHTML = `${head}<div class="card ${ok ? 'good' : ''}"><p class="big">${ok ? '+' + pts : a === undefined ? 'Trop tard' : 'Raté'}</p>
+        <p>${ok ? 'Bonne réponse !' : 'La bonne réponse : <b>' + esc(st.question.options[rv.correct]) + '</b>'}</p></div>
+        <div class="card"><p>Ton score : <b>${mine ? mine.total : 0} pts</b>${rank ? ` · ${rank}<sup>e</sup>` : ''}</p><p class="muted">${esc(rv.fact)}</p></div>`;
+    } else if (st.phase === 'end') {
+      app.innerHTML = `${head}<h1>${rank === 1 ? 'Tu es le cerveau cheese 2026 🧠' : 'Quiz terminé'}</h1>
+        <div class="card good"><p class="big">${rank ? rank + (rank === 1 ? 'er' : 'e') : '–'}</p><p>${mine ? mine.total : 0} points</p></div>
+        <div class="card">${lb.slice(0, 5).map((p, i) => `<p>${i + 1}. ${esc(p.name)} · ${p.total} pts</p>`).join('')}</div>`;
+    }
+  }
+
+  async function answer(i) {
+    if (sending || myAnswer[st.q] !== undefined) return; sending = true;
+    try {
+      const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ op: 'answer', pid: me.pid, q: st.q, c: i }) });
+      const j = await r.json(); if (!r.ok) throw new Error(j.error);
+      myAnswer[st.q] = i; localStorage.setItem('lm-ans-' + st.game, JSON.stringify(myAnswer)); err = '';
+    } catch (e) { err = e.message || 'Erreur, réessaie'; }
+    sending = false; render(true);
+  }
+
+  function tick() {
+    const b = document.getElementById('tb'); if (!b || !st || st.phase !== 'question') return;
+    const left = Math.max(0, st.timeLimit - (Date.now() + offset - st.startedAt));
+    b.style.width = (100 * left / st.timeLimit) + '%';
+  }
+  setInterval(poll, 1500); setInterval(tick, 250); poll();
+})();
+</script>
+</body>
+</html>
