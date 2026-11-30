@@ -155,8 +155,8 @@ ul{margin:0}
 .qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:28px;font-size:30px;color:#10104A}
 .qfact{font-size:34px;font-weight:500;color:#10104A;margin-top:36px;animation:rise .6s both}
 .lb{display:flex;flex-direction:column;gap:16px;margin-top:24px}
-.lbrow{display:flex;align-items:center;gap:28px;background:#FFFDF8;border-radius:24px;padding:20px 32px;animation:rise .6s both}
-.lbrow .r{font-family:'Poppins',Arial,sans-serif;font-weight:900;font-style:italic;font-size:48px;color:#1717E0;width:90px}
+.lbrow{display:flex;align-items:center;gap:28px;background:#FFFDF8;border-radius:24px;padding:28px 40px;animation:rise .6s both}
+.lbrow .r{font-family:'Poppins',Arial,sans-serif;font-weight:900;font-style:italic;font-size:64px;color:#1717E0;width:110px}
 .lbrow .n{font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:44px;flex:1;color:#10104A}
 .lbrow .s{font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:44px;color:#10104A}
 .lbrow.first{background:#1717E0}.lbrow.first .r,.lbrow.first .n,.lbrow.first .s{color:#F3E03B}
@@ -191,7 +191,6 @@ ul{margin:0}
 <aside>Laisser tout le monde se connecter. Flèche droite : lancer la question 1.</aside>
 </section>
 <section id="quizlive" class="yellow">
-<img class="logo" src="img/logo-bleu.png" alt="La Meulerie Marseille" style="position:absolute;left:64px;bottom:44px;width:220px;height:53px;z-index:2">
 <div id="qz"></div>
 <aside>Les questions passent en révélation dès que tout le monde a répondu (ou après 30 s). Flèche droite : question suivante. Après la 6e : classement final, puis flèche droite pour continuer la présentation.</aside>
 </section>
@@ -596,13 +595,14 @@ ul{margin:0}
         const top = (s.leaderboard || []).slice(0, 3).map((p, i) => `${i + 1}. ${esc(p.name)} (${p.total})`).join('  ·  ');
         foot = `<p class="qfact">${esc(rv.fact)}</p><div class="qfoot"><p><b>Top 3 :</b> ${top || '…'}</p></div>`;
       }
-      qz.innerHTML = `<div class="qhead"><p class="eyebrow">Question ${Q.index + 1} / ${Q.total}</p><p class="qtimer" id="qtimer"></p></div>
+      qz.innerHTML = `<div class="qhead"><p class="eyebrow">Question ${Q.index + 1} / ${Q.total}</p><div style="display:flex;align-items:center;gap:40px"><p class="qtimer" id="qtimer"></p><img src="img/logo-bleu.png" alt="La Meulerie Marseille" style="width:220px;height:53px"></div></div>
         <p class="qtext">${esc(Q.text)}</p><div class="qopts" style="grid-template-columns:repeat(${cols},1fr)">${opts}</div>${foot}${s.phase === 'question' ? mini : ''}`;
       renderTimer();
     } else if (s.phase === 'end') {
-      const lb = (s.leaderboard || []).slice(0, 5);
-      qz.innerHTML = `<p class="eyebrow">Le quiz cheese · classement final</p><p class="qtext" style="margin:16px 0 8px">Le cerveau cheese 2026 🧠</p>
-        <div class="lb">${lb.map((p, i) => `<div class="lbrow ${i === 0 ? 'first' : ''}" style="animation-delay:${(lb.length - i) * .25}s"><p class="r">${i + 1}</p><p class="n">${esc(p.name)}</p><p class="s">${p.total} pts</p></div>`).join('')}</div>`;
+      const lb = (s.leaderboard || []).slice(0, 3);
+      const medal = ['🥇', '🥈', '🥉'];
+      qz.innerHTML = `<div class="qhead"><p class="eyebrow">Le quiz cheese · le top 3</p><img src="img/logo-bleu.png" alt="La Meulerie Marseille" style="width:220px;height:53px"></div><p class="qtext" style="margin:16px 0 8px">Le podium</p>
+        <div class="lb">${lb.map((p, i) => `<div class="lbrow ${i === 0 ? 'first' : ''}" style="animation-delay:${(lb.length - i) * .6}s"><p class="r">${medal[i]}</p><p class="n">${esc(p.name)}</p><p class="s">${p.total} pts</p></div>`).join('')}</div>`;
     }
     const m = document.getElementById('qrMini'); if (m) qrSvg(m, 130);
   }
