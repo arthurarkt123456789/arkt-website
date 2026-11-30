@@ -113,6 +113,13 @@ p{font-size:28px;line-height:1.4;margin:0}
 .fact.fragment{opacity:0;transform:translateY(20px);transition:all .4s}
 .fact.fragment.visible{opacity:1;transform:none}
 .qnum{position:absolute;right:128px;top:112px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-style:italic;font-size:120px;color:#1717E0;opacity:.18}
+.press{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pcard{background:#FFFDF8;border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:14px;box-shadow:0 6px 28px rgba(16,16,74,.08)}
+.pcard .media{font-family:'Poppins',Arial,sans-serif;font-weight:900;font-style:italic;font-size:36px;color:#1717E0;text-transform:uppercase}
+.pcard .t{font-size:26px;line-height:1.35;color:#10104A;font-weight:500}
+.pcard .d{font-size:24px;color:#3B3B6B}
+.pcard.star{grid-column:span 2;background:#1717E0}
+.pcard.star .media{color:#F3E03B;font-size:48px}.pcard.star .t{color:#F4EFE6;font-size:34px}.pcard.star .d{color:#DCDDF7}
 
 html,body{margin:0;height:100%;background:#0b0b2e;overflow:hidden}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
@@ -354,6 +361,20 @@ ul{margin:0}
 </div>
 <div class="pop d3" style="width:600px;height:780px;box-sizing:border-box;border:4px dashed #F4EFE6;border-radius:28px;display:flex;align-items:center;justify-content:center;transform:rotate(2deg)"><p style="font-size:32px;color:#F4EFE6;font-weight:700">[Photo Pizza Cosy]</p></div>
 <aside>[Photo à ajouter si besoin.]</aside>
+</section>
+
+<section id="presse" class="yellow">
+<img class="logo" src="img/logo-bleu.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
+<p class="eyebrow rise d1">2026 · Couverture presse</p>
+<h2 class="rise d2" style="margin:12px 0 40px">Ils parlent de nous</h2>
+<div class="press">
+<div class="pcard star pop d2"><p class="media">Gault&amp;Millau</p><p class="t">« Il quitte tout pour le fromage et cartonne à Marseille »</p><p class="d">Portrait de Driss et de La Meulerie · mai 2026</p></div>
+<div class="pcard rise d3"><p class="media">AirZen Radio</p><p class="t">« La Meulerie, une fromagerie et de la bonne humeur »</p><p class="d">Reportage · août 2026</p></div>
+<div class="pcard rise d4"><p class="media">L’Essentiel</p><p class="t">« Une raclette dans une bulle avec vue mer à Marseille »</p><p class="d">Raclette Club saison 1 · déc. 2025</p></div>
+<div class="pcard rise d5"><p class="media">Côté Magazine</p><p class="t">« Noël des Merveilles : la magie des fêtes face à la mer »</p><p class="d">Raclette Club saison 2 · nov. 2026</p></div>
+<div class="pcard rise d6"><p class="media">Made in Marseille</p><p class="t">Nos bulles en tête du programme de Noël des Terrasses du Port</p><p class="d">Raclette Club saison 2 · nov. 2026</p></div>
+</div>
+<aside>Sources : fr.gaultmillau.com, airzen.fr, lessentiel.fr (Marseille), cotemagazine.com, madeinmarseille.net. Dates de Gault&amp;Millau et AirZen à vérifier au jour près.</aside>
 </section>
 
 <section id="recap2" class="lav" style="display:flex;flex-direction:row;gap:72px;align-items:center">
