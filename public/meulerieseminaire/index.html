@@ -120,6 +120,13 @@ p{font-size:28px;line-height:1.4;margin:0}
 .pcard .d{font-size:24px;color:#3B3B6B}
 .pcard.star{grid-column:span 2;background:#1717E0}
 .pcard.star .media{color:#F3E03B;font-size:48px}.pcard.star .t{color:#F4EFE6;font-size:34px}.pcard.star .d{color:#DCDDF7}
+.tl5{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:8px}
+.yr{border-radius:24px;padding:26px 22px;display:flex;flex-direction:column;gap:12px;background:rgba(244,239,230,.08);border:1px solid rgba(244,239,230,.25)}
+.yr .y{font-family:'Poppins',Arial,sans-serif;font-weight:900;font-style:italic;font-size:56px;line-height:1;color:#F3E03B}
+.yr p{font-size:24px;line-height:1.3;color:#F4EFE6}
+.yr .k{font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:24px;color:#F3E03B}
+.yr.now{background:#F4EFE6;border-color:#F4EFE6}.yr.now .y{color:#1717E0}.yr.now p{color:#10104A}.yr.now .k{color:#1717E0}
+.yr.next{border:3px dashed #F3E03B;background:transparent}
 
 html,body{margin:0;height:100%;background:#0b0b2e;overflow:hidden}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
@@ -165,6 +172,7 @@ ul{margin:0}
 <img class="rise d1" src="img/logo-blanc.png" alt="La Meulerie Marseille" style="width:520px;height:126px;margin-bottom:40px">
 <h1 class="rise d2" style="color:#F4EFE6;width:960px">Kick-off<br>annuel</h1>
 <p class="rise d3" style="font-family:'Poppins',Arial,sans-serif;font-weight:800;font-style:italic;font-size:44px;color:#F3E03B;text-transform:uppercase;margin-top:16px">Décembre 2026</p>
+<p class="rise d4" style="font-size:34px;font-style:italic;color:#F4EFE6;margin-top:20px;width:960px">De la débrouille à l’excellence, et on recommence.</p>
 <aside>Bienvenue. Un an après le dernier kick-off : on commence par un quiz, puis ce qu’on a fait, ce que disent les chiffres, ce qui arrive en 2027, et ce qu’on attend les uns des autres.</aside>
 </section>
 
@@ -186,6 +194,22 @@ ul{margin:0}
 <img class="logo" src="img/logo-bleu.png" alt="La Meulerie Marseille" style="position:absolute;left:64px;bottom:44px;width:220px;height:53px;z-index:2">
 <div id="qz"></div>
 <aside>Les questions passent en révélation dès que tout le monde a répondu (ou après 30 s). Flèche droite : question suivante. Après la 6e : classement final, puis flèche droite pour continuer la présentation.</aside>
+</section>
+
+<section id="histoire" class="blue" style="background:#10104A">
+<img class="logo" src="img/logo-blanc.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
+<p class="eyebrow rise d1">2021 → 2026 · 5 ans portés par Driss &amp; Arthur</p>
+<h2 class="rise d2" style="margin:12px 0 12px">De la débrouille à <span class="hl">l’excellence</span></h2>
+<p class="rise d3" style="font-size:30px;color:#DCDDF7;margin-bottom:36px">Une boutique et deux fondateurs en 2021. Un groupe de 4 boutiques et un réseau de franchise en 2026.</p>
+<div class="tl5">
+<div class="yr  rise d1"><p class="y">2021</p><p class="k">La débrouille</p><p>Ouverture de la 1re Meulerie, Grand Rue</p><p>Deux fondateurs, une boutique</p><p>1 000 abonnés</p></div>
+<div class="yr  rise d2"><p class="y">2023</p><p>Ouverture de Malmousque, sur la Corniche</p></div>
+<div class="yr  rise d3"><p class="y">2024</p><p>Ouverture de Davso</p><p>Collab Les Spartiates</p></div>
+<div class="yr  rise d4"><p class="y">2025</p><p>Raclette Club saison 1</p><p>Asics, American Vintage, Gruyère, Sauces Martin</p><p>27 000 abonnés</p></div>
+<div class="yr now rise d5"><p class="y">2026</p><p class="k">L’excellence</p><p>Endoume démarre</p><p>Un siège, des process, un dashboard</p><p>2 franchises signées</p><p>Gault&amp;Millau</p><p>+7 500 abonnés</p></div>
+<div class="yr next rise d6"><p class="y">2027</p><p class="k">Et on recommence</p><p>Aix, Toulouse</p><p>La Plus Belle Raclette du Monde</p></div>
+</div>
+<aside>Remettre en perspective : en 5 ans, on est passés d’une boutique montée à la débrouille à un groupe structuré, prêt à se dupliquer. Merci à chacun d’y avoir contribué. Et 2027, on recommence ailleurs.</aside>
 </section>
 
 <section id="chiffres" class="blue" style="padding:128px 128px 160px">
@@ -406,7 +430,7 @@ ul{margin:0}
 <h2 class="rise d2">1 an au bureau</h2>
 <p class="rise d3" style="font-family:'Poppins',Arial,sans-serif;font-weight:900;font-style:italic;font-size:36px;line-height:1.1;color:#1717E0;text-transform:uppercase">«&nbsp;De la débrouille à l’excellence, et on recommence&nbsp;»</p>
 <div class="grid3" style="grid-template-columns:1fr 1fr;gap:20px">
-<div class="card rise d3" style="padding:28px"><h3 style="font-size:30px">✅ Conformité RH &amp; hygiène</h3><p>Des boutiques en règle, partout.</p></div>
+<div class="card rise d3" style="padding:28px"><h3 style="font-size:30px">✅ Conformité RH &amp; hygiène</h3><p>3 contrôles d’hygiène passés haut la main.</p></div>
 <div class="card rise d4" style="padding:28px"><h3 style="font-size:30px">🧼 Formations HACCP</h3><p>Toute l’équipe formée aux règles d’hygiène.</p></div>
 <div class="card rise d4" style="padding:28px"><h3 style="font-size:30px">📋 Fiches recettes</h3><p>Le même sandwich, dans chaque boutique.</p></div>
 <div class="card rise d5" style="padding:28px"><h3 style="font-size:30px">📘 Manuel opératoire</h3><p>Pour les managers et les franchisés.</p></div>
@@ -416,6 +440,15 @@ ul{margin:0}
 </div>
 <img class="photo pop d3" src="img/fleurs80.jpg" alt="Une tomme à la croûte de fleurs sur un comptoir carrelé" style="width:440px;height:780px;transform:rotate(2deg)">
 <aside>Sacha présente : conformité RH et hygiène, formations HACCP, fiches recettes, manuel opératoire managers et franchisés, Hatch (agent IA qui répond aux questions), organisation entre les boutiques et le siège.</aside>
+</section>
+
+<section id="recommence" class="yellow" style="display:flex;flex-direction:column;justify-content:center">
+<img class="logo" src="img/logo-bleu.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
+<p class="eyebrow rise d1">2027</p>
+<p class="rise d2" style="font-family:'Poppins',Arial,sans-serif;font-weight:900;font-style:italic;text-transform:uppercase;font-size:96px;line-height:1.02;color:#10104A;margin-top:16px">De la débrouille<br>à l’excellence…</p>
+<p class="pop d4" style="font-family:'Poppins',Arial,sans-serif;font-weight:900;font-style:italic;text-transform:uppercase;font-size:128px;line-height:1;color:#1717E0;margin-top:12px">et on recommence.</p>
+<p class="rise d5" style="font-size:34px;color:#10104A;margin-top:36px;font-weight:500">Nouvelles villes, nouveaux défis, même énergie.</p>
+<aside>Transition vers 2027 : tout ce qu’on a construit à Marseille, on le duplique ailleurs.</aside>
 </section>
 
 <section id="avenir" class="blue" style="background:#10104A;display:flex;flex-direction:row;gap:72px;align-items:center">
@@ -453,7 +486,7 @@ ul{margin:0}
 <img src="img/merci104.jpg" alt="Un membre de l’équipe qui croque dans un sandwich La Meulerie devant un mur bleu" style="position:absolute;left:1120px;top:0;width:800px;height:1080px;object-fit:cover">
 <p class="eyebrow rise d1">Work hard · Play hard</p>
 <h1 class="rise d2" style="color:#F4EFE6;width:960px">Merci<br>à tous !</h1>
-<p class="rise d3" style="font-family:'Poppins',Arial,sans-serif;font-weight:800;font-style:italic;font-size:44px;color:#F3E03B;text-transform:uppercase;margin-top:16px;width:960px">On fait fondre 2027 ensemble</p>
+<p class="rise d3" style="font-family:'Poppins',Arial,sans-serif;font-weight:800;font-style:italic;font-size:44px;color:#F3E03B;text-transform:uppercase;margin-top:16px;width:960px">De la débrouille à l’excellence, et on recommence !</p>
 <img class="logo" src="img/logo-blanc.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
 <aside>Fin. Place à la fête.</aside>
 </section>
