@@ -154,6 +154,7 @@ ul{margin:0}
 .lbrow .s{font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:44px;color:#10104A}
 .lbrow.first{background:#1717E0}.lbrow.first .r,.lbrow.first .n,.lbrow.first .s{color:#F3E03B}
 .qrmini{position:absolute;right:64px;bottom:56px;background:#F4EFE6;border-radius:16px;padding:10px;width:150px;height:150px;box-sizing:border-box}
+#resetBtn{position:absolute;right:64px;top:56px;font:800 26px 'Poppins',Arial,sans-serif;background:#F3E03B;color:#10104A;border:0;border-radius:999px;padding:16px 32px;cursor:pointer;display:none}
 #hud{position:fixed;left:12px;bottom:10px;font:12px system-ui;color:rgba(255,255,255,.35);z-index:9}
 </style>
 </head>
@@ -170,7 +171,7 @@ ul{margin:0}
 <section id="quizjoin" class="blue" style="display:flex;flex-direction:row;gap:96px;align-items:center">
 <img class="logo" src="img/logo-blanc.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
 <div class="col" style="flex:1;gap:28px">
-<p class="eyebrow rise d1">Le quiz cheese · 6 questions</p>
+<p class="eyebrow rise d1">Le quiz cheese · 8 questions</p>
 <h2 class="rise d2" style="font-size:96px">Sortez vos téléphones</h2>
 <p class="rise d3" style="font-size:32px;color:#DCDDF7">Scannez le QR code, entrez votre prénom et répondez vite : la rapidité rapporte des points. Le meilleur repart avec un award.</p>
 <p class="rise d4" style="font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:32px;color:#F3E03B">arkt-conseil.com/meulerieseminaire/jouer</p>
@@ -178,42 +179,13 @@ ul{margin:0}
 <div id="joinNames" class="names"></div>
 </div>
 <div class="pop d3" style="background:#F4EFE6;border-radius:40px;padding:40px;width:640px;height:640px;box-sizing:border-box;display:flex;align-items:center;justify-content:center"><div id="qrBig" style="width:560px;height:560px"></div></div>
+<button id="resetBtn">Nouvelle partie</button>
 <aside>Laisser tout le monde se connecter. Flèche droite : lancer la question 1.</aside>
 </section>
 <section id="quizlive" class="yellow">
 <img class="logo" src="img/logo-bleu.png" alt="La Meulerie Marseille" style="position:absolute;left:64px;bottom:44px;width:220px;height:53px;z-index:2">
 <div id="qz"></div>
 <aside>Les questions passent en révélation dès que tout le monde a répondu (ou après 30 s). Flèche droite : question suivante. Après la 6e : classement final, puis flèche droite pour continuer la présentation.</aside>
-</section>
-
-<section id="rewind" class="lav">
-<img class="logo" src="img/logo-bleu.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
-<p class="eyebrow rise d1">Rewind · Kick-off décembre 2025</p>
-<h2 class="rise d2" style="margin:12px 0 48px">Il y a un an, on s’était dit…</h2>
-<div class="row">
-<div class="goal rise d3">
-<p class="num">1</p>
-<h3>Passer un step en structuration</h3>
-<ul>
-<li>S’installer dans un bureau</li>
-<li>Conformité RH et opérationnelle</li>
-<li>Documentation de l’offre produit</li>
-<li>Process de formation : onboarding et continue</li>
-<li>Recettes de production</li>
-</ul>
-</div>
-<div class="goal rise d4">
-<p class="num">2</p>
-<h3>Focus expérience client</h3>
-<ul>
-<li>Les avis Google</li>
-<li>Smile &amp; Fun : on vend du sourire avant le fromage</li>
-<li>Hygiène irréprochable et rigueur des procédures</li>
-<li>Prise d’initiative</li>
-</ul>
-</div>
-</div>
-<aside>Rappel des objectifs 2026 posés au dernier kick-off. [Bilan à l’oral : ce qui est fait, ce qui est en cours.]</aside>
 </section>
 
 <section id="chiffres" class="blue" style="padding:128px 128px 160px">
@@ -226,7 +198,7 @@ ul{margin:0}
 <div class="kpi pop d4"><p class="big" style="font-size:72px;color:#F3E03B">107 654</p><p class="l">tickets encaissés · +27 % de clients</p></div>
 <div class="kpi pop d5"><p class="big" style="font-size:72px;color:#F3E03B">58,9 %</p><p class="l">de marge brute</p></div>
 <div class="kpi pop d6"><p class="big" style="font-size:72px;color:#F3E03B">52 %</p><p class="l">du CA en snacking · 44 % en fromagerie</p></div>
-<div class="kpi pop d6"><p class="big" style="font-size:72px;color:#F3E03B">18 223</p><p class="l">menus lunch vendus</p></div>
+<div class="kpi pop d6"><p class="big" style="font-size:72px;color:#F3E03B">18 223</p><p class="l">menus lunch · et 72 625 tickets sandwichs, grilled cheese et menus</p></div>
 </div>
 <p class="source">Source : dashboard La Meulerie (caisse APITIC), CA HT hors commandes pro. Évolutions sur déc. → sept., seuls mois présents les deux années.</p>
 <aside>Avec les commandes pro : 1,82 M€ HT. À périmètre constant (3 boutiques historiques, déc.-sept.) : CA +6,5 %, tickets +16 %, panier -8 %. Avec Endoume : CA +18 %, tickets +27 %. 18 223 menus = 7 910 menus grilled + 10 313 menus baguette.</aside>
@@ -248,9 +220,9 @@ ul{margin:0}
 
 <section id="pluie" class="blue" style="background:#10104A;padding:128px 128px 160px">
 <img class="logo" src="img/logo-blanc.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
-<p class="eyebrow rise d1">Début d’exercice · oct. → nov. 2026</p>
-<p class="big rise d2" style="font-size:56px;line-height:1.15;margin:16px 0 12px;color:#F4EFE6">« La vie, ce n’est pas d’attendre que l’orage passe, c’est d’apprendre à <span style="color:#F3E03B">danser sous la pluie</span>. »</p>
-<p class="rise d2" style="font-size:24px;color:#DCDDF7;margin-bottom:28px">Vivian Greene, souvent attribuée à Sénèque</p>
+<p class="eyebrow rise d1">Oct. → nov. 2026</p>
+<h2 class="rise d2" style="margin:12px 0 20px">Un point sur le début d’exercice</h2>
+<p class="rise d2" style="font-size:30px;font-style:italic;color:#DCDDF7;margin-bottom:24px">« La vie, ce n’est pas d’attendre que l’orage passe, c’est d’apprendre à danser sous la pluie. » Vivian Greene</p>
 <p class="rise d3" style="font-size:30px;color:#F4EFE6;margin-bottom:36px">Chez nous, l’orage s’appelle manifs, grèves et pouvoir d’achat en berne. On ne le contrôle pas. Danser, c’est faire de chaque client qui pousse la porte un client qui achète plus, revient et en parle.</p>
 <div class="row" style="gap:28px">
 <div class="kpi rise d4" style="flex:1"><p class="big" style="font-size:64px;color:#F3E03B">10 jours</p><p class="l">de manifs ou de grève à Marseille en novembre</p></div>
@@ -284,6 +256,36 @@ ul{margin:0}
 <aside>Sur les 3 boutiques historiques, de décembre à septembre : +16 % de clients, panier -8 %. Au rythme actuel de 275 clients par jour, +1 € par ticket = environ 8 000 € HT par mois.</aside>
 </section>
 
+<section id="rewind" class="lav">
+<img class="logo" src="img/logo-bleu.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
+<p class="eyebrow rise d1">Rewind · Kick-off décembre 2025</p>
+<h2 class="rise d2" style="margin:12px 0 48px">Il y a un an, on s’était dit…</h2>
+<div class="row">
+<div class="goal rise d3">
+<p class="num">1</p>
+<h3>Passer un step en structuration</h3>
+<ul>
+<li>S’installer dans un bureau</li>
+<li>Conformité RH et opérationnelle</li>
+<li>Documentation de l’offre produit</li>
+<li>Process de formation : onboarding et continue</li>
+<li>Recettes de production</li>
+</ul>
+</div>
+<div class="goal rise d4">
+<p class="num">2</p>
+<h3>Focus expérience client</h3>
+<ul>
+<li>Les avis Google</li>
+<li>Smile &amp; Fun : on vend du sourire avant le fromage</li>
+<li>Hygiène irréprochable et rigueur des procédures</li>
+<li>Prise d’initiative</li>
+</ul>
+</div>
+</div>
+<aside>Rappel des objectifs 2026 posés au dernier kick-off. [Bilan à l’oral : ce qui est fait, ce qui est en cours.]</aside>
+</section>
+
 <section id="recap">
 <img class="logo" src="img/logo-bleu.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
 <p class="eyebrow rise d1">2026 · Le recap</p>
@@ -292,7 +294,7 @@ ul{margin:0}
 <div class="card rise d2"><h3>🧀 Endoume</h3><p>Lancée en janvier 2026 : 133 k€ HT sur l’exercice. Un début prometteur.</p></div>
 <div class="card rise d3"><h3>🛵 Uber Eats</h3><p>Livraison lancée depuis Endoume. Déjà 13 k€ HT sur octobre et novembre.</p></div>
 <div class="card rise d4"><h3>🚀 Franchise</h3><p>550 demandes reçues. 2 contrats signés : Aix et Toulouse.</p></div>
-<div class="card rise d4"><h3>🏢 Le bureau</h3><p>Un QG, un onboarding, un guide du franchisé, une formation réseau.</p></div>
+<div class="card rise d4"><h3>🥣 Raclette Bowls</h3><p>Le lancement de l’année : la raclette version bowl.</p></div>
 <div class="card rise d5"><h3>🫕 Raclette Club</h3><p>Saison 2 aux Terrasses du Port, avec notre propre outil de réservation.</p></div>
 <div class="card rise d6"><h3>📈 +7 500 abonnés</h3><p>En un an sur nos réseaux. La communauté continue de grandir.</p></div>
 </div>
@@ -377,20 +379,43 @@ ul{margin:0}
 <aside>Sources : fr.gaultmillau.com, airzen.fr, lessentiel.fr (Marseille), cotemagazine.com, madeinmarseille.net. Dates de Gault&amp;Millau et AirZen à vérifier au jour près.</aside>
 </section>
 
-<section id="recap2" class="lav" style="display:flex;flex-direction:row;gap:72px;align-items:center">
+<section id="recap2" class="lav">
 <img class="logo" src="img/logo-bleu.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
-<div class="col" style="flex:1;gap:28px">
 <p class="eyebrow rise d1">2026 · En coulisses</p>
-<h2 class="rise d2">On a construit la machine</h2>
-<div class="grid3" style="grid-template-columns:1fr 1fr;gap:24px">
-<div class="card rise d3"><h3>🌐 lameulerie.com</h3><p>Le site refait de zéro, à nos couleurs.</p></div>
-<div class="card rise d4"><h3>📊 Pilotage live</h3><p>Ventes, marges et trésorerie de chaque boutique, au jour le jour.</p></div>
-<div class="card rise d5"><h3>🎓 Formation réseau</h3><p>Onboarding équipe, guide du franchisé, formation initiale des franchisés.</p></div>
-<div class="card rise d6"><h3>📸 Nouveau shooting</h3><p>Une série complète en décembre 2025 pour nos réseaux et nos supports.</p></div>
+<h2 class="rise d2" style="margin:12px 0 12px">On a construit la machine</h2>
+<p class="rise d3" style="font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:32px;color:#1717E0;margin-bottom:36px">Des équipes formées, des process bien huilés &amp; un pilotage par la data.</p>
+<div class="row" style="gap:40px;align-items:flex-start">
+<div class="col" style="width:900px;gap:16px">
+<img class="pop d3" src="img/dashboard.jpg" alt="Capture du dashboard de pilotage La Meulerie" style="width:900px;height:300px;object-fit:cover;object-position:top;border-radius:20px;box-shadow:0 10px 40px rgba(16,16,74,.18)">
+<p style="font-size:24px;color:#3B3B6B">Le dashboard de pilotage : ventes, marges et trésorerie de chaque boutique, au jour le jour.</p>
+</div>
+<div class="col" style="flex:1;gap:16px">
+<div class="card rise d3" style="padding:24px 28px"><h3 style="font-size:28px">📊 Pilotage par la data</h3><p>Chaque décision appuyée sur les chiffres du jour.</p></div>
+<div class="card rise d4" style="padding:24px 28px"><h3 style="font-size:28px">🚀 Structuration franchise</h3><p>Guide du franchisé, formation initiale, manuel opératoire, licence de marque.</p></div>
+<div class="card rise d5" style="padding:24px 28px"><h3 style="font-size:28px">🎓 Équipes formées</h3><p>Onboarding, HACCP, fiches recettes dans chaque boutique.</p></div>
+<div class="card rise d6" style="padding:24px 28px"><h3 style="font-size:28px">🌐 lameulerie.com</h3><p>Le site refait de zéro, à nos couleurs.</p></div>
 </div>
 </div>
-<img class="photo pop d3" src="img/comte95.jpg" alt="Un fromager en t-shirt La Meulerie qui coupe du comté" style="width:520px;height:780px;transform:rotate(2deg)">
-<aside>Tout ce qui permet de dupliquer La Meulerie ville après ville.</aside>
+<aside>Message clé : des équipes formées, des process bien huilés et un pilotage par la data. C’est ce qui permet de dupliquer La Meulerie ville après ville.</aside>
+</section>
+
+<section id="sacha" class="lav" style="display:flex;flex-direction:row;gap:64px;align-items:center">
+<img class="logo" src="img/logo-bleu.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
+<div class="col" style="flex:1;gap:24px">
+<p class="eyebrow rise d1">La parole à Sacha</p>
+<h2 class="rise d2">1 an au bureau</h2>
+<p class="rise d3" style="font-family:'Poppins',Arial,sans-serif;font-weight:900;font-style:italic;font-size:36px;line-height:1.1;color:#1717E0;text-transform:uppercase">«&nbsp;De la débrouille à l’excellence, et on recommence&nbsp;»</p>
+<div class="grid3" style="grid-template-columns:1fr 1fr;gap:20px">
+<div class="card rise d3" style="padding:28px"><h3 style="font-size:30px">✅ Conformité RH &amp; hygiène</h3><p>Des boutiques en règle, partout.</p></div>
+<div class="card rise d4" style="padding:28px"><h3 style="font-size:30px">🧼 Formations HACCP</h3><p>Toute l’équipe formée aux règles d’hygiène.</p></div>
+<div class="card rise d4" style="padding:28px"><h3 style="font-size:30px">📋 Fiches recettes</h3><p>Le même sandwich, dans chaque boutique.</p></div>
+<div class="card rise d5" style="padding:28px"><h3 style="font-size:30px">📘 Manuel opératoire</h3><p>Pour les managers et les franchisés.</p></div>
+<div class="card rise d5" style="padding:28px"><h3 style="font-size:30px">🤖 Hatch</h3><p>L’agent IA qui répond à vos questions.</p></div>
+<div class="card rise d6" style="padding:28px"><h3 style="font-size:30px">🔗 Boutiques ↔ siège</h3><p>Une organisation claire entre vous et nous.</p></div>
+</div>
+</div>
+<img class="photo pop d3" src="img/fleurs80.jpg" alt="Une tomme à la croûte de fleurs sur un comptoir carrelé" style="width:440px;height:780px;transform:rotate(2deg)">
+<aside>Sacha présente : conformité RH et hygiène, formations HACCP, fiches recettes, manuel opératoire managers et franchisés, Hatch (agent IA qui répond aux questions), organisation entre les boutiques et le siège.</aside>
 </section>
 
 <section id="avenir" class="blue" style="background:#10104A;display:flex;flex-direction:row;gap:72px;align-items:center">
@@ -414,47 +439,14 @@ ul{margin:0}
 <p class="eyebrow rise d1">L’esprit cheese</p>
 <h2 class="rise d2" style="margin:12px 0 48px">Ce qu’on attend les uns des autres</h2>
 <div class="letters" style="grid-template-columns:repeat(6,1fr);gap:20px">
-<div class="lt fragment" style="padding:28px 24px"><p class="L">C</p><h3>Client</h3><p>Un avis Google se gagne à chaque ticket.</p></div>
-<div class="lt fragment" style="padding:28px 24px"><p class="L">H</p><h3>Hygiène</h3><p>Irréprochable. Sans exception.</p></div>
-<div class="lt fragment" style="padding:28px 24px"><p class="L">E</p><h3>Engagement</h3><p>On se dit les choses. On tient parole.</p></div>
-<div class="lt fragment" style="padding:28px 24px"><p class="L">E</p><h3>Esprit d’initiative</h3><p>Tu vois, tu proposes, tu fais.</p></div>
-<div class="lt fragment" style="padding:28px 24px"><p class="L">S</p><h3>Sourire</h3><p>On vend du sourire avant le fromage.</p></div>
-<div class="lt fragment" style="padding:28px 24px;background:#F3E03B"><p class="L" style="color:#1717E0">E</p><h3 style="color:#10104A">Énergie</h3><p style="color:#10104A">Work hard, play hard.</p></div>
+<div class="lt fragment" style="padding:28px 22px"><p class="L">C</p><h3>Connexion</h3><p>Un lien simple et naturel avec chaque client.</p></div>
+<div class="lt fragment" style="padding:28px 22px"><p class="L">H</p><h3>Honnêteté</h3><p>Des conseils sincères, jamais de vente forcée.</p></div>
+<div class="lt fragment" style="padding:28px 22px"><p class="L">E</p><h3>Exigence</h3><p>Produits, hygiène, présentation et recettes irréprochables.</p></div>
+<div class="lt fragment" style="padding:28px 22px"><p class="L">E</p><h3>Énergie</h3><p>Sourire, dynamisme, ambiance fun et positive.</p></div>
+<div class="lt fragment" style="padding:28px 22px"><p class="L">S</p><h3>Savoir-faire</h3><p>Fromages, sandwichs, gestes maîtrisés, détails soignés.</p></div>
+<div class="lt fragment" style="padding:28px 22px;background:#F3E03B"><p class="L" style="color:#1717E0">E</p><h3 style="color:#10104A">Expérience</h3><p style="color:#10104A">Le client repart en mettant 5 étoiles Google, avec ton prénom ;)</p></div>
 </div>
-<aside>Une lettre par clic. Reprend les attentes du kick-off 2025 (avis Google, smile &amp; fun, hygiène, initiative) et y ajoute la transparence et l’engagement commun.</aside>
-</section>
-
-<section id="sacha" class="lav" style="display:flex;flex-direction:row;gap:64px;align-items:center">
-<img class="logo" src="img/logo-bleu.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
-<div class="col" style="flex:1;gap:24px">
-<p class="eyebrow rise d1">La parole à Sacha</p>
-<h2 class="rise d2">1 an au bureau</h2>
-<p class="rise d3" style="font-family:'Poppins',Arial,sans-serif;font-weight:900;font-style:italic;font-size:36px;line-height:1.1;color:#1717E0;text-transform:uppercase">«&nbsp;De la débrouille à l’excellence, et on recommence&nbsp;»</p>
-<div class="grid3" style="grid-template-columns:1fr 1fr;gap:20px">
-<div class="card rise d3" style="padding:28px"><h3 style="font-size:30px">✅ Conformité RH &amp; hygiène</h3><p>Des boutiques en règle, partout.</p></div>
-<div class="card rise d4" style="padding:28px"><h3 style="font-size:30px">🧼 Formations HACCP</h3><p>Toute l’équipe formée aux règles d’hygiène.</p></div>
-<div class="card rise d4" style="padding:28px"><h3 style="font-size:30px">📋 Fiches recettes</h3><p>Le même sandwich, dans chaque boutique.</p></div>
-<div class="card rise d5" style="padding:28px"><h3 style="font-size:30px">📘 Manuel opératoire</h3><p>Pour les managers et les franchisés.</p></div>
-<div class="card rise d5" style="padding:28px"><h3 style="font-size:30px">🤖 Hatch</h3><p>L’agent IA qui répond à vos questions.</p></div>
-<div class="card rise d6" style="padding:28px"><h3 style="font-size:30px">🔗 Boutiques ↔ siège</h3><p>Une organisation claire entre vous et nous.</p></div>
-</div>
-</div>
-<img class="photo pop d3" src="img/fleurs80.jpg" alt="Une tomme à la croûte de fleurs sur un comptoir carrelé" style="width:440px;height:780px;transform:rotate(2deg)">
-<aside>Sacha présente : conformité RH et hygiène, formations HACCP, fiches recettes, manuel opératoire managers et franchisés, Hatch (agent IA qui répond aux questions), organisation entre les boutiques et le siège.</aside>
-</section>
-
-<section id="awards" class="yellow">
-<img class="logo" src="img/logo-bleu.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
-<p class="eyebrow rise d1">Play hard</p>
-<h2 class="rise d2" style="margin:12px 0 48px">Les Cheese Awards 2026 🏆</h2>
-<div class="grid3" style="grid-template-columns:repeat(5,1fr);gap:20px">
-<div class="award rise d2" style="background:#1717E0"><p class="emo">🧠</p><h3 style="color:#F3E03B">Le cerveau cheese</h3><p class="who fragment" style="color:#F4EFE6" data-winner>[Quiz]</p></div>
-<div class="award rise d3"><p class="emo">😁</p><h3>Le sourire d’or</h3><p class="who fragment">[Nom]</p></div>
-<div class="award rise d4"><p class="emo">🥖</p><h3>Le roi du menu</h3><p class="who fragment">[Nom]</p></div>
-<div class="award rise d5"><p class="emo">⭐</p><h3>L’avis Google de l’année</h3><p class="who fragment">[Nom]</p></div>
-<div class="award rise d6"><p class="emo">🚀</p><h3>L’esprit d’initiative</h3><p class="who fragment">[Nom]</p></div>
-</div>
-<aside>Un gagnant par clic. [Noms à compléter.]</aside>
+<aside>Une lettre par clic. L’esprit CHEESE de l’onboarding : Connexion, Honnêteté, Exigence, Énergie, Savoir-faire, Expérience.</aside>
 </section>
 
 <section id="merci" class="blue" style="display:flex;flex-direction:column;justify-content:flex-end">
@@ -523,8 +515,8 @@ ul{margin:0}
     try {
       const id = slides[idx].id;
       if (KEY && id === 'quizjoin') {
-        if (state && state.phase === 'lobby') await op('start');
-        show(idx + 1); return;
+        if (state && state.phase !== 'lobby') { hud('Partie précédente encore en mémoire : clique sur « Nouvelle partie »'); return; }
+        await op('start'); show(idx + 1); return;
       }
       if (KEY && id === 'quizlive' && state) {
         if (state.phase === 'question') { await op('reveal'); return; }
@@ -535,6 +527,8 @@ ul{margin:0}
     finally { busy = false; }
   }
   function prev() { show(idx - 1, true); }
+  const rbtn = document.getElementById('resetBtn');
+  if (rbtn) rbtn.addEventListener('click', async () => { if (confirm('Effacer la partie précédente et repartir à zéro ?')) { try { await op('reset'); } catch (e) { hud('Erreur : ' + e.message); } } });
 
   addEventListener('keydown', e => {
     if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
@@ -542,7 +536,7 @@ ul{margin:0}
     else if (e.key === 'f') document.documentElement.requestFullscreen?.();
     else if (e.key === 'R' && KEY && confirm('Remettre le quiz à zéro ?')) op('reset');
   });
-  stage.addEventListener('click', e => { if (e.clientX > innerWidth / 3) next(); else prev(); });
+  stage.addEventListener('click', e => { if (e.target.closest('button')) return; const id = slides[idx].id; if (id === 'quizjoin' || id === 'quizlive') return; if (e.clientX > innerWidth / 3) next(); else prev(); });
 
   function hud(t) { document.getElementById('hud').textContent = t || ''; }
 
@@ -562,6 +556,8 @@ ul{margin:0}
     if (!state) return;
     const id = slides[idx].id;
     if (id === 'quizjoin') {
+      const rb = document.getElementById('resetBtn');
+      if (rb) rb.style.display = KEY && state.phase !== 'lobby' ? 'block' : 'none';
       const pl = state.players || [];
       document.getElementById('joinCount').textContent = pl.length;
       const box = document.getElementById('joinNames');
