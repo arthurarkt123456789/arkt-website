@@ -148,6 +148,13 @@ p{font-size:28px;line-height:1.4;margin:0}
 .htrend{z-index:1}
 .hv{position:relative;z-index:2;background:var(--cream);padding:0 5px;border-radius:6px}
 .mlogo{display:block;width:auto;max-width:100%;object-fit:contain;object-position:left center}
+.prl{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.pr{display:grid;grid-template-columns:86px 220px 1fr;align-items:baseline;gap:12px;background:#FFFDF8;border-radius:16px;padding:14px 20px}
+.pr .pd{font-size:19px;font-weight:700;color:#1717E0}
+.pr .pm{font-family:'Poppins',Arial,sans-serif;font-weight:900;font-style:italic;text-transform:uppercase;font-size:19px;color:#10104A}
+.pr .pt{font-size:19px;line-height:1.3;color:#10104A}
+.pr.sm{opacity:.6;padding:8px 20px}.pr.sm p{font-size:15px}
+.pr.sm{align-self:start}
 
 html,body{margin:0;height:100%;background:#0b0b2e;overflow:hidden}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
@@ -394,22 +401,25 @@ ul{margin:0}
 <aside>Source : outil de réservation lameulerieracletteclub.com, état au 30 novembre. Capacité ouverte : 3 736 places du 27 novembre au 24 décembre. Premier week-end : 72 + 122 + 86 places. Réservations prises sur notre propre plateforme, paiement Stripe.</aside>
 </section>
 
-<section id="presse" class="yellow" style="padding:110px 128px 150px">
+<section id="presse" class="yellow" style="padding:96px 128px 140px">
 <img class="logo" src="img/logo-bleu.png" alt="La Meulerie Marseille" style="position:absolute;right:64px;bottom:44px;width:220px;height:53px">
-<p class="eyebrow rise d1">2026 · Couverture presse</p>
-<h2 class="rise d2" style="margin:10px 0 36px">Ils parlent de nous</h2>
-<div style="display:grid;grid-template-columns:1.25fr 1fr;gap:24px;margin-bottom:24px">
-<div class="pcard pop d2" style="gap:18px"><img class="mlogo" src="https://arkt-conseil.com/meulerieseminaire/logos/laprovence.svg" alt="La Provence" style="height:64px"><p class="t" style="font-size:34px;font-weight:700">« Marseille : la success story La Meulerie mise sur la franchise »</p><p class="d">Rubrique Économie</p></div>
-<div class="pcard pop d3" style="gap:18px"><img class="mlogo" src="https://arkt-conseil.com/meulerieseminaire/logos/france3.png" alt="France 3" style="height:64px"><p class="t" style="font-size:34px;font-weight:700">La Meulerie à la télé</p><p class="d">Reportage France 3</p></div>
+<p class="eyebrow rise d1">Revue de presse 2026</p>
+<h2 class="rise d2" style="margin:8px 0 28px">Ils parlent de nous</h2>
+<div style="display:grid;grid-template-columns:1.3fr 1fr;gap:22px;margin-bottom:22px">
+<div class="pcard pop d2" style="gap:14px;padding:28px 32px"><div style="display:flex;align-items:center;justify-content:space-between"><img class="mlogo" src="logos/laprovence.svg" alt="La Provence" style="height:52px"><p class="d" style="font-weight:700;color:#1717E0">1er déc. 2026</p></div><p class="t" style="font-size:31px;font-weight:700;line-height:1.25">« Marseille : la success-story La Meulerie mise sur la franchise »</p><p class="d" style="font-size:21px">4 boutiques, objectif 50 établissements. Aix et Toulouse dans les starting-blocks.</p></div>
+<div class="pcard pop d3" style="gap:14px;padding:28px 32px"><img class="mlogo" src="logos/france3.png" alt="France 3" style="height:52px"><p class="t" style="font-size:31px;font-weight:700;line-height:1.25">La Meulerie à la télé</p><p class="d" style="font-size:21px">Reportage France 3</p></div>
 </div>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
-<div class="pcard rise d3" style="padding:24px;gap:12px"><img class="mlogo" src="https://arkt-conseil.com/meulerieseminaire/logos/madeinmarseille.png" alt="Made in Marseille" style="height:44px"><p class="d" style="font-size:21px">Nos bulles en tête du programme de Noël des Terrasses du Port · nov. 2026</p></div>
-<div class="pcard rise d4" style="padding:24px;gap:12px"><img class="mlogo" src="https://arkt-conseil.com/meulerieseminaire/logos/cotemagazine.png" alt="Côté Magazine" style="height:44px;filter:brightness(0)"><p class="d" style="font-size:21px">« Noël des Merveilles : la magie des fêtes face à la mer » · nov. 2026</p></div>
-<div class="pcard rise d5" style="padding:24px;gap:12px"><div style="display:flex;align-items:center;gap:12px"><img class="mlogo" src="https://arkt-conseil.com/meulerieseminaire/logos/airzen.png" alt="AirZen Radio" style="height:44px;border-radius:10px"><p class="media" style="font-size:24px">AirZen Radio</p></div><p class="d" style="font-size:21px">« La Meulerie, une fromagerie et de la bonne humeur » · août 2026</p></div>
-<div class="pcard rise d6" style="padding:24px;gap:12px"><p class="media" style="font-size:28px;line-height:44px">L’Essentiel</p><p class="d" style="font-size:21px">« Une raclette dans une bulle avec vue mer à Marseille » · déc. 2025</p></div>
+<div class="prl rise d4">
+<div class="pr"><p class="pd">1er déc.</p><p class="pm">actu.fr</p><p class="pt">« Pour Noël, La Meulerie sort son propre calendrier de l’Avent »</p></div>
+<div class="pr"><p class="pd">Nov.</p><p class="pm">Made in Marseille</p><p class="pt">Noël aux Terrasses du Port : nos bulles « désormais incontournables »</p></div>
+<div class="pr"><p class="pd">Nov.</p><p class="pm">actu.fr</p><p class="pt">« Le concept cartonne : ce restaurant de raclette avec vue mer est de retour »</p></div>
+<div class="pr"><p class="pd">Nov.</p><p class="pm">Côté Magazine</p><p class="pt">« Noël des Merveilles : la magie des fêtes face à la mer »</p></div>
+<div class="pr"><p class="pd">Nov.</p><p class="pm">L’Express Franchise</p><p class="pt">« PizzaCosy et La Meulerie ouvrent leur Ski Club »</p></div>
+<div class="pr"><p class="pd">Oct.</p><p class="pm">Salon du Fromage</p><p class="pt">Driss parmi les crémiers-fromagers influenceurs</p></div>
+<div class="pr"><p class="pd">Août</p><p class="pm">AirZen Radio</p><p class="pt">« La Meulerie, une fromagerie et de la bonne humeur »</p></div>
+<div class="pr sm"><p class="pd">Mai</p><p class="pm">Gault&amp;Millau</p><p class="pt">« Il quitte tout pour le fromage et cartonne à Marseille »</p></div>
 </div>
-<div class="rise d6" style="display:flex;align-items:center;gap:12px;margin-top:22px;opacity:.75"><p style="font-size:18px">Et aussi</p><img class="mlogo" src="https://arkt-conseil.com/meulerieseminaire/logos/gaultmillau.svg" alt="Gault&amp;Millau" style="height:14px"></div>
-<aside>La Provence : « Marseille : la success story La Meulerie mise sur la franchise » (laprovence.com, rubrique Économie). France 3 : reportage. Sources : laprovence.com, madeinmarseille.net, cotemagazine.com, airzen.fr, fr.gaultmillau.com.</aside>
+<aside>Revue de presse 2026, de la plus récente à la plus ancienne. La Provence (1er déc. 2026) : « Marseille : la success-story La Meulerie mise sur la franchise », objectif 50 établissements, Aix et Toulouse lancés. actu.fr (1er déc.) : calendrier de l'Avent, vidéo. Made in Marseille, Côté Magazine, actu.fr (nov.) : Raclette Club saison 2 aux Terrasses du Port. L'Express Franchise (nov.) : collab PizzaCosy Ski Club. Salon du Fromage (oct.) : Driss cité comme fromager influenceur. AirZen Radio (été). Gault&Millau (mai). Petit Futé 2026 : La Meulerie « Recommandé ». France 3 : sujet et date à compléter.</aside>
 </section>
 
 <section id="recap2" class="lav">
