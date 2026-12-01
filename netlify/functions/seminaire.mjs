@@ -3,7 +3,7 @@
 // GET  /api/seminaire?k=CLE        -> état présentateur (joueurs, réponses), déclenche la révélation auto
 // POST /api/seminaire {op:"join", name}             -> { pid }
 // POST /api/seminaire {op:"answer", pid, q, c}      -> { ok }
-// POST /api/seminaire {op:"start"|"next"|"reveal"|"end"|"reset", k}  (présentateur)
+// POST /api/seminaire {op:"start"|"next"|"prev"|"reveal"|"end"|"reset", k}  (présentateur)
 //
 // Stockage : Netlify Blobs. Joueurs et réponses sont encodés dans le nom des clés
 // (une clé par joueur, une clé par réponse) : aucune écriture concurrente sur une même clé.
@@ -47,11 +47,15 @@ const json = (status, body) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 const isHost = (k) => typeof k === "string" && createHash("sha256").update(k).digest("hex") === HOST_HASH;
 
-const freshState = () => ({ game: randomUUID().slice(0, 8), phase: "lobby", q: -1, startedAt: 0, scores: {}, reveal: null });
+const freshState = () => ({ game: randomUUID().slice(0, 8), phase: "lobby", q: -1, startedAt: 0, scores: {}, reveal: null, reveals: {}, pts: {}, endedAt: 0 });
+// Une partie terminée depuis plus de 15 min est remplacée par une nouvelle à la première lecture.
+const STALE_END_MS = 15 * 60 * 1000;
 
 async function getState(s) {
   let st = await s.get("state", { type: "json" });
-  if (!st) { st = freshState(); await s.setJSON("state", st); }
+  const stale = st && st.phase === "end" && (!st.endedAt || Date.now() - st.endedAt > STALE_END_MS);
+  if (!st || stale) { st = freshState(); await s.setJSON("state", st); }
+  st.reveals ||= {}; st.pts ||= {};
   return st;
 }
 
@@ -86,27 +90,39 @@ function leaderboard(st) {
     .sort((a, b) => b.total - a.total);
 }
 
+// Points calculés par question puis totalisés : révéler deux fois la même question ne compte pas double.
 async function doReveal(s, st) {
   const Q = QUESTIONS[st.q];
   const players = await listPlayers(s, st.game);
   const answers = await listAnswers(s, st.game, st.q);
   const dist = Q.o.map(() => 0);
   const names = Object.fromEntries(players.map((p) => [p.pid, p.name]));
-  for (const p of players) if (!st.scores[p.pid]) st.scores[p.pid] = { name: p.name, total: 0, last: 0 };
-  for (const pid of Object.keys(st.scores)) st.scores[pid].last = 0;
+  const pts = {};
   for (const a of answers) {
     if (a.c >= 0 && a.c < dist.length) dist[a.c]++;
-    if (a.c === Q.a) {
-      const speed = Math.max(0, 1 - a.ms / TIME_LIMIT_MS);
-      const pts = 500 + Math.round(500 * speed);
-      const sc = st.scores[a.pid] || (st.scores[a.pid] = { name: names[a.pid] || "?", total: 0, last: 0 });
-      sc.total += pts; sc.last = pts;
+    if (a.c === Q.a) pts[a.pid] = 500 + Math.round(500 * Math.max(0, 1 - a.ms / TIME_LIMIT_MS));
+  }
+  st.pts[st.q] = pts;
+  const scores = {};
+  for (const p of players) scores[p.pid] = { name: p.name, total: 0, last: 0 };
+  for (const [q, byPid] of Object.entries(st.pts)) {
+    for (const [pid, v] of Object.entries(byPid)) {
+      const sc = scores[pid] || (scores[pid] = { name: names[pid] || st.scores[pid]?.name || "?", total: 0, last: 0 });
+      sc.total += v;
+      if (Number(q) === st.q) sc.last = v;
     }
   }
+  st.scores = scores;
   st.phase = "reveal";
   st.reveal = { correct: Q.a, dist, fact: Q.f, answered: answers.length };
+  st.reveals[st.q] = st.reveal;
   await s.setJSON("state", st);
   return st;
+}
+
+async function clearAnswers(s, game, q) {
+  const { blobs } = await s.list({ prefix: `a/${game}/${q}/` });
+  await Promise.all(blobs.map((b) => s.delete(b.key)));
 }
 
 export default async (req) => {
@@ -169,11 +185,25 @@ export default async (req) => {
   if (body.op === "reveal" && st.phase === "question") return json(200, await doReveal(s, st));
   if (body.op === "start" || body.op === "next") {
     if (st.phase === "question") return json(200, await doReveal(s, st));
-    if (st.q + 1 >= QUESTIONS.length) { st.phase = "end"; await s.setJSON("state", st); return json(200, st); }
-    st.q += 1; st.phase = "question"; st.startedAt = Date.now(); st.reveal = null;
+    if (st.phase === "end") return json(200, st);
+    if (st.q + 1 >= QUESTIONS.length) { st.phase = "end"; st.endedAt = Date.now(); await s.setJSON("state", st); return json(200, st); }
+    st.q += 1;
+    if (st.reveals[st.q]) { st.phase = "reveal"; st.reveal = st.reveals[st.q]; await s.setJSON("state", st); return json(200, st); }
+    await clearAnswers(s, st.game, st.q);
+    st.phase = "question"; st.startedAt = Date.now(); st.reveal = null;
     await s.setJSON("state", st);
     return json(200, st);
   }
-  if (body.op === "end") { st.phase = "end"; await s.setJSON("state", st); return json(200, st); }
+  // Retour arrière : réaffiche la correction de la question précédente, sans rien recompter.
+  if (body.op === "prev") {
+    if (st.phase === "end") { st.phase = "reveal"; st.reveal = st.reveals[st.q]; st.endedAt = 0; await s.setJSON("state", st); return json(200, st); }
+    if (st.phase === "question") delete st.pts[st.q];
+    if (st.q <= 0) return json(200, { ...st, atStart: true });
+    st.q -= 1; st.phase = "reveal"; st.reveal = st.reveals[st.q] || null;
+    if (!st.reveal) return json(200, await doReveal(s, st));
+    await s.setJSON("state", st);
+    return json(200, st);
+  }
+  if (body.op === "end") { st.phase = "end"; st.endedAt = Date.now(); await s.setJSON("state", st); return json(200, st); }
   return json(400, { error: "Opération inconnue" });
 };
