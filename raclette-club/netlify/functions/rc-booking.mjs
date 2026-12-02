@@ -22,7 +22,8 @@ export const handler = async (event) => {
         let rows = await sbSelect("rc_bookings", `stripe_session_id=eq.${encodeURIComponent(q.session_id)}&limit=1`);
         let b = await groupView(rows[0]);
         if (!b) return json(404, { error: "Réservation introuvable" });
-        if (b.status === "hold") {
+        if (b.status === "hold" || b.status === "expired") {
+          // Un hold expiré peut avoir été payé à la limite : Stripe fait foi, confirmPaidBooking réactive si la place est encore là.
           const s = await stripe("GET", `/checkout/sessions/${encodeURIComponent(q.session_id)}`);
           if (s.payment_status === "paid") {
             const r = await confirmPaidBooking(s.id, s.payment_intent);
