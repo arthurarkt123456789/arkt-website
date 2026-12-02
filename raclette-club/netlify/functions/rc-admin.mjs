@@ -48,6 +48,22 @@ export const handler = async (event) => {
         for (const r of rows) { if (r.group_id) { if (seen.has(r.group_id)) continue; seen.add(r.group_id); out.push(await groupView(r)); } else out.push(r); }
         return json(200, { bookings: out }, noStore);
       }
+      if (q.action === "stripe_search") {
+        // Recherche dans les paiements Stripe des 30 derniers jours (email, nom, téléphone, montant en centimes, référence résa)
+        const needle = String(q.q || "").trim().toLowerCase();
+        if (needle.length < 3) return json(400, { error: "Trois caractères minimum" });
+        const since = Math.floor(Date.now() / 1000) - 30 * 86400;
+        const hits = []; let starting_after = null, pages = 0;
+        do {
+          const r = await stripe("GET", `/charges?limit=100&created[gte]=${since}${starting_after ? `&starting_after=${starting_after}` : ""}`);
+          for (const c of r.data) {
+            const hay = [c.billing_details?.email, c.receipt_email, c.billing_details?.name, c.billing_details?.phone, c.description, c.metadata?.booking_id, String(c.amount)].filter(Boolean).join(" ").toLowerCase();
+            if (hay.includes(needle)) hits.push({ id: c.id, created: c.created, amount: c.amount, status: c.status, paid: c.paid, refunded: c.refunded, name: c.billing_details?.name || "", email: c.billing_details?.email || c.receipt_email || "", payment_intent: c.payment_intent || "", booking_id: c.metadata?.booking_id || "", message: c.outcome?.seller_message || c.failure_message || "" });
+          }
+          starting_after = r.has_more ? r.data[r.data.length - 1].id : null; pages++;
+        } while (starting_after && pages < 10);
+        return json(200, { hits }, noStore);
+      }
       if (q.action === "overview") {
         const rows = await sbRpc("rc_availability_range", { p_from: CONFIG.FIRST_DAY, p_to: CONFIG.LAST_DAY });
         return json(200, { days: rows }, noStore);
