@@ -12,6 +12,9 @@
 [functions."rc-pennylane-sync"]
   schedule = "*/15 * * * *"
 
+[functions."rc-reconcile"]
+  schedule = "@hourly"
+
 [[headers]]
   for = "/admin/*"
   [headers.values]

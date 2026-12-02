@@ -202,7 +202,7 @@ seed();
 // ---------- Serveur HTTP ----------
 const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".webp": "image/webp", ".ico": "image/x-icon" };
 const fns = {};
-for (const n of ["rc-availability", "rc-checkout", "rc-webhook", "rc-booking", "rc-admin", "rc-finance", "rc-pennylane-sync"]) fns[n] = (await import(`../netlify/functions/${n}.mjs`)).handler;
+for (const n of ["rc-availability", "rc-checkout", "rc-webhook", "rc-booking", "rc-admin", "rc-finance", "rc-pennylane-sync", "rc-reconcile"]) fns[n] = (await import(`../netlify/functions/${n}.mjs`)).handler;
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, process.env.URL);
@@ -215,6 +215,7 @@ http.createServer(async (req, res) => {
     if (!s) { res.writeHead(404); return res.end("session inconnue"); }
     if (url.searchParams.get("pay")) {
       s.payment_status = "paid";
+      if (url.searchParams.get("silent")) { res.writeHead(302, { Location: "/" }); return res.end(); } // paiement Stripe sans webhook
       if (url.searchParams.get("late")) bookings.filter((b) => b.stripe_session_id === s.id).forEach((b) => { b.status = "expired"; }); // simule un hold expiré avant le webhook
       const payload = JSON.stringify({ id: "evt_" + randomUUID().slice(0, 8), type: "checkout.session.completed", data: { object: s } });
       const t = Math.floor(Date.now() / 1000); const sig = createHmac("sha256", process.env.STRIPE_WEBHOOK_SECRET).update(`${t}.${payload}`).digest("hex");
