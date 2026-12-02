@@ -14,7 +14,8 @@ export const CONFIG = {
   KIDS_MAX_RATIO: 0.7,      // au plus 70 % d'enfants par réservation (web)
   FIRST_DAY: "2026-11-27",
   LAST_DAY: "2026-12-24",
-  HOLD_MINUTES: 30,
+  HOLD_MINUTES: 30,            // durée de la session Stripe (minimum Stripe)
+  HOLD_GRACE_WEB_MINUTES: 15,  // marge du hold en base au-delà de la session Stripe
   HOLD_GRACE_HOURS: 24,        // blocage admin : on annonce N h au client, on bloque N + 24 h en réalité
   BOOKING_CLOSE_MIN: 60,       // fermeture des résas en ligne : 60 min avant le service
   CANCEL_HOURS: 72,            // annulation client possible jusqu'à 72 h avant
@@ -358,7 +359,20 @@ export async function confirmPaidBooking(sessionId, paymentIntent) {
     return { booking: b, transitioned: true };
   }
   const rows = await sbSelect("rc_bookings", `stripe_session_id=eq.${encodeURIComponent(sessionId)}&limit=1`);
-  return { booking: await groupView(rows[0] || null), transitioned: false };
+  const b = rows[0] || null;
+  // Paiement arrivé sur une résa déjà expirée : on la réactive si la bulle a encore la place, sinon on alerte.
+  if (b && b.status === "expired" && !b.group_id) {
+    const usage = await sbSelect("rc_slot_usage", `slot_id=eq.${b.slot_id}&limit=1`);
+    const u = usage[0];
+    const fits = u && u.status === "open" && (b.seats >= CONFIG.PRIVATE_MIN ? u.used === 0 : u.free >= b.seats);
+    if (fits) {
+      const upd = await sbPatch("rc_bookings", `id=eq.${b.id}&status=eq.expired`, { status: "paid", paid_at: new Date().toISOString(), stripe_payment_intent: paymentIntent || null, expires_at: null, notes: [b.notes, "Paiement reçu après expiration du blocage : résa réactivée automatiquement"].filter(Boolean).join("\n") });
+      if (upd.length) { await notifyConfirmation(upd[0]); return { booking: upd[0], transitioned: true }; }
+    } else {
+      await sendEmail({ to: CONFIG.NOTIFY_EMAIL, subject: `[Raclette Club] PAIEMENT SANS PLACE · ${b.date} ${svcLabel(b)} · ${b.seats} pers. · ${b.name}`, html: `<p style="font-family:Arial,sans-serif;font-size:14px">${esc(b.name)} (${esc(b.email || "")}, ${esc(b.phone || "")}) a payé ${eur(b.amount_cents)} alors que son blocage avait expiré et que la bulle ${b.bubble} du ${esc(fmtDate(b.date))} ${esc(svcLabel(b))} n'a plus la place. Référence ${b.id.slice(0, 8).toUpperCase()}, paiement Stripe ${esc(paymentIntent || "")}. À replacer dans une autre bulle (Créneau) puis passer en payée, ou à rembourser.</p>` });
+    }
+  }
+  return { booking: await groupView(b), transitioned: false };
 }
 
 export async function notifyConfirmation(b) {

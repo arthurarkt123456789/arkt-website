@@ -36,7 +36,7 @@ export const handler = async (event) => {
     booking = await sbRpc("rc_hold", {
       p_date: date, p_service: service, p_adults: adults, p_kids: kids,
       p_name: name, p_email: email, p_phone: phone, p_notes: notes,
-      p_amount_cents: amount, p_hold_minutes: CONFIG.HOLD_MINUTES, p_source: "web", p_status: "hold",
+      p_amount_cents: amount, p_hold_minutes: CONFIG.HOLD_MINUTES + CONFIG.HOLD_GRACE_WEB_MINUTES, p_source: "web", p_status: "hold",
     });
   } catch (e) {
     if (/NO_CAPACITY/.test(e.message)) return json(409, { error: seats >= CONFIG.PRIVATE_MIN ? "Plus de bulle libre à privatiser sur ce service" : "Plus assez de places sur ce service pour ce groupe" });
@@ -58,7 +58,8 @@ export const handler = async (event) => {
       customer_email: email,
       client_reference_id: booking.id,
       line_items: lineItems,
-      // Stripe impose un minimum de 30 min ; aligné sur le hold.
+      // Stripe impose un minimum de 30 min. Le hold en base dure HOLD_GRACE_WEB_MINUTES de plus : un paiement
+      // engagé juste avant l'échéance Stripe arrive encore sur une résa active, pas sur une résa expirée.
       expires_at: Math.floor(Date.now() / 1000) + CONFIG.HOLD_MINUTES * 60,
       success_url: `${base}/merci/?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${base}/?date=${date}&service=${encodeURIComponent(service)}&cancelled=1`,

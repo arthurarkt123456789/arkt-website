@@ -215,6 +215,7 @@ http.createServer(async (req, res) => {
     if (!s) { res.writeHead(404); return res.end("session inconnue"); }
     if (url.searchParams.get("pay")) {
       s.payment_status = "paid";
+      if (url.searchParams.get("late")) bookings.filter((b) => b.stripe_session_id === s.id).forEach((b) => { b.status = "expired"; }); // simule un hold expiré avant le webhook
       const payload = JSON.stringify({ id: "evt_" + randomUUID().slice(0, 8), type: "checkout.session.completed", data: { object: s } });
       const t = Math.floor(Date.now() / 1000); const sig = createHmac("sha256", process.env.STRIPE_WEBHOOK_SECRET).update(`${t}.${payload}`).digest("hex");
       const r = await fns["rc-webhook"]({ httpMethod: "POST", headers: { "stripe-signature": `t=${t},v1=${sig}` }, body: payload });
