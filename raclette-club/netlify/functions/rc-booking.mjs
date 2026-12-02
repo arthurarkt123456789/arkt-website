@@ -1,6 +1,7 @@
 // GET /.netlify/functions/rc-booking?session_id=cs_...   -> page merci
 // GET /.netlify/functions/rc-booking?id=<uuid>&t=<token>  -> page annulation (lecture)
 // POST /.netlify/functions/rc-booking { id, t }           -> annulation client + remboursement Stripe
+import { reconcileExpired } from "./rc-reconcile.mjs";
 import { CONFIG, json, sbSelect, stripe, confirmPaidBooking, createCheckoutForBooking, minutesUntil, sendEmail, fmtDate, svcLabel, cancelEmailHtml, groupView, cancelBooking, shownExpiry } from "../lib/rc.mjs";
 
 const publicView = (b) => ({
@@ -16,6 +17,13 @@ export const handler = async (event) => {
   try {
     if (event.httpMethod === "GET") {
       const q = event.queryStringParameters || {};
+
+      if (q.reconcile) {
+        // Passe de rapprochement à la demande (les fonctions planifiées ne sont pas appelables en direct sur Netlify).
+        // Réponse publique : des compteurs seulement, le détail part par mail à l'équipe via les confirmations.
+        const r = await reconcileExpired(Math.min(30, Number(q.reconcile) || 3));
+        return json(200, { checked: r.checked, reactivated: r.reactivated.length, paid_no_room: r.paid_no_room.length, errors: r.errors }, { "Cache-Control": "no-store" });
+      }
 
       if (q.session_id) {
         // Le webhook peut arriver après la redirection : on vérifie Stripe directement.

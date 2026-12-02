@@ -1,6 +1,6 @@
 // Toutes les heures : rapproche les blocages expirés avec Stripe. Un paiement validé à la limite de la session
 // peut arriver sur une résa déjà expirée ; Stripe fait foi et confirmPaidBooking réactive la résa (ou alerte).
-// GET /.netlify/functions/rc-reconcile?days=3 lance la même passe à la demande (lecture Stripe seule, idempotent).
+// À la demande : GET /.netlify/functions/rc-booking?reconcile=7 (jours), lecture Stripe seule, idempotent, compteurs seulement.
 import { json, sbSelect, stripe, confirmPaidBooking } from "../lib/rc.mjs";
 
 export async function reconcileExpired(days = 3, max = 200) {
