@@ -115,6 +115,40 @@
       ticking=false;
     });
   }
+
+  /* charte : onglets de ton */
+  var vt=[].slice.call(d.querySelectorAll('.vtabs button')),vp=[].slice.call(d.querySelectorAll('.vpanel'));
+  vt.forEach(function(b,i){b.addEventListener('click',function(){vt.forEach(function(x,j){x.setAttribute('aria-selected',j===i?'true':'false');});vp.forEach(function(x,j){x.classList.toggle('on',j===i);});});});
+  /* charte : fonds du logo */
+  var lm=d.getElementById('lgmain'),lc=d.getElementById('lgcap');
+  [].forEach.call(d.querySelectorAll('.lgpick button'),function(b,_,all){
+    b.addEventListener('click',function(){
+      [].forEach.call(d.querySelectorAll('.lgpick button'),function(x){x.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true');
+      var bg=b.getAttribute('data-bg');
+      if(bg==='lf'){lm.className='lgmain lf lf-rise';lm.style.background='';}else{lm.className='lgmain';lm.style.background=bg;}
+      lm.style.color=b.getAttribute('data-fg');lc.textContent=b.getAttribute('data-cap');
+    });
+  });
+  /* charte : copier une couleur */
+  [].forEach.call(d.querySelectorAll('.chip[data-hex]'),function(c){
+    c.addEventListener('click',function(){
+      var h=c.getAttribute('data-hex'),cp=c.querySelector('.cp');
+      try{navigator.clipboard.writeText(h);}catch(e){}
+      if(cp){cp.textContent='Copié';c.classList.add('copied');setTimeout(function(){cp.textContent='Copier';c.classList.remove('copied');},1400);}
+    });
+  });
+  /* charte : progression du déroulé */
+  var rit=d.querySelector('[data-rit]');
+  function ritUpdate(){
+    if(!rit||!rit.offsetParent)return;
+    var r=rit.getBoundingClientRect(),vh=window.innerHeight;
+    var p=Math.max(0,Math.min(1,(vh*0.75-r.top)/(r.height+vh*0.25)));
+    rit.style.setProperty('--rp',p.toFixed(3));
+    var steps=rit.querySelectorAll(':scope > div');
+    [].forEach.call(steps,function(s,i){s.classList.toggle('lit',p>=(i/steps.length)+0.02);});
+  }
+  window.addEventListener('scroll',ritUpdate,{passive:true});
   window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('resize',place);
   if(d.fonts&&d.fonts.ready)d.fonts.ready.then(place);
