@@ -7,6 +7,7 @@
    La variable d'environnement CLIENTS_CODE_<ESPACE> (ex. CLIENTS_CODE_PALAUMA), si elle existe, remplace l'empreinte. */
 const ESPACES = {
   palauma: '158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab',
+   muse: '158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab',
 };
 
 const COOKIE = 'arkt_clients';
