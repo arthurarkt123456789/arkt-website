@@ -1,5 +1,6 @@
 import { createServer } from 'vite';
 import { clientsIndexHtml } from './scripts/clients-page.mjs';
+import { auditHtml } from './scripts/audit-page.mjs';
 import { fileURLToPath } from 'url';
 import { readFile, writeFile, mkdir, readdir, unlink } from 'fs/promises';
 import path from 'path';
@@ -272,6 +273,25 @@ async function prerenderDevis(vite) {
   await writeFile(path.join(__dirname, 'netlify/functions/devis-data.generated.json'), JSON.stringify(index));
 }
 
+/* Mini-audits de prospection : content/audit/{slug}.json -> dist/audit/{slug}/index.html.
+   Pas de page d'index : la liste des entreprises auditées ne doit pas être exposée.
+   Les fichiers content/audit/_*.json (réglages, modèles) ne sont jamais publiés. */
+async function prerenderAudits() {
+  const dir = path.join(__dirname, 'content/audit');
+  const files = (await readdir(dir).catch(() => [])).filter((f) => f.endsWith('.json') && !f.startsWith('_'));
+  const reglages = JSON.parse(await readFile(path.join(dir, '_reglages.json'), 'utf-8').catch(() => '{}'));
+  for (const file of files) {
+    const slug = file.replace(/\.json$/, '');
+    const audit = JSON.parse(await readFile(path.join(dir, file), 'utf-8'));
+    if (audit.slug && audit.slug !== slug) console.warn(`⚠ ${file} : slug "${audit.slug}" ≠ nom du fichier, le nom du fichier fait foi`);
+    audit.slug = slug;
+    const out = path.join(__dirname, 'dist/audit', slug);
+    await mkdir(out, { recursive: true });
+    await writeFile(path.join(out, 'index.html'), auditHtml(audit, reglages));
+    console.log(`✓ Audit /audit/${slug}/`);
+  }
+}
+
 async function prerender() {
   const vite = await createServer({
     root: __dirname,
@@ -308,6 +328,7 @@ async function prerender() {
     }
 
     await prerenderDevis(vite);
+    await prerenderAudits();
   } finally {
     await vite.close();
   }

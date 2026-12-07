@@ -22,6 +22,18 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
+# Mini-audits de prospection : jamais indexés, jamais mis en cache
+[[headers]]
+  for = "/audit/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/audit-assets/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+
 # Médias servis aux outils de publication (Buffer) : jamais indexés
 [[headers]]
   for = "/medias/*"
