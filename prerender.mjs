@@ -1,6 +1,5 @@
 import { createServer } from 'vite';
 import { clientsIndexHtml } from './scripts/clients-page.mjs';
-import { auditHtml } from './scripts/audit-page.mjs';
 import { fileURLToPath } from 'url';
 import { readFile, writeFile, mkdir, readdir, unlink } from 'fs/promises';
 import path from 'path';
@@ -274,22 +273,38 @@ async function prerenderDevis(vite) {
 }
 
 /* Mini-audits de prospection : content/audit/{slug}.json -> dist/audit/{slug}/index.html.
+   Même principe que les devis : gabarit dist/audit.html, rendu serveur de arkt/audit/AuditPage.jsx.
    Pas de page d'index : la liste des entreprises auditées ne doit pas être exposée.
    Les fichiers content/audit/_*.json (réglages, modèles) ne sont jamais publiés. */
-async function prerenderAudits() {
+async function prerenderAudits(vite) {
   const dir = path.join(__dirname, 'content/audit');
   const files = (await readdir(dir).catch(() => [])).filter((f) => f.endsWith('.json') && !f.startsWith('_'));
-  const reglages = JSON.parse(await readFile(path.join(dir, '_reglages.json'), 'utf-8').catch(() => '{}'));
-  for (const file of files) {
-    const slug = file.replace(/\.json$/, '');
-    const audit = JSON.parse(await readFile(path.join(dir, file), 'utf-8'));
-    if (audit.slug && audit.slug !== slug) console.warn(`⚠ ${file} : slug "${audit.slug}" ≠ nom du fichier, le nom du fichier fait foi`);
-    audit.slug = slug;
-    const out = path.join(__dirname, 'dist/audit', slug);
-    await mkdir(out, { recursive: true });
-    await writeFile(path.join(out, 'index.html'), auditHtml(audit, reglages));
-    console.log(`✓ Audit /audit/${slug}/`);
+  const gabarit = path.join(__dirname, 'dist/audit.html');
+
+  if (files.length) {
+    const reglages = JSON.parse(await readFile(path.join(dir, '_reglages.json'), 'utf-8').catch(() => '{}'));
+    const { renderAudit } = await vite.ssrLoadModule('/arkt/audit/ssr-audit.jsx');
+    const template = await readFile(gabarit, 'utf-8');
+
+    for (const file of files) {
+      const slug = file.replace(/\.json$/, '');
+      const audit = JSON.parse(await readFile(path.join(dir, file), 'utf-8'));
+      if (audit.slug && audit.slug !== slug) console.warn(`⚠ ${file} : slug "${audit.slug}" ≠ nom du fichier, le nom du fichier fait foi`);
+      audit.slug = slug;
+
+      const title = ['Mini-audit', audit.societe, 'ARKT'].filter(Boolean).join(' · ');
+      const html = template
+        .replace(/<title>[^<]*<\/title>/, `<title>${escAttr(title)}</title>`)
+        .replace('<div id="root"></div>', `<div id="root">${renderAudit(audit, reglages)}</div><script>window.__AUDIT__=${safeJson({ audit, reglages })}</script>`);
+      const out = path.join(__dirname, 'dist/audit', slug);
+      await mkdir(out, { recursive: true });
+      await writeFile(path.join(out, 'index.html'), html);
+      console.log(`✓ Audit /audit/${slug}/`);
+    }
   }
+
+  /* le gabarit ne doit pas être servi tel quel */
+  await unlink(gabarit).catch(() => {});
 }
 
 async function prerender() {
@@ -328,7 +343,7 @@ async function prerender() {
     }
 
     await prerenderDevis(vite);
-    await prerenderAudits();
+    await prerenderAudits(vite);
   } finally {
     await vite.close();
   }
