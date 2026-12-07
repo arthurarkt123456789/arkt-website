@@ -217,10 +217,22 @@ html.js .au-reveal.in { opacity: 1; transform: none; }
 .au-rdv h2 { font-size: clamp(40px, 6.4vw, 88px); max-width: 14ch; }
 .au-rdv p { margin-top: 16px; font-size: 18px; max-width: 46ch; }
 
-.au-foot { background: var(--dark); color: var(--on-dark-dim); font-size: 12.5px; padding: 28px 0; }
-.au-foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
+.au-foot { background: var(--dark); color: var(--on-dark-dim); font-size: 12.5px; padding: 0 0 28px; }
+.au-foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding-top: 24px; }
 .au-foot a { color: inherit; text-decoration: none; }
 .au-foot a:hover { color: var(--on-dark); }
+
+/* ---------- signature de fin de page ---------- */
+.au-signature { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: clamp(20px, 3vw, 44px); padding: clamp(40px, 7vh, 72px) 0; border-bottom: 1px solid var(--line-dark); color: var(--on-dark); }
+.au-signature-photo { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--dark), 0 0 0 5px var(--accent), 0 18px 40px -14px rgba(242,83,63,0.6); }
+.au-signature-who strong { display: block; font-size: clamp(34px, 4vw, 48px); font-weight: 800; }
+.au-signature-who span { display: block; margin-top: 8px; font-size: 16px; color: var(--on-dark-dim); }
+.au-signature-contact { display: grid; gap: 10px; font-size: 16px; }
+.au-signature-contact li { display: flex; align-items: center; gap: 12px; }
+.au-signature-contact svg { width: 20px; height: 20px; flex: none; color: var(--accent); }
+.au-signature-contact a { color: var(--on-dark); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .2s; }
+.au-signature-contact a:hover { border-color: var(--accent); }
+.au-signature-logo img { height: 34px; width: auto; opacity: .9; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1040px) {
@@ -228,6 +240,10 @@ html.js .au-reveal.in { opacity: 1; transform: none; }
   .au-team-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
+  .au-signature { grid-template-columns: auto minmax(0, 1fr); row-gap: 24px; }
+  .au-signature-contact { grid-column: 1 / -1; }
+  .au-signature-logo { grid-column: 1 / -1; }
+  .au-signature-photo { width: 84px; height: 84px; }
   .au-top-label { display: none; }
   .au-frein-body, .au-cent-main, .au-hello-in, .au-const { grid-template-columns: minmax(0, 1fr); }
   .au-cent-cards, .au-phases { grid-template-columns: minmax(0, 1fr); }
