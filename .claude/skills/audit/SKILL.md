@@ -28,7 +28,7 @@ Le bloc audit prend les couleurs de l'entreprise. Le reste de la page garde cell
 6. `lecture` : la thèse en deux phrases, puis les actifs de la marque (4 au plus).
 7. `freins` : trois freins de marque (positionnement, architecture de marques, récit, marque employeur, etc.). Chacun : `faits` vérifiés, `freine` (quel levier du projet est ralenti), `question` (l'arbitrage stratégique). Une capture datée pour le frein le plus fort. Aucune capture d'une interface où Arthur est connecté.
 8. `echeance` : la date réelle qui donne un rendez-vous au travail de marque (centenaire, ouverture, salon). C'est la pièce centrale de la page : années, texte, ce qu'elle peut porter, jalons. À omettre s'il n'y en a pas.
-9. `ambition` : ce qu'ARKT viserait pour l'entreprise, puis trois phases alignées sur l'offre (Clarifier, Piloter, Activer) avec leur période.
+9. `ambition` : ce qu'ARKT viserait pour l'entreprise. Puis `proposition` : la direction marketing externalisée, nommée dans le titre de la partie, ce qu'elle comprend, et trois temps alignés sur l'offre (Clarifier, Piloter, Activer) avec leur période.
 10. `aparte` : un point technique urgent, hors analyse. Une à deux phrases. Facultatif.
 11. `sources` : toutes les sources, avec la date du relevé.
 12. `couleurs` : relevées sur le site de la cible (`primaire`, `texte`, `fond`, `clair`). Ne pas reprendre son logo.
@@ -43,6 +43,7 @@ Le bloc audit prend les couleurs de l'entreprise. Le reste de la page garde cell
 - Un fait non vérifié à l'écran ne figure pas dans l'audit. Chaque chiffre porte sa source.
 - Une citation par source, courte. Le reste est reformulé.
 - Formuler « vu de l'extérieur » tout ce qui touche à l'organisation interne de la cible.
+- Les mots « direction marketing externalisée » figurent en titre de partie et dans la présentation d'ARKT.
 - ARKT est une équipe : « nous avons accompagné », « nous ferions ». Le « je » est réservé au mot d'Arthur et à sa présentation.
 - Vouvoiement. Phrases courtes. Une idée par phrase.
 - Aucun libellé en capitales espacées dans le bloc audit. Pas de ligne « Préparé pour… » au-dessus du titre.

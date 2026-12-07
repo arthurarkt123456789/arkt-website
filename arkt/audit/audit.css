@@ -65,6 +65,10 @@ html.js .au-reveal.in { opacity: 1; transform: none; }
 .au-part-title { font-size: clamp(26px, 3.3vw, 40px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; }
 .au-lead { font-size: 17px; max-width: 64ch; opacity: .8; }
 .au-cap { margin-top: 22px; font-size: clamp(26px, 3.6vw, 46px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; color: var(--c-prim); max-width: 22ch; text-wrap: balance; }
+.au-cap-wide { max-width: 30ch; margin-top: 4px; }
+.au-inclus { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.au-inclus li { border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px 20px; font-size: 16px; line-height: 1.4; font-weight: 600; position: relative; padding-top: 44px; }
+.au-inclus li::before { content: ""; position: absolute; left: 20px; top: 20px; width: 22px; height: 3px; background: var(--c-prim); }
 .au-sub { margin-top: clamp(30px, 4.5vh, 44px); font-size: 15px; font-weight: 600; opacity: .66; }
 .au-src { margin-top: 16px; font-size: 13px; opacity: .62; }
 
@@ -149,6 +153,7 @@ html.js .au-reveal.in { opacity: 1; transform: none; }
 .au-hello h2 { font-size: clamp(40px, 6.2vw, 82px); }
 .au-hello h2 em { font-style: normal; color: var(--accent); }
 .au-hello p { margin-top: 20px; font-size: 17px; color: var(--on-dark-dim); max-width: 58ch; }
+.au-hello .au-hello-tag { margin-top: 18px; font-size: clamp(18px, 2vw, 23px); font-weight: 600; color: var(--on-dark); max-width: none; }
 .au-hello p strong { color: var(--on-dark); font-weight: 500; }
 .au-team { margin-top: clamp(40px, 7vh, 72px); border-top: 1px solid var(--line-dark); padding-top: 26px; }
 .au-team-title { font-size: 15px; font-weight: 600; color: var(--on-dark-dim); }
@@ -183,7 +188,7 @@ html.js .au-reveal.in { opacity: 1; transform: none; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1040px) {
-  .au-cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .au-cards-4, .au-inclus { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .au-team-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
@@ -195,7 +200,7 @@ html.js .au-reveal.in { opacity: 1; transform: none; }
   .au-cent { border-radius: 18px; }
 }
 @media (max-width: 560px) {
-  .au-cards-4 { grid-template-columns: minmax(0, 1fr); }
+  .au-cards-4, .au-inclus { grid-template-columns: minmax(0, 1fr); }
   .au-team-list { grid-template-columns: minmax(0, 1fr); }
   .au-part-head { gap: 12px; }
   .au-jalons { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; border-top: 0; }
