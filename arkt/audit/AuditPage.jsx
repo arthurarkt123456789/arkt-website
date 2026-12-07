@@ -281,11 +281,26 @@ export default function AuditPage({ audit, reglages = {} }) {
             {a.ambition && (
               <Partie n={++n} titre={typo(a.ambition.titre)} className="au-part-noline">
                 <p className="au-these">{typo(a.ambition.texte)}</p>
-                {a.ambition.phases?.length > 0 && (
+              </Partie>
+            )}
+
+            {/* la proposition : direction marketing externalisée, en titre de partie */}
+            {a.proposition && (
+              <Partie n={++n} titre={typo(a.proposition.titre)}>
+                {a.proposition.texte && <p className="au-cap au-cap-wide">{typo(a.proposition.texte)}</p>}
+                {a.proposition.inclus?.length > 0 && (
                   <>
-                    <h3 className="au-sub">{typo(a.ambition.phases_titre)}</h3>
+                    <h3 className="au-sub">{typo(a.proposition.inclus_titre || "Ce que cela comprend")}</h3>
+                    <ul className="au-inclus">
+                      {a.proposition.inclus.map((t) => <li key={t}>{typo(t)}</li>)}
+                    </ul>
+                  </>
+                )}
+                {a.proposition.phases?.length > 0 && (
+                  <>
+                    <h3 className="au-sub">{typo(a.proposition.phases_titre || "Les étapes")}</h3>
                     <div className="au-phases">
-                      {a.ambition.phases.map((p, i) => (
+                      {a.proposition.phases.map((p, i) => (
                         <article key={p.offre} className="au-phase">
                           <div className="au-phase-top">
                             <span className="au-phase-n">{i + 1}</span>
@@ -318,7 +333,8 @@ export default function AuditPage({ audit, reglages = {} }) {
               <div className="au-hello-photo au-reveal"><img src={PORTRAIT} alt="Arthur Barret" loading="lazy" /></div>
               <div className="au-reveal">
                 <h2 className="au-display">Bonjour, je suis Arthur, <em>fondateur d'ARKT.</em></h2>
-                <p><strong>ARKT est un cabinet de conseil en stratégie de marque, à Marseille.</strong> Nous clarifions le positionnement des entreprises qui changent de dimension. Puis nous pilotons leur marketing dans la durée, en direction marketing externalisée.</p>
+                <p className="au-hello-tag">Conseil en stratégie de marque. Direction marketing externalisée.</p>
+                <p><strong>ARKT est un cabinet de conseil en stratégie de marque, à Marseille.</strong> Nous clarifions le positionnement des entreprises qui changent de dimension. Puis nous devenons leur direction marketing externalisée{NB}: un cap, des prestataires coordonnés, un point de pilotage chaque mois.</p>
                 <p>Avant ARKT : plus de dix ans à la tête de directions marketing et commerciales, dont Vestiaire Collective et Selency. Cofondateur de La Meulerie.</p>
               </div>
             </div>

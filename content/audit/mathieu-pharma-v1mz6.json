@@ -132,16 +132,39 @@
       }
     ],
     "jalons": [
-      { "an": "1928", "texte": "Création à Marseille" },
-      { "an": "2025", "texte": "Reprise" },
-      { "an": "2027", "texte": "Préparation" },
-      { "an": "2028", "texte": "Centenaire" }
+      {
+        "an": "1928",
+        "texte": "Création à Marseille"
+      },
+      {
+        "an": "2025",
+        "texte": "Reprise"
+      },
+      {
+        "an": "2027",
+        "texte": "Préparation"
+      },
+      {
+        "an": "2028",
+        "texte": "Centenaire"
+      }
     ]
   },
   "ambition": {
     "titre": "Notre ambition pour Mathieu Pharma",
-    "texte": "Que Mathieu Pharma aborde son centenaire en maison de marques de pharmacie, reconnue au-delà de sa région d'origine. Que son récit de transmission soit repris par ses pharmaciens, ses équipes et ses futurs partenaires.",
-    "phases_titre": "Comment nous y travaillerions",
+    "texte": "Que Mathieu Pharma aborde son centenaire en maison de marques de pharmacie, reconnue au-delà de sa région d'origine. Que son récit de transmission soit repris par ses pharmaciens, ses équipes et ses futurs partenaires."
+  },
+  "proposition": {
+    "titre": "Notre proposition : une direction marketing externalisée",
+    "texte": "ARKT devient votre direction marketing, de 2027 au centenaire. Vous n'avez pas de directeur marketing à recruter.",
+    "inclus_titre": "Ce que cela comprend",
+    "inclus": [
+      "Un point de pilotage mensuel avec la direction",
+      "Les arbitrages et la validation des actions",
+      "La coordination de vos prestataires",
+      "La cohérence de l'ensemble, du site aux commerciaux"
+    ],
+    "phases_titre": "Trois temps jusqu'en 2028",
     "phases": [
       {
         "offre": "Clarifier",
@@ -157,7 +180,7 @@
       {
         "offre": "Piloter",
         "quand": "2027",
-        "titre": "La direction marketing externalisée",
+        "titre": "Le déploiement, mois après mois",
         "actions": [
           "Identité, site et supports commerciaux alignés sur la plateforme",
           "Prise de parole des dirigeants, marque employeur",
@@ -180,5 +203,9 @@
   },
   "aparte": "Hors analyse de marque, un point technique à traiter sans attendre : le code de votre page d'accueil contient un lien caché vers un site turc de résultats de football (puanmerkezim.com). Il est invisible à l'écran et lisible par les moteurs de recherche.",
   "sources": "mathieupharma.fr (27 pages), pages LinkedIn et Facebook de l'entreprise, Le Journal des Entreprises (26 juin 2025), CFNews (4 juin 2025), pharmacie-lamalgue.fr, registre du commerce. Relevé du 7 décembre 2026.",
-  "projets": ["adsdesign", "palauma", "lademeure"]
+  "projets": [
+    "meulerie",
+    "palauma",
+    "horsdoeuvre"
+  ]
 }
