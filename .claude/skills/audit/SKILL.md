@@ -6,36 +6,44 @@ description: Monte un mini-audit de prospection ARKT pour une entreprise cible, 
 # Mini-audit de prospection ARKT
 
 Page courte envoyée par mail à un dirigeant pour décrocher un rendez-vous.
+C'est une lecture de marque de cabinet de conseil : le projet de l'entreprise, ce qui le freine côté marque, l'ambition d'ARKT.
+Les constats techniques ou opérationnels (site, réseaux, outils) servent de preuves. Ils ne font jamais le titre d'une partie.
 Le bloc audit prend les couleurs de l'entreprise. Le reste de la page garde celles d'ARKT.
 
 ## Fichiers
 
 - `content/audit/mathieu-pharma-v1mz6.json` : structure exacte d'un audit.
 - `content/audit/_reglages.json` : `rdv_url`, lien Calendly commun à tous les audits (`https://calendly.com/arthur-arkt-conseil/echange`). Vide : le bouton ouvre un mail.
-- `scripts/audit-page.mjs` : gabarit de la page. La mention de fin d'audit y est fixée (`MENTION_DEFAUT`).
+- `arkt/audit/AuditPage.jsx` et `arkt/audit/audit.css` : gabarit React de la page, rendu au build comme les devis. La mention de fin d'audit y est fixée (`MENTION_DEFAUT`).
 - `public/audit-assets/{slug}/` : captures d'écran.
-- `arkt/data.js` : projets (`featured` et `grid`) pour le bloc « J'ai déjà accompagné ».
+- `arkt/data.js` : projets, équipe.
 
 ## Étapes
 
-1. Relever les faits à l'écran, le jour même : site, page LinkedIn, autres réseaux, registre du commerce. Noter la page et la date de chaque fait.
-2. `intro` : le mot d'Arthur sous le titre. Première personne, 3 à 4 phrases. Il commence par le prénom du dirigeant et dit ce qui a été regardé. La page le signe « Arthur Barret, fondateur d'ARKT » avec la date.
-3. Retenir trois constats, un par poste : site, LinkedIn, prospection (catalogue, lettre d'information, CRM). Adapter le troisième poste au métier de la cible.
-4. Chaque constat : `faits` (2 à 3, vérifiés), `cout` (ce que cela coûte à l'entreprise), `action` (ce qu'ARKT ferait).
-5. Une capture datée pour le constat le plus fort. Recadrer sur le passage concerné. Aucune capture d'une interface où Arthur est connecté.
-6. `echeance` : une date réelle de l'entreprise (anniversaire, ouverture, salon). À omettre s'il n'y en a pas.
-7. `plan` : trois périodes d'un mois, deux actions chacune. Il décrit une direction marketing externalisée dans la durée.
-8. `couleurs` : relevées sur le site de la cible (`primaire`, `texte`, `fond`, `clair`). Ne pas reprendre son logo.
-9. `projets` : 3 identifiants de `arkt/data.js`, choisis selon le secteur et les constats. `phrase` : une phrase tirée des textes du projet.
-10. Slug : nom de la société en kebab-case sans accents + `-` + 5 caractères aléatoires [a-z0-9].
-11. `npm run build`, contrôler `dist/audit/{slug}/index.html` sur ordinateur et sur mobile.
-12. Montrer la page à Arthur. Attendre sa validation avant de pousser sur `master`.
-13. Donner l'URL : `https://arkt-conseil.com/audit/{slug}/`. Renseigner la ligne de la cible dans la Sheet « Prospection ARKT ».
+1. Lire le projet de l'entreprise dans ses propres mots : interviews, presse, communiqués, annonces de reprise ou de levée. Noter la source et la date.
+2. Relever les faits à l'écran, le jour même : site (toutes les pages du menu), LinkedIn, autres réseaux, registre du commerce, revendeurs. Noter la page et la date de chaque fait.
+3. `titre` : la question de marque que pose le projet. Elle contient le nom de l'entreprise.
+4. `intro` : le mot d'Arthur sous le titre. Première personne. Il commence par le prénom du dirigeant, dit ce qui a été lu et regardé, parle de l'équipe au « nous », finit par sa conviction. La page le signe avec sa photo et la date.
+5. `projet` : l'ambition annoncée, les leviers (4 au plus), ce qui ne doit pas changer, la source.
+6. `lecture` : la thèse en deux phrases, puis les actifs de la marque (4 au plus).
+7. `freins` : trois freins de marque (positionnement, architecture de marques, récit, marque employeur, etc.). Chacun : `faits` vérifiés, `freine` (quel levier du projet est ralenti), `question` (l'arbitrage stratégique). Une capture datée pour le frein le plus fort. Aucune capture d'une interface où Arthur est connecté.
+8. `echeance` : la date réelle qui donne un rendez-vous au travail de marque (centenaire, ouverture, salon). C'est la pièce centrale de la page : années, texte, ce qu'elle peut porter, jalons. À omettre s'il n'y en a pas.
+9. `ambition` : ce qu'ARKT viserait pour l'entreprise, puis trois phases alignées sur l'offre (Clarifier, Piloter, Activer) avec leur période.
+10. `aparte` : un point technique urgent, hors analyse. Une à deux phrases. Facultatif.
+11. `sources` : toutes les sources, avec la date du relevé.
+12. `couleurs` : relevées sur le site de la cible (`primaire`, `texte`, `fond`, `clair`). Ne pas reprendre son logo.
+13. `projets` : 3 identifiants de `arkt/data.js`, choisis selon le secteur et la situation. Ils s'affichent en carrousels, comme sur l'accueil et les devis.
+14. Slug : nom de la société en kebab-case sans accents + `-` + 5 caractères aléatoires [a-z0-9].
+15. `npm run build`, contrôler `dist/audit/{slug}/index.html` sur ordinateur et sur mobile.
+16. Pousser sur une branche, ouvrir une PR, montrer l'aperçu à Arthur. Attendre sa validation avant de fusionner dans `master`.
+17. Donner l'URL : `https://arkt-conseil.com/audit/{slug}/`. Renseigner la ligne de la cible dans la Sheet « Prospection ARKT ».
 
 ## Règles
 
-- Un fait non vérifié à l'écran ne figure pas dans l'audit.
+- Un fait non vérifié à l'écran ne figure pas dans l'audit. Chaque chiffre porte sa source.
+- Une citation par source, courte. Le reste est reformulé.
 - Formuler « vu de l'extérieur » tout ce qui touche à l'organisation interne de la cible.
+- ARKT est une équipe : « nous avons accompagné », « nous ferions ». Le « je » est réservé au mot d'Arthur et à sa présentation.
 - Vouvoiement. Phrases courtes. Une idée par phrase.
 - Aucun libellé en capitales espacées dans le bloc audit. Pas de ligne « Préparé pour… » au-dessus du titre.
 - Aucun tiret cadratin. Aucune tournure « ce n'est pas X, c'est Y », ni variante.

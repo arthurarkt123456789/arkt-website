@@ -1,0 +1,205 @@
+/* ============================================================
+   ARKT · page de mini-audit de prospection (/audit/[slug])
+   S'appuie sur les tokens de styles.css.
+   Le bloc .au-audit lit les couleurs de l'entreprise auditée (--c-*).
+   ============================================================ */
+
+.au {
+  --ink: #15140F;
+  --ink-dim: #6E6A5F;
+  --dark: #15140F;
+  --on-dark: #F3F1EA;
+  --on-dark-dim: rgba(243,241,234,0.64);
+  --line: rgba(19,19,17,0.12);
+  --line-dark: rgba(243,241,234,0.16);
+  --display: "Big Shoulders Display", var(--sans);
+  background: var(--dark);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.55;
+}
+/* remise à zéro sans spécificité : les classes ci-dessous gardent la main */
+:where(.au) :where(h1, h2, h3, h4, p, ul, ol, figure) { margin: 0; }
+:where(.au) :where(ul, ol) { padding: 0; list-style: none; }
+:where(.au) img { max-width: 100%; display: block; }
+
+.au-wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 72px); }
+.au-display { font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: -0.005em; line-height: 0.94; text-wrap: balance; }
+
+html.js .au-reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+html.js .au-reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { html.js .au-reveal { opacity: 1; transform: none; transition: none; } }
+
+/* ---------- barre ARKT ---------- */
+.au-top { position: sticky; top: 0; z-index: 20; background: rgba(21,20,15,0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line-dark); }
+.au-top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 62px; max-width: calc(1180px + 2 * clamp(20px, 5vw, 72px)); margin: 0 auto; padding: 0 clamp(20px, 5vw, 72px); }
+.au-brand img { height: 28px; width: auto; }
+.au-top-label { color: var(--on-dark-dim); font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.au-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 24px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; transition: transform .2s, opacity .2s; }
+.au-btn:hover { transform: translateY(-1px); opacity: .92; }
+.au-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.au-btn-accent { background: var(--accent); color: #fff; }
+.au-btn-small { padding: 9px 18px; font-size: 13px; }
+.au-btn-prim { background: var(--c-prim); color: #fff; }
+.au-btn-dark { background: var(--dark); color: var(--on-dark); padding: 18px 32px; font-size: 17px; }
+
+/* ============================================================
+   BLOC AUDIT · couleurs de l'entreprise
+   ============================================================ */
+.au-audit { background: var(--c-fond); color: var(--c-ink); padding: clamp(48px, 9vh, 104px) 0 clamp(56px, 9vh, 104px); --rule: color-mix(in srgb, var(--c-ink) 14%, transparent); }
+.au-title { font-size: clamp(34px, 5.6vw, 68px); line-height: 1.04; letter-spacing: -0.025em; font-weight: 700; color: var(--c-prim); max-width: 18ch; text-wrap: balance; }
+
+.au-note { margin-top: 30px; max-width: 62ch; font-size: clamp(17px, 1.55vw, 19.5px); }
+.au-note p + p { margin-top: 14px; }
+.au-note .au-sign { display: flex; align-items: center; gap: 14px; margin-top: 26px; font-size: 15px; line-height: 1.35; }
+.au-sign img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; }
+.au-sign strong { display: block; font-weight: 600; }
+.au-sign em { font-style: normal; opacity: .66; }
+
+/* ---------- parties numérotées ---------- */
+.au-part { border-top: 1px solid var(--rule); margin-top: clamp(44px, 7vh, 80px); padding-top: clamp(28px, 4.5vh, 48px); }
+.au-part-noline { border-top: 0; }
+.au-part-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 22px; }
+.au-part-n { font-size: 15px; font-weight: 700; color: #fff; background: var(--c-prim); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex: none; transform: translateY(-4px); font-variant-numeric: tabular-nums; }
+.au-part-title { font-size: clamp(26px, 3.3vw, 40px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; }
+.au-lead { font-size: 17px; max-width: 64ch; opacity: .8; }
+.au-cap { margin-top: 22px; font-size: clamp(26px, 3.6vw, 46px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; color: var(--c-prim); max-width: 22ch; text-wrap: balance; }
+.au-sub { margin-top: clamp(30px, 4.5vh, 44px); font-size: 15px; font-weight: 600; opacity: .66; }
+.au-src { margin-top: 16px; font-size: 13px; opacity: .62; }
+
+.au-these { font-size: clamp(20px, 2.35vw, 29px); line-height: 1.32; letter-spacing: -0.012em; font-weight: 500; max-width: 38ch; padding-left: clamp(18px, 2.4vw, 30px); border-left: 3px solid var(--c-prim); }
+
+.au-cards { display: grid; gap: 14px; margin-top: 26px; }
+.au-cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.au-card { background: var(--c-clair); border-radius: 14px; padding: 22px 22px 24px; }
+.au-card h3 { font-size: 18px; line-height: 1.2; font-weight: 700; color: var(--c-prim); letter-spacing: -0.01em; }
+.au-card p { margin-top: 10px; font-size: 15px; line-height: 1.5; }
+.au-cards-line { margin-top: 16px; }
+.au-cards-line .au-card { background: transparent; border: 1px solid var(--rule); }
+.au-cards-line .au-card h3 { font-size: 22px; }
+
+.au-const { margin-top: 14px; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 8px 32px; align-items: baseline; border: 1px solid var(--rule); border-radius: 14px; padding: 20px 22px; }
+.au-const h3 { font-size: 17px; font-weight: 700; color: var(--c-prim); }
+.au-const p { font-size: 15px; }
+
+/* ---------- freins ---------- */
+.au-frein { margin-top: clamp(28px, 4.5vh, 48px); padding-top: clamp(24px, 4vh, 40px); border-top: 1px solid var(--rule); }
+.au-frein:first-of-type { border-top: 0; padding-top: 0; margin-top: 8px; }
+.au-frein-poste { display: inline-block; font-size: 14px; font-weight: 600; color: var(--c-prim); background: var(--c-clair); border-radius: 999px; padding: 5px 14px; }
+.au-frein-title { margin-top: 14px; font-size: clamp(22px, 2.7vw, 33px); line-height: 1.16; letter-spacing: -0.018em; font-weight: 700; max-width: 26ch; text-wrap: balance; }
+.au-frein-body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: 26px; }
+.au-frein h4 { font-size: 14px; font-weight: 600; opacity: .66; margin-bottom: 10px; }
+.au-frein-faits ul { display: grid; gap: 12px; }
+.au-frein-faits li { padding-left: 20px; position: relative; }
+.au-frein-faits li::before { content: ""; position: absolute; left: 0; top: .68em; width: 8px; height: 2px; background: var(--c-prim); }
+.au-fig { margin-top: 24px; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: #fff; }
+.au-fig figcaption { font-size: 12.5px; padding: 10px 14px; background: var(--c-clair); }
+.au-frein-side { display: grid; gap: 14px; align-content: start; }
+.au-box { background: var(--c-clair); border-radius: 14px; padding: 22px 24px; }
+.au-box-q { background: var(--c-prim); color: #fff; }
+.au-box-q h4 { opacity: .78; }
+.au-box-q p { font-size: 18px; line-height: 1.4; font-weight: 500; }
+
+/* ---------- l'échéance : pièce centrale ---------- */
+.au-cent { margin-top: clamp(48px, 8vh, 96px); background: var(--c-prim); color: #fff; border-radius: 24px; padding: clamp(28px, 5vw, 64px); }
+.au-cent-years { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(14px, 2.6vw, 36px); font-size: clamp(50px, 10.5vw, 148px); font-weight: 700; line-height: .86; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.au-cent-years i { position: relative; height: 2px; background: rgba(255,255,255,.4); font-style: normal; }
+.au-cent-years b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--c-prim); padding: 0 14px; font-size: clamp(13px, 1.5vw, 17px); font-weight: 600; letter-spacing: 0; line-height: 1; white-space: nowrap; }
+.au-cent-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(20px, 4vw, 64px); margin-top: clamp(28px, 5vh, 56px); align-items: start; }
+.au-cent-title { font-size: clamp(30px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -0.025em; font-weight: 700; }
+.au-cent-chapeau { margin-top: 12px; font-size: clamp(18px, 2vw, 23px); opacity: .82; }
+.au-cent-text { font-size: 17px; max-width: 58ch; }
+.au-cent-text p + p { margin-top: 14px; }
+.au-cent-sub { margin-top: clamp(30px, 5vh, 52px); font-size: 15px; font-weight: 600; opacity: .74; }
+.au-cent-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.au-cent-cards article { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: 14px; padding: 22px; }
+.au-cent-cards h4 { font-size: 18px; line-height: 1.2; font-weight: 700; }
+.au-cent-cards p { margin-top: 10px; font-size: 15px; line-height: 1.5; opacity: .9; }
+.au-jalons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(28px, 5vh, 48px); border-top: 2px solid rgba(255,255,255,.4); }
+.au-jalons li { position: relative; padding: 18px 12px 0 0; }
+.au-jalons li::before { content: ""; position: absolute; left: 0; top: -7px; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+.au-jalons li:last-child::before { box-shadow: 0 0 0 5px rgba(255,255,255,.28); }
+.au-jalons strong { display: block; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.au-jalons span { display: block; font-size: 14px; opacity: .84; }
+
+/* ---------- ambition et phases ---------- */
+.au-phases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.au-phase { background: var(--c-clair); border-radius: 14px; padding: 22px 24px 26px; border-top: 3px solid var(--c-prim); }
+.au-phase-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 600; color: var(--c-prim); }
+.au-phase-n { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--c-prim); display: grid; place-items: center; font-size: 13px; }
+.au-phase-offre { margin-top: 18px; font-size: 26px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; color: var(--c-prim); }
+.au-phase-title { margin-top: 4px; font-size: 16px; font-weight: 600; }
+.au-phase ul { margin-top: 16px; display: grid; gap: 9px; font-size: 15px; line-height: 1.45; }
+.au-phase li { padding-left: 16px; position: relative; }
+.au-phase li::before { content: ""; position: absolute; left: 0; top: .66em; width: 6px; height: 2px; background: var(--c-prim); }
+
+.au-aparte { margin-top: clamp(32px, 5vh, 52px); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 22px; font-size: 15px; max-width: 86ch; }
+.au-mention { margin-top: clamp(24px, 4vh, 36px); font-size: 15px; font-style: italic; max-width: 72ch; opacity: .8; }
+.au-cta { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.au-cta small { font-size: 13px; opacity: .66; flex: 1 1 320px; max-width: 78ch; }
+
+/* ============================================================
+   BLOCS ARKT
+   ============================================================ */
+.au-hello { background: var(--dark); color: var(--on-dark); padding: clamp(56px, 10vh, 112px) 0; }
+.au-hello-in { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.au-hello-photo { border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 5; background: #1F1E18; }
+.au-hello-photo img { width: 100%; height: 100%; object-fit: cover; }
+.au-hello h2 { font-size: clamp(40px, 6.2vw, 82px); }
+.au-hello h2 em { font-style: normal; color: var(--accent); }
+.au-hello p { margin-top: 20px; font-size: 17px; color: var(--on-dark-dim); max-width: 58ch; }
+.au-hello p strong { color: var(--on-dark); font-weight: 500; }
+.au-team { margin-top: clamp(40px, 7vh, 72px); border-top: 1px solid var(--line-dark); padding-top: 26px; }
+.au-team-title { font-size: 15px; font-weight: 600; color: var(--on-dark-dim); }
+.au-team-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
+.au-team-list li { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.au-team-list img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: none; background: #1F1E18; }
+.au-team-list strong { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.25; }
+.au-team-list em { display: block; font-style: normal; font-size: 12.5px; color: var(--on-dark-dim); line-height: 1.3; margin-top: 2px; }
+
+.au-refs { background: var(--bg, #F3F1EA); color: var(--ink); padding: clamp(56px, 10vh, 112px) 0; }
+.au-refs-head { margin-bottom: clamp(20px, 3vh, 32px); }
+.au-refs h2 { font-size: clamp(38px, 5.6vw, 72px); }
+.au-refs-stack { display: flex; flex-direction: column; }
+.au-all { margin-top: 28px; }
+.au-all-btn { display: inline-flex; align-items: center; gap: 12px; font: inherit; font-weight: 600; font-size: 15px; padding: 13px 24px; border-radius: 999px; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; transition: background .2s, color .2s; }
+.au-all-btn span { font-weight: 500; opacity: .6; font-variant-numeric: tabular-nums; }
+.au-all-btn::after { content: "+"; font-size: 18px; line-height: 1; }
+.au-all-btn.open::after { content: "−"; }
+.au-all-btn:hover, .au-all-btn.open { background: var(--ink); color: #F3F1EA; }
+.au-all-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.au-all-grid { margin-top: 28px; }
+
+.au-rdv { background: var(--accent); color: #fff; padding: clamp(56px, 10vh, 112px) 0; }
+.au-rdv-in { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px; }
+.au-rdv h2 { font-size: clamp(40px, 6.4vw, 88px); max-width: 14ch; }
+.au-rdv p { margin-top: 16px; font-size: 18px; max-width: 46ch; }
+
+.au-foot { background: var(--dark); color: var(--on-dark-dim); font-size: 12.5px; padding: 28px 0; }
+.au-foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
+.au-foot a { color: inherit; text-decoration: none; }
+.au-foot a:hover { color: var(--on-dark); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1040px) {
+  .au-cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .au-team-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .au-top-label { display: none; }
+  .au-frein-body, .au-cent-main, .au-hello-in, .au-const { grid-template-columns: minmax(0, 1fr); }
+  .au-cent-cards, .au-phases { grid-template-columns: minmax(0, 1fr); }
+  .au-hello-photo { max-width: 260px; }
+  .au-team-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .au-cent { border-radius: 18px; }
+}
+@media (max-width: 560px) {
+  .au-cards-4 { grid-template-columns: minmax(0, 1fr); }
+  .au-team-list { grid-template-columns: minmax(0, 1fr); }
+  .au-part-head { gap: 12px; }
+  .au-jalons { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; border-top: 0; }
+  .au-jalons li { border-top: 2px solid rgba(255,255,255,.4); }
+  .au-cent-years b { padding: 0 8px; }
+}
+@media print { .au-top, .au-rdv .au-btn, .au-cta .au-btn, .au-all { display: none; } .au { background: #fff; } }

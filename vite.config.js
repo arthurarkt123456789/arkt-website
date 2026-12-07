@@ -13,6 +13,7 @@ export default defineConfig({
       input: {
         main: r('./index.html'),
         devis: r('./devis.html'),
+        audit: r('./audit.html'),
       },
     },
   },

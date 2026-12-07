@@ -14,90 +14,171 @@
     "fond": "#FFFFFF",
     "clair": "#EEF3F9"
   },
-  "titre": "Mathieu Pharma, vu de l'extérieur.",
-  "intro": "Romain, je ne connais de Mathieu Pharma que ce qui est public : votre site, vos pages LinkedIn et Facebook, le registre du commerce. C'est le point de vue d'un pharmacien ou d'un candidat qui vous découvre. Trois points m'ont arrêté. Les voici, avec ce que nous ferions chez ARKT.",
-  "constats": [
+  "titre": "Mathieu Pharma : quelle marque pour doubler de taille ?",
+  "intro": "Romain, j'ai lu votre interview au Journal des Entreprises de juin 2025. Le projet est net : garder ce qui fait Mathieu Pharma et doubler, voire tripler sa taille.\n\nAvec l'équipe d'ARKT, nous avons regardé si la marque est prête à porter ce projet. Notre lecture repose sur ce qui est public : votre site, vos pages LinkedIn et Facebook, la presse, le registre du commerce.\n\nMa conviction : votre centenaire, en 2028, est le bon rendez-vous pour donner à Mathieu Pharma une marque à la mesure de son projet.",
+  "projet": {
+    "titre": "Le projet annoncé",
+    "texte": "Ce que vous et Momentum Invest avez annoncé à la reprise, en juin 2025.",
+    "ambition": "Doubler, voire tripler la taille de l'entreprise.",
+    "leviers": [
+      {
+        "titre": "De nouvelles régions",
+        "texte": "Grandir là où vous êtes moins présents qu'en Provence-Alpes-Côte d'Azur. Vous couvrez environ 60 % du territoire."
+      },
+      {
+        "titre": "Des acquisitions",
+        "texte": "Racheter des fournisseurs, des distributeurs et des marques de parapharmacie en France."
+      },
+      {
+        "titre": "Vos marques propres",
+        "texte": "Un programme important de nouveaux produits. Vos marques ont, selon vos mots, « un très beau potentiel »."
+      },
+      {
+        "titre": "Des recrutements",
+        "texte": "Un recrutement annoncé comme important, pour une équipe d'une quarantaine de personnes."
+      }
+    ],
+    "constante": {
+      "titre": "Sans changer la manière de faire",
+      "texte": "Un interlocuteur au téléphone, des conditions simples, aucun stock minimum imposé. Jacques Mathieu reste dans l'entreprise et au capital."
+    },
+    "source": "Source : Le Journal des Entreprises, 26 juin 2025."
+  },
+  "lecture": {
+    "titre": "Notre lecture",
+    "these": "Vue de l'extérieur, la marque Mathieu Pharma vit dans la relation entre vos commerciaux et vos 4 200 pharmaciens. Le projet lui demande de convaincre aussi ceux qui ne vous connaissent pas : les pharmaciens d'autres régions, les candidats, les dirigeants des entreprises à racheter.",
+    "actifs_titre": "Ce sur quoi construire",
+    "actifs": [
+      {
+        "titre": "1928",
+        "texte": "Bientôt cent ans. Trois générations Mathieu, puis une reprise où le petit-fils du fondateur reste au capital."
+      },
+      {
+        "titre": "4 200 pharmaciens",
+        "texte": "Une clientèle installée, pour 10,4 M€ de chiffre d'affaires (CFNews)."
+      },
+      {
+        "titre": "Des marques propres",
+        "texte": "Construites en interne. Votre site présente Fitocold comme leader de son marché."
+      },
+      {
+        "titre": "Une manière de servir",
+        "texte": "Un interlocuteur au téléphone, des conditions simples, aucun stock minimum imposé."
+      }
+    ]
+  },
+  "freins_titre": "Trois freins",
+  "freins": [
     {
-      "poste": "Site",
-      "titre": "Votre site raconte l'entreprise d'avant la reprise.",
+      "poste": "Positionnement",
+      "titre": "La marque se présente en distributeur. Le projet repose sur vos marques.",
       "faits": [
-        "La page d'accueil présente encore Jacques Mathieu comme dirigeant. Le registre du commerce indique Groupe Mathieu, société créée en avril 2025, à la présidence.",
-        "L'accueil annonce « depuis 1928 ». La page Recrutement annonce « depuis plus de 80 ans ».",
-        "Un lien caché vers un site turc de résultats de football (puanmerkezim.com) figure dans le code de la page d'accueil. Sa taille d'affichage est de 0 pixel : invisible à l'écran, lisible par les moteurs de recherche."
+        "Votre site signe « Distributeur en pharmacie depuis 1928 ».",
+        "Le Journal des Entreprises décrit un laboratoire qui fabrique et distribue ses propres marques.",
+        "Vos arguments les plus distinctifs figurent dans votre interview : un interlocuteur au téléphone, des conditions simples, aucun stock minimum imposé. Votre site les résume en une phrase sur la souplesse du service et la proximité."
+      ],
+      "freine": "L'expansion hors de votre région d'origine. Un pharmacien qui ne vous connaît pas lit l'offre d'un distributeur parmi d'autres. Vos commerciaux doivent tout démontrer à l'oral.",
+      "question": "Distributeur de proximité ou maison de marques de pharmacie : quelle place Mathieu Pharma veut-elle tenir dans l'esprit d'un pharmacien en 2028 ?"
+    },
+    {
+      "poste": "Architecture de marques",
+      "titre": "Treize marques au menu, sans hiérarchie visible.",
+      "faits": [
+        "Le menu de votre site aligne 13 noms de marques en 5 gammes. Vos marques propres et celles d'autres fabricants, comme les pastilles Vichy, y figurent sur le même plan.",
+        "Fitocold est présenté comme leader de son marché. Sa page ne renvoie vers aucun site ni compte propre à la marque.",
+        "Une pharmacie en ligne range ce gel sous la marque Mathieu Pharmaceutique et vend aussi un « Sawes Fitocold » (pharmacie-lamalgue.fr).",
+        "L'entreprise porte quatre noms selon les supports : Mathieu Pharma (site), Mathieu Pharmaceutique (Facebook), Ets Sephadis Mathieu et Groupe Mathieu (registre du commerce)."
+      ],
+      "freine": "Le développement de vos marques propres et l'intégration des marques rachetées. Sans hiérarchie, toutes les marques se partagent les mêmes moyens. Chaque acquisition risque d'ajouter un nom à la liste.",
+      "question": "Quelles marques portent la croissance, et sous quel nom la maison les signe-t-elle ?"
+    },
+    {
+      "poste": "Récit",
+      "titre": "L'histoire racontée s'arrête avant la reprise.",
+      "faits": [
+        "La page « Qui sommes-nous » raconte l'entreprise jusqu'en 1970, puis passe à aujourd'hui. Aucune des 27 pages de votre site ne mentionne la reprise ni le projet.",
+        "La page d'accueil présente Jacques Mathieu comme dirigeant. Le registre du commerce indique Groupe Mathieu, société créée en avril 2025, à la présidence.",
+        "Votre page LinkedIn compte 377 abonnés et aucune publication. La reprise y est absente, comme sur le site."
       ],
       "capture": {
         "src": "/audit-assets/mathieu-pharma-v1mz6/accueil.jpg",
         "alt": "Page d'accueil de mathieupharma.fr : le texte de présentation cite Jacques Mathieu comme gérant de la société.",
         "legende": "mathieupharma.fr, page d'accueil. Capture du 7 décembre 2026, surlignage ARKT."
       },
-      "cout": "Un pharmacien, un candidat ou un banquier qui vous cherche lit une histoire arrêtée avant votre arrivée. Google range les liens cachés parmi les pratiques qu'il sanctionne.",
-      "action": "Retrait du lien et contrôle du site avec votre prestataire. Réécriture des textes d'accueil. Une page qui raconte la reprise et le cap des prochaines années."
-    },
-    {
-      "poste": "LinkedIn",
-      "titre": "377 abonnés, aucune publication.",
-      "faits": [
-        "La page LinkedIn Mathieu Pharma compte 377 abonnés. Elle n'a publié aucun post.",
-        "Votre site ne renvoie pas vers cette page. Son seul lien social mène à Facebook.",
-        "La page Facebook, au nom de « Mathieu Pharmaceutique », compte 451 abonnés. Sa dernière publication visible date du 18 septembre 2025."
-      ],
-      "cout": "Votre page LinkedIn ne porte aucune annonce de la reprise. Votre page Recrutement cherche des commerciaux en Île-de-France, en Aquitaine et en Centre-Val de Loire : aucune publication LinkedIn ne relaie ces recherches.",
-      "action": "Une ligne éditoriale pour la page entreprise : la reprise, l'équipe, les nouveautés. Une prise de parole régulière des dirigeants. Les offres d'emploi relayées à chaque ouverture de poste."
-    },
-    {
-      "poste": "Pharmacies",
-      "titre": "Un pharmacien intéressé doit vous appeler.",
-      "faits": [
-        "La page « Nos gammes » invite les pharmacies à vous contacter pour connaître l'ensemble de vos offres.",
-        "Sur les pages consultées (accueil, gammes, contact) : aucun catalogue à télécharger, aucune inscription à une lettre d'information, aucune adresse mail affichée.",
-        "Les points d'entrée sont un formulaire et un numéro de téléphone."
-      ],
-      "cout": "Vu de l'extérieur, la relation avec vos 4 200 pharmacies clientes (Journal des Entreprises) repose sur vos commerciaux et sur le téléphone. Entre deux visites, aucun support ne présente vos nouveautés ni ne capte une nouvelle officine.",
-      "action": "Un catalogue en ligne avec demande en un clic. Une lettre mensuelle aux pharmacies. Un CRM relié à vos commerciaux pour suivre chaque demande."
+      "freine": "Le recrutement et les acquisitions. Un commercial approché en Île-de-France, un dirigeant qui envisage de vous vendre son entreprise, un banquier : chacun vous cherche en ligne et lit l'entreprise d'avant le projet.",
+      "question": "Comment raconter une transmission qui garde la famille au capital et change d'échelle ?"
     }
   ],
   "echeance": {
-    "titre": "2028 : votre centenaire.",
-    "texte": "Mathieu Pharma existe depuis 1928. Le centenaire tombe dans un peu plus d'un an. C'est une occasion de prendre la parole auprès des pharmacies, des équipes et de la presse. Elle se prépare dès 2027."
+    "de": "1928",
+    "a": "2028",
+    "duree": "100 ans",
+    "titre": "2028 : cent ans.",
+    "chapeau": "Le rendez-vous du projet.",
+    "texte": "Mathieu Pharma a été créée à Marseille en 1928. Le centenaire arrive dans un peu plus d'un an. Une marque a rarement une raison aussi légitime de s'adresser à tous ses publics en même temps : pharmaciens, équipes, candidats, presse, partenaires financiers.\n\nIl donne aussi une échéance au travail de marque : positionnement, architecture et récit arrêtés en 2027, portés en 2028.",
+    "portees_titre": "Ce que le centenaire peut porter",
+    "portees": [
+      {
+        "titre": "Le récit de la transmission",
+        "texte": "Trois générations, une reprise, un projet. L'histoire complète, racontée par vous."
+      },
+      {
+        "titre": "La marque clarifiée",
+        "texte": "Le positionnement et la hiérarchie des marques, présentés aux pharmaciens à cette date."
+      },
+      {
+        "titre": "L'entrée dans de nouvelles régions",
+        "texte": "Un motif de prise de contact pour vos commerciaux auprès des pharmaciens qui ne vous connaissent pas."
+      }
+    ],
+    "jalons": [
+      { "an": "1928", "texte": "Création à Marseille" },
+      { "an": "2025", "texte": "Reprise" },
+      { "an": "2027", "texte": "Préparation" },
+      { "an": "2028", "texte": "Centenaire" }
+    ]
   },
-  "plan": [
-    {
-      "periode": "Mois 1",
-      "actions": [
-        "Site remis à niveau : textes, lien caché, récit de la reprise",
-        "Cadrage des prises de parole des dirigeants"
-      ]
-    },
-    {
-      "periode": "Mois 2",
-      "actions": [
-        "Lancement de la page LinkedIn et des profils dirigeants",
-        "Catalogue en ligne et première lettre aux pharmacies"
-      ]
-    },
-    {
-      "periode": "Mois 3",
-      "actions": [
-        "CRM relié aux commerciaux, suivi des demandes",
-        "Feuille de route du centenaire 2028"
-      ]
-    }
-  ],
-  "projets": [
-    {
-      "id": "adsdesign",
-      "secteur": "Fabricant de décoration urbaine",
-      "phrase": "Direction marketing externalisée depuis bientôt trois ans : stratégie, CRM, newsletter, équipe interne pilotée."
-    },
-    {
-      "id": "palauma",
-      "secteur": "Immobilier",
-      "phrase": "Territoire de marque, puis présence continue des dirigeants sur LinkedIn et Instagram."
-    },
-    {
-      "id": "lademeure",
-      "secteur": "Boutique reprise fin 2024",
-      "phrase": "Rebranding complet après la reprise : nouveau nom, nouvelle identité, offre repositionnée."
-    }
-  ]
+  "ambition": {
+    "titre": "Notre ambition pour Mathieu Pharma",
+    "texte": "Que Mathieu Pharma aborde son centenaire en maison de marques de pharmacie, reconnue au-delà de sa région d'origine. Que son récit de transmission soit repris par ses pharmaciens, ses équipes et ses futurs partenaires.",
+    "phases_titre": "Comment nous y travaillerions",
+    "phases": [
+      {
+        "offre": "Clarifier",
+        "quand": "Début 2027",
+        "titre": "La plateforme de marque",
+        "actions": [
+          "Entretiens avec des pharmaciens clients et non clients, vos commerciaux, la direction",
+          "Positionnement et arguments de la maison",
+          "Hiérarchie des marques, règles d'accueil des marques rachetées",
+          "Récit de la transmission"
+        ]
+      },
+      {
+        "offre": "Piloter",
+        "quand": "2027",
+        "titre": "La direction marketing externalisée",
+        "actions": [
+          "Identité, site et supports commerciaux alignés sur la plateforme",
+          "Prise de parole des dirigeants, marque employeur",
+          "Outils pour les commerciaux des nouvelles régions",
+          "Préparation du centenaire"
+        ]
+      },
+      {
+        "offre": "Activer",
+        "quand": "2028",
+        "titre": "Le centenaire",
+        "actions": [
+          "Programme pour les pharmaciens",
+          "Presse et prises de parole",
+          "Temps fort interne",
+          "Éditions anniversaire des marques phares"
+        ]
+      }
+    ]
+  },
+  "aparte": "Hors analyse de marque, un point technique à traiter sans attendre : le code de votre page d'accueil contient un lien caché vers un site turc de résultats de football (puanmerkezim.com). Il est invisible à l'écran et lisible par les moteurs de recherche.",
+  "sources": "mathieupharma.fr (27 pages), pages LinkedIn et Facebook de l'entreprise, Le Journal des Entreprises (26 juin 2025), CFNews (4 juin 2025), pharmacie-lamalgue.fr, registre du commerce. Relevé du 7 décembre 2026.",
+  "projets": ["adsdesign", "palauma", "lademeure"]
 }
