@@ -8,7 +8,7 @@ description: Monte un mini-audit de prospection ARKT pour une entreprise cible, 
 Page courte envoyée par mail à un dirigeant pour décrocher un rendez-vous.
 C'est une lecture de marque de cabinet de conseil : le projet de l'entreprise, ce qui le freine côté marque, l'ambition d'ARKT.
 Les constats techniques ou opérationnels (site, réseaux, outils) servent de preuves. Ils ne font jamais le titre d'une partie.
-Le bloc audit prend les couleurs de l'entreprise. Le reste de la page garde celles d'ARKT.
+Toute la page est aux couleurs d'ARKT. Aucune couleur ni logo de l'entreprise auditée.
 
 ## Fichiers
 
@@ -31,12 +31,11 @@ Le bloc audit prend les couleurs de l'entreprise. Le reste de la page garde cell
 9. `ambition` : ce qu'ARKT viserait pour l'entreprise. Puis `proposition` : la direction marketing externalisée, nommée dans le titre de la partie, ce qu'elle comprend, et trois temps alignés sur l'offre (Clarifier, Piloter, Activer) avec leur période.
 10. `aparte` : un point technique urgent, hors analyse. Une à deux phrases. Facultatif.
 11. `sources` : toutes les sources, avec la date du relevé.
-12. `couleurs` : relevées sur le site de la cible (`primaire`, `texte`, `fond`, `clair`). Ne pas reprendre son logo.
-13. `projets` : 3 identifiants de `arkt/data.js`, choisis selon le secteur et la situation. Ils s'affichent en carrousels, comme sur l'accueil et les devis.
-14. Slug : nom de la société en kebab-case sans accents + `-` + 5 caractères aléatoires [a-z0-9].
-15. `npm run build`, contrôler `dist/audit/{slug}/index.html` sur ordinateur et sur mobile.
-16. Pousser sur une branche, ouvrir une PR, montrer l'aperçu à Arthur. Attendre sa validation avant de fusionner dans `master`.
-17. Donner l'URL : `https://arkt-conseil.com/audit/{slug}/`. Renseigner la ligne de la cible dans la Sheet « Prospection ARKT ».
+12. `projets` : 3 identifiants de `arkt/data.js`, choisis selon le secteur et la situation. Ils s'affichent en carrousels, comme sur l'accueil et les devis.
+13. Slug : nom de la société en kebab-case sans accents + `-` + 5 caractères aléatoires [a-z0-9].
+14. `npm run build`, contrôler `dist/audit/{slug}/index.html` sur ordinateur et sur mobile.
+15. Pousser sur une branche, ouvrir une PR, montrer l'aperçu à Arthur. Attendre sa validation avant de fusionner dans `master`.
+16. Donner l'URL : `https://arkt-conseil.com/audit/{slug}/`. Renseigner la ligne de la cible dans la Sheet « Prospection ARKT ».
 
 ## Règles
 

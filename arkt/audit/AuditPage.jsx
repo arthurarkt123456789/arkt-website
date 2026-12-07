@@ -1,10 +1,11 @@
 /* ARKT · page de mini-audit de prospection /audit/[slug]
-   Le bloc audit prend les couleurs de l'entreprise auditée. Le reste garde celles d'ARKT.
+   Toute la page est aux couleurs d'ARKT.
    Les projets sont montrés avec les mêmes carrousels que l'accueil et les pages devis. */
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import ARKT from "../data.js";
 import { ProjectDetail, GridProjects } from "../sections-projects.jsx";
 import { LangProvider } from "../lang.jsx";
+import { Arrow } from "../sections-top.jsx";
 
 export const MENTION_DEFAUT =
   "Ce mini-audit a été réalisé avec les informations dont nous disposons. Rien ne vaut un échange pour comprendre vos problématiques réelles et vos objectifs de croissance pour l'avenir.";
@@ -17,7 +18,6 @@ const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", 
 
 const ALL_PROJECTS = [...(ARKT.featured || []), ...(ARKT.grid || [])];
 const asset = (p) => (p ? (p.startsWith("/") || p.startsWith("http") ? p : `/${p}`) : null);
-const hex = (v, d) => (/^#[0-9a-fA-F]{3,8}$/.test(String(v || "")) ? v : d);
 
 /* date ISO -> « 7 décembre 2026 », identique au rendu serveur et au navigateur */
 function fmtDate(iso) {
@@ -118,13 +118,6 @@ function Partie({ n, titre, children, className = "" }) {
 
 export default function AuditPage({ audit, reglages = {} }) {
   const a = audit;
-  const c = a.couleurs || {};
-  const couleurs = {
-    "--c-prim": hex(c.primaire, "#15140F"),
-    "--c-ink": hex(c.texte, "#15140F"),
-    "--c-fond": hex(c.fond, "#FFFFFF"),
-    "--c-clair": hex(c.clair, "#F3F1EA"),
-  };
   const rdv = rdvHref(a, reglages);
   const ouvrirRdv = useRdv(rdv);
   const [tous, setTous] = useState(false);
@@ -136,8 +129,13 @@ export default function AuditPage({ audit, reglages = {} }) {
   let n = 0;
 
   const lienRdv = (className) => (
-    <a className={className} href={rdv} onClick={ouvrirRdv}>Prendre rendez-vous</a>
+    <a className={className} href={rdv} onClick={ouvrirRdv}>
+      <span>Prendre rendez-vous</span>
+      <span className="au-btn-arr" aria-hidden="true"><Arrow size={14} /></span>
+    </a>
   );
+  /* pastilles de logos dans le bouton « Voir tous les projets » */
+  const logos = (ARKT.clients || []).slice(0, 5).map((c) => asset(c.logo));
 
   return (
     <div className="au">
@@ -150,8 +148,8 @@ export default function AuditPage({ audit, reglages = {} }) {
       </header>
 
       <main>
-        {/* ---------- AUDIT : couleurs de l'entreprise ---------- */}
-        <section className="au-audit" style={couleurs}>
+        {/* ---------- AUDIT ---------- */}
+        <section className="au-audit">
           <div className="au-wrap">
             <h1 className="au-title">{typo(a.titre)}</h1>
             <div className="au-note">
@@ -366,7 +364,12 @@ export default function AuditPage({ audit, reglages = {} }) {
             </div>
             <div className="au-all">
               <button type="button" className={"au-all-btn" + (tous ? " open" : "")} aria-expanded={tous} onClick={() => setTous((v) => !v)}>
-                Voir tous les projets <span>{total}</span>
+                <span className="au-all-logos" aria-hidden="true">
+                  {logos.map((src) => <img key={src} src={src} alt="" loading="lazy" />)}
+                </span>
+                <span className="au-all-label">Voir tous les projets</span>
+                <span className="au-all-count">{total}</span>
+                <span className="au-all-plus" aria-hidden="true"><i /><i /></span>
               </button>
               {tous && (
                 <div className="au-all-grid">
