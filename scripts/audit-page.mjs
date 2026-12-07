@@ -92,7 +92,8 @@ export function auditHtml(audit, reglages = {}) {
 
   const tous = projects.map((p) => `<li><strong>${esc(p.name)}</strong><span>${esc(p.tag || '')}</span></li>`).join('');
 
-  const prenom = audit.contact?.prenom ? `${audit.contact.prenom} ${audit.contact.nom || ''}`.trim() : '';
+  /* Mot d'introduction d'Arthur : un paragraphe par ligne vide. */
+  const intro = String(audit.intro || '').split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join('\n          ');
 
   return `<!DOCTYPE html>
 <html lang="fr">
@@ -128,7 +129,7 @@ export function auditHtml(audit, reglages = {}) {
     .top { position: sticky; top: 0; z-index: 20; background: rgba(21,20,15,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line-d); }
     .top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 62px; max-width: calc(var(--max) + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad); }
     .top img { height: 28px; }
-    .top-label { color: var(--on-dark-dim); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-label { color: var(--on-dark-dim); font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 24px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; transition: transform .2s, opacity .2s; white-space: nowrap; }
     .btn:hover { transform: translateY(-1px); opacity: .92; }
     .btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
@@ -138,20 +139,23 @@ export function auditHtml(audit, reglages = {}) {
 
     /* bloc audit : couleurs de l'entreprise */
     .audit { background: var(--c-fond); color: var(--c-ink); padding: clamp(48px, 9vh, 104px) 0 clamp(48px, 8vh, 96px); }
-    .a-eyebrow { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--c-prim); font-weight: 600; margin-bottom: 22px; }
-    .a-eyebrow span + span::before { content: "·"; margin-right: 14px; opacity: .5; }
     .a-title { font-size: clamp(36px, 6.4vw, 76px); line-height: 1.02; letter-spacing: -.025em; font-weight: 700; color: var(--c-prim); max-width: 16ch; }
-    .a-intro { margin-top: 24px; font-size: clamp(17px, 1.6vw, 20px); max-width: 58ch; }
+    .a-note { margin-top: 28px; max-width: 60ch; font-size: clamp(17px, 1.6vw, 20px); }
+    .a-note p + p { margin-top: 14px; }
+    .a-sign { display: flex; align-items: center; gap: 14px; margin-top: 26px; font-size: 15px; line-height: 1.35; }
+    .a-sign img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; flex: none; }
+    .a-sign strong { display: block; font-weight: 600; }
+    .a-sign em { font-style: normal; opacity: .66; }
     .a-rule { height: 3px; width: 64px; background: var(--c-prim); margin-top: 36px; }
 
     .k { border-top: 1px solid color-mix(in srgb, var(--c-ink) 14%, transparent); padding: clamp(32px, 5vh, 56px) 0; }
     .k:first-of-type { margin-top: clamp(40px, 6vh, 72px); }
     .k-head { display: grid; grid-template-columns: auto 1fr; column-gap: 20px; row-gap: 8px; align-items: baseline; }
     .k-num { grid-row: span 2; font-size: clamp(40px, 5vw, 64px); font-weight: 700; line-height: .9; color: var(--c-prim); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
-    .k-poste { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: var(--c-prim); }
+    .k-poste { font-size: 15px; font-weight: 600; color: var(--c-prim); }
     .k-title { font-size: clamp(22px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -.015em; font-weight: 700; }
     .k-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: 28px; }
-    .k h3 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; opacity: .62; margin-bottom: 12px; }
+    .k h3 { font-size: 14px; font-weight: 600; opacity: .66; margin-bottom: 10px; }
     .k-faits ul { list-style: none; display: grid; gap: 12px; }
     .k-faits li { padding-left: 20px; position: relative; }
     .k-faits li::before { content: ""; position: absolute; left: 0; top: .68em; width: 8px; height: 2px; background: var(--c-prim); }
@@ -171,7 +175,7 @@ export function auditHtml(audit, reglages = {}) {
     .plan > p { margin-top: 8px; max-width: 62ch; }
     .plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
     .plan-col { background: var(--c-fond); border-radius: 12px; padding: 20px 22px; border-top: 3px solid var(--c-prim); }
-    .plan-when { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--c-prim); }
+    .plan-when { font-size: 15px; font-weight: 700; color: var(--c-prim); }
     .plan-col ul { list-style: none; margin-top: 12px; display: grid; gap: 10px; font-size: 15px; }
 
     .mention { margin-top: clamp(28px, 4vh, 44px); font-size: 15px; font-style: italic; max-width: 70ch; opacity: .78; }
@@ -244,7 +248,7 @@ export function auditHtml(audit, reglages = {}) {
   <header class="top">
     <div class="top-in">
       <a href="${SITE}/" aria-label="ARKT Conseil"><img src="/arkt/logo-arkt.png" alt="ARKT Conseil" /></a>
-      <span class="top-label">Mini-audit · ${esc(audit.societe)}</span>
+      <span class="top-label">Mini-audit ${esc(audit.societe)}</span>
       <a class="btn btn-accent btn-small" href="${esc(rdv)}" data-rdv>Prendre rendez-vous</a>
     </div>
   </header>
@@ -252,9 +256,14 @@ export function auditHtml(audit, reglages = {}) {
   <main>
     <section class="audit">
       <div class="wrap">
-        <p class="a-eyebrow"><span>Mini-audit</span>${prenom ? `<span>Préparé pour ${esc(prenom)}</span>` : ''}<span>${esc(date)}</span></p>
         <h1 class="a-title">${esc(audit.titre)}</h1>
-        <p class="a-intro">${esc(audit.intro)}</p>
+        <div class="a-note">
+          ${intro}
+          <p class="a-sign">
+            ${arthur.img ? `<img src="/${esc(arthur.img)}" alt="" />` : ''}
+            <span><strong>Arthur Barret</strong><em>Fondateur d'ARKT · ${esc(date)}</em></span>
+          </p>
+        </div>
         <div class="a-rule"></div>
         ${constats}
         ${audit.echeance ? `
