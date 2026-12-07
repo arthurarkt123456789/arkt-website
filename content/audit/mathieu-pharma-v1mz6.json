@@ -1,0 +1,103 @@
+{
+  "slug": "mathieu-pharma-v1mz6",
+  "date": "2026-12-07",
+  "societe": "Mathieu Pharma",
+  "site": "mathieupharma.fr",
+  "contact": {
+    "prenom": "Romain",
+    "nom": "Gay-Depassier",
+    "fonction": "Président"
+  },
+  "couleurs": {
+    "primaire": "#004489",
+    "texte": "#062433",
+    "fond": "#FFFFFF",
+    "clair": "#EEF3F9"
+  },
+  "titre": "Mathieu Pharma, vu de l'extérieur.",
+  "intro": "Trois constats relevés le 7 décembre 2026 sur vos supports publics. Pour chacun : le fait, ce qu'il vous coûte, ce que nous ferions.",
+  "constats": [
+    {
+      "poste": "Site",
+      "titre": "Votre site raconte l'entreprise d'avant la reprise.",
+      "faits": [
+        "La page d'accueil présente encore Jacques Mathieu comme dirigeant. Le registre du commerce indique Groupe Mathieu, société créée en avril 2025, à la présidence.",
+        "L'accueil annonce « depuis 1928 ». La page Recrutement annonce « depuis plus de 80 ans ».",
+        "Un lien caché vers un site turc de résultats de football (puanmerkezim.com) figure dans le code de la page d'accueil. Sa taille d'affichage est de 0 pixel : invisible à l'écran, lisible par les moteurs de recherche."
+      ],
+      "capture": {
+        "src": "/audit-assets/mathieu-pharma-v1mz6/accueil.jpg",
+        "alt": "Page d'accueil de mathieupharma.fr : le texte de présentation cite Jacques Mathieu comme gérant de la société.",
+        "legende": "mathieupharma.fr, page d'accueil. Capture du 7 décembre 2026, surlignage ARKT."
+      },
+      "cout": "Un pharmacien, un candidat ou un banquier qui vous cherche lit une histoire arrêtée avant votre arrivée. Google range les liens cachés parmi les pratiques qu'il sanctionne.",
+      "action": "Retrait du lien et contrôle du site avec votre prestataire. Réécriture des textes d'accueil. Une page qui raconte la reprise et le cap des prochaines années."
+    },
+    {
+      "poste": "LinkedIn",
+      "titre": "377 abonnés, aucune publication.",
+      "faits": [
+        "La page LinkedIn Mathieu Pharma compte 377 abonnés. Elle n'a publié aucun post.",
+        "Votre site ne renvoie pas vers cette page. Son seul lien social mène à Facebook.",
+        "La page Facebook, au nom de « Mathieu Pharmaceutique », compte 451 abonnés. Sa dernière publication visible date du 18 septembre 2025."
+      ],
+      "cout": "Votre page LinkedIn ne porte aucune annonce de la reprise. Votre page Recrutement cherche des commerciaux en Île-de-France, en Aquitaine et en Centre-Val de Loire : aucune publication LinkedIn ne relaie ces recherches.",
+      "action": "Une ligne éditoriale pour la page entreprise : la reprise, l'équipe, les nouveautés. Une prise de parole régulière des dirigeants. Les offres d'emploi relayées à chaque ouverture de poste."
+    },
+    {
+      "poste": "Pharmacies",
+      "titre": "Un pharmacien intéressé doit vous appeler.",
+      "faits": [
+        "La page « Nos gammes » invite les pharmacies à vous contacter pour connaître l'ensemble de vos offres.",
+        "Sur les pages consultées (accueil, gammes, contact) : aucun catalogue à télécharger, aucune inscription à une lettre d'information, aucune adresse mail affichée.",
+        "Les points d'entrée sont un formulaire et un numéro de téléphone."
+      ],
+      "cout": "Vu de l'extérieur, la relation avec vos 4 200 pharmacies clientes (Journal des Entreprises) repose sur vos commerciaux et sur le téléphone. Entre deux visites, aucun support ne présente vos nouveautés ni ne capte une nouvelle officine.",
+      "action": "Un catalogue en ligne avec demande en un clic. Une lettre mensuelle aux pharmacies. Un CRM relié à vos commerciaux pour suivre chaque demande."
+    }
+  ],
+  "echeance": {
+    "titre": "2028 : votre centenaire.",
+    "texte": "Mathieu Pharma existe depuis 1928. Le centenaire tombe dans un peu plus d'un an. C'est une occasion de prendre la parole auprès des pharmacies, des équipes et de la presse. Elle se prépare dès 2027."
+  },
+  "plan": [
+    {
+      "periode": "Mois 1",
+      "actions": [
+        "Site remis à niveau : textes, lien caché, récit de la reprise",
+        "Cadrage des prises de parole des dirigeants"
+      ]
+    },
+    {
+      "periode": "Mois 2",
+      "actions": [
+        "Lancement de la page LinkedIn et des profils dirigeants",
+        "Catalogue en ligne et première lettre aux pharmacies"
+      ]
+    },
+    {
+      "periode": "Mois 3",
+      "actions": [
+        "CRM relié aux commerciaux, suivi des demandes",
+        "Feuille de route du centenaire 2028"
+      ]
+    }
+  ],
+  "projets": [
+    {
+      "id": "adsdesign",
+      "secteur": "Fabricant de décoration urbaine",
+      "phrase": "Direction marketing externalisée depuis bientôt trois ans : stratégie, CRM, newsletter, équipe interne pilotée."
+    },
+    {
+      "id": "palauma",
+      "secteur": "Immobilier",
+      "phrase": "Territoire de marque, puis présence continue des dirigeants sur LinkedIn et Instagram."
+    },
+    {
+      "id": "lademeure",
+      "secteur": "Boutique reprise fin 2024",
+      "phrase": "Rebranding complet après la reprise : nouveau nom, nouvelle identité, offre repositionnée."
+    }
+  ]
+}
