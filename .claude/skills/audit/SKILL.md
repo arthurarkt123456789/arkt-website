@@ -13,7 +13,7 @@ Toute la page est aux couleurs d'ARKT. Aucune couleur ni logo de l'entreprise au
 ## Fichiers
 
 - `content/audit/mathieu-pharma-v1mz6.json` : structure exacte d'un audit.
-- `content/audit/_reglages.json` : `rdv_url`, lien Calendly commun à tous les audits (`https://calendly.com/arthur-arkt-conseil/echange`). Vide : le bouton ouvre un mail.
+- `content/audit/_reglages.json` : `rdv_url`, lien Calendly commun à tous les audits (`https://calendly.com/arthur-arkt-conseil/echange`). Vide : le bouton ouvre un mail. `signature` : nom, rôle, mail, téléphone et adresse affichés en fin de page avec la photo d'Arthur.
 - `arkt/audit/AuditPage.jsx` et `arkt/audit/audit.css` : gabarit React de la page, rendu au build comme les devis. La mention de fin d'audit y est fixée (`MENTION_DEFAUT`).
 - `public/audit-assets/{slug}/` : captures d'écran.
 - `arkt/data.js` : projets, équipe.

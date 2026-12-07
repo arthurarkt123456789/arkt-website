@@ -126,6 +126,9 @@ export default function AuditPage({ audit, reglages = {} }) {
   const projets = (a.projets || []).map((p) => getProjectForDetail(typeof p === "string" ? p : p.id)).filter(Boolean).slice(0, 3);
   const equipe = (ARKT.team || []).map((m) => (m.name === "Arthur Barret" ? { ...m, img: PORTRAIT_CARRE } : { ...m, img: asset(m.img) }));
   const total = ALL_PROJECTS.length;
+  /* signature de fin de page : coordonnées lues dans content/audit/_reglages.json */
+  const sig = { nom: "Arthur Barret", role: "Fondateur d'ARKT", email: MAIL, ...(reglages.signature || {}) };
+  const telHref = sig.telephone ? "tel:" + String(sig.telephone).replace(/[^\d+]/g, "").replace(/^0/, "+33") : null;
   let n = 0;
 
   const lienRdv = (className) => (
@@ -392,9 +395,39 @@ export default function AuditPage({ audit, reglages = {} }) {
       </main>
 
       <footer className="au-foot">
-        <div className="au-wrap au-foot-in">
-          <span>ARKT Conseil · 14 square Belsunce, 13001 Marseille · <a href={`mailto:${MAIL}`}>{MAIL}</a></span>
-          <span>Page privée, non référencée.</span>
+        <div className="au-wrap">
+          <div className="au-signature">
+            <img className="au-signature-photo" src={PORTRAIT_CARRE} alt={sig.nom} loading="lazy" />
+            <div className="au-signature-who">
+              <strong className="au-display">{sig.nom}</strong>
+              <span>{sig.role}</span>
+            </div>
+            <ul className="au-signature-contact">
+              {sig.email && (
+                <li>
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14v9H3z M3.5 6l6.5 5 6.5-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" /></svg>
+                  <a href={`mailto:${sig.email}`}>{sig.email}</a>
+                </li>
+              )}
+              {sig.telephone && (
+                <li>
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.2 3.2l2 3.3-1.6 1.6c.9 1.9 2.4 3.4 4.3 4.3l1.6-1.6 3.3 2-.6 2.6c-.1.5-.6.9-1.1.8C8.4 15.6 4.4 11.600 3.800 5.900c0-.5.3-1 .8-1.100z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg>
+                  <a href={telHref}>{sig.telephone}</a>
+                </li>
+              )}
+              {sig.adresse && (
+                <li>
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17.500s5.500-4.700 5.500-8.800a5.500 5.500 0 10-11 0c0 4.100 5.500 8.800 5.500 8.800z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /><circle cx="10" cy="8.600" r="1.900" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
+                  <span>{sig.adresse}</span>
+                </li>
+              )}
+            </ul>
+            <a href={`${SITE}/`} className="au-signature-logo" aria-label="ARKT Conseil"><img src="/arkt/logo-arkt.png" alt="ARKT Conseil" loading="lazy" /></a>
+          </div>
+          <div className="au-foot-in">
+            <span>ARKT Conseil · Conseil en stratégie de marque · Direction marketing externalisée</span>
+            <span>Page privée, non référencée.</span>
+          </div>
         </div>
       </footer>
     </div>

@@ -1,3 +1,10 @@
 {
-  "rdv_url": "https://calendly.com/arthur-arkt-conseil/echange"
+  "rdv_url": "https://calendly.com/arthur-arkt-conseil/echange",
+  "signature": {
+    "nom": "Arthur Barret",
+    "role": "Fondateur d'ARKT",
+    "email": "arthur@arkt-conseil.com",
+    "telephone": "06 34 26 65 02",
+    "adresse": "21 rue Grignan, 13001 Marseille"
+  }
 }
