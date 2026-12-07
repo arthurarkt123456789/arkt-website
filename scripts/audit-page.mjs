@@ -331,19 +331,26 @@ export function auditHtml(audit, reglages = {}) {
   </footer>
 ${isCalendly ? `
   <script>
-  /* Calendly : chargé au clic seulement, ouverture en fenêtre sur la page. */
+  /* Calendly : chargé au clic seulement, ouverture en fenêtre sur la page.
+     La fenêtre s'ouvre une fois la feuille de style chargée : sans elle, la page saute en bas. */
   (function(){
-    var url=${safeJson(rdv)},state=0;
-    function show(){ window.Calendly.initPopupWidget({url:url}); }
+    var url=${safeJson(rdv)},state=0,prets=0;
+    function show(){
+      var y=window.scrollY;
+      window.Calendly.initPopupWidget({url:url});
+      window.scrollTo({top:y,left:0,behavior:'instant'});
+    }
+    function pret(){ if(++prets===2){ show(); } }
     function open(e){
       e.preventDefault();
-      if(window.Calendly){ show(); return; }
+      if(window.Calendly && prets>=2){ show(); return; }
       if(state){ return; }
       state=1;
-      var l=document.createElement('link'); l.rel='stylesheet'; l.href='https://assets.calendly.com/assets/external/widget.css'; document.head.appendChild(l);
+      var l=document.createElement('link'); l.rel='stylesheet'; l.href='https://assets.calendly.com/assets/external/widget.css';
+      l.onload=pret; l.onerror=pret;
       var s=document.createElement('script'); s.src='https://assets.calendly.com/assets/external/widget.js'; s.async=true;
-      s.onload=show; s.onerror=function(){ window.location.href=url; };
-      document.head.appendChild(s);
+      s.onload=pret; s.onerror=function(){ window.location.href=url; };
+      document.head.appendChild(l); document.head.appendChild(s);
     }
     document.querySelectorAll('[data-rdv]').forEach(function(a){ a.addEventListener('click',open); });
   })();
