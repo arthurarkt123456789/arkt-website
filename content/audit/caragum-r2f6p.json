@@ -1,0 +1,158 @@
+{
+  "slug": "caragum-r2f6p",
+  "date": "2026-12-08",
+  "societe": "Caragum International",
+  "site": "caragum.com",
+  "contact": {
+    "prenom": "Frédéric",
+    "nom": "Tur",
+    "fonction": "Managing Director"
+  },
+  "titre": "Caragum : quelle marque pour deux marchés et 51 pays ?",
+  "intro": "Frédéric, Caragum a rejoint en 2025 la septième promotion de Sud Accélérateur, le programme de la Région Sud pour les PME en croissance. Votre enseigne affiche deux marchés : l'alimentaire et la cosmétique.\n\nAvec l'équipe d'ARKT, nous avons regardé si la marque est prête à porter cette croissance. Notre lecture repose sur ce qui est public : votre site, votre page LinkedIn, la presse, le registre du commerce. Nous n'avons pas trouvé d'interview récente de la direction : le projet décrit ici est celui que ces sources laissent lire.\n\nMa conviction : Caragum vend dans 51 pays avec une marque construite pour un seul marché. La cosmétique appelle un arbitrage de marque.",
+  "projet": {
+    "titre": "Ce que disent vos annonces",
+    "texte": "Quatre faits publics dessinent le projet.",
+    "leviers": [
+      {
+        "titre": "Sud Accélérateur",
+        "texte": "Promotion 7, 2025-2026. Vingt-quatre mois d'accompagnement pour 19 PME de la région (L'Écho du Mardi)."
+      },
+      {
+        "titre": "Deux marchés",
+        "texte": "Votre enseigne et votre page d'accueil associent l'alimentaire et la cosmétique."
+      },
+      {
+        "titre": "51 pays",
+        "texte": "2 usines, 2 laboratoires, 28 distributeurs, d'après votre site."
+      },
+      {
+        "titre": "Neogum Systems",
+        "texte": "Une société créée en juin 2025 et présidée par votre holding (registre du commerce)."
+      }
+    ],
+    "source": "Sources : L'Écho du Mardi (23 janvier 2025), caragum.com, registre du commerce."
+  },
+  "lecture": {
+    "titre": "Notre lecture",
+    "these": "Vue de l'extérieur, la marque Caragum s'est construite sur un métier : les systèmes stabilisants pour l'industrie alimentaire. La croissance lui demande de convaincre d'autres interlocuteurs : des formulateurs de cosmétique, des distributeurs dans de nouveaux pays, des candidats.",
+    "actifs_titre": "Ce sur quoi construire",
+    "actifs": [
+      {
+        "titre": "26,2 M€",
+        "texte": "De chiffre d'affaires en 2025, 3,5 M€ de résultat net (comptes publiés)."
+      },
+      {
+        "titre": "51 pays",
+        "texte": "Servis par 28 distributeurs."
+      },
+      {
+        "titre": "Un laboratoire",
+        "texte": "Fondé en 2000, au cœur de l'offre sur mesure."
+      },
+      {
+        "titre": "Une communauté",
+        "texte": "2 281 abonnés sur LinkedIn, une publication la semaine dernière."
+      }
+    ]
+  },
+  "freins_titre": "Trois freins",
+  "freins": [
+    {
+      "poste": "Positionnement",
+      "titre": "Quatre signatures pour une marque.",
+      "faits": [
+        "Votre enseigne, en page d'accueil, signe « Food and Cosmetics ».",
+        "Le logo de votre vidéo de présentation ne cite que l'alimentaire. Le titre de votre site aussi.",
+        "Votre page LinkedIn porte un autre slogan, en anglais, sans mention de marché."
+      ],
+      "freine": "Le développement en cosmétique. Un formulateur qui vous découvre par votre site ou par votre vidéo lit un spécialiste de l'alimentaire.",
+      "question": "Caragum est-elle un expert de l'alimentaire qui s'étend, ou un formulateur d'hydrocolloïdes pour plusieurs industries ?"
+    },
+    {
+      "poste": "Architecture de marques",
+      "titre": "La cosmétique tient en une fiche produit.",
+      "faits": [
+        "Le menu Cosmétique de votre site mène à une seule page, celle de Polynat. Elle est rangée parmi les systèmes stabilisants alimentaires.",
+        "Le menu Systèmes stabilisants liste douze applications alimentaires.",
+        "Vos gammes alimentaires portent des noms : Carajuice, Caracheese, Carameat, Carafibre. Neogum Systems, créée en 2025, n'apparaît sur aucune page."
+      ],
+      "capture": {
+        "src": "/audit-assets/caragum-r2f6p/accueil.jpg",
+        "alt": "Page d'accueil de caragum.com : le menu Cosmétique et l'enseigne Caragum International Food and Cosmetics.",
+        "legende": "caragum.com, page d'accueil. Capture du 8 décembre 2026, surlignage ARKT."
+      },
+      "freine": "Le second marché. Un acheteur cosmétique cherche des preuves de son univers : applications, réglementation, références. Il trouve une fiche.",
+      "question": "La cosmétique se développe-t-elle sous la marque Caragum, ou sous un nom qui lui est propre ?"
+    },
+    {
+      "poste": "Récit",
+      "titre": "L'histoire racontée repose sur le fondateur.",
+      "faits": [
+        "Votre page À propos fonde le savoir-faire de l'entreprise sur les 50 ans d'expérience de son fondateur.",
+        "Le site ne comporte pas de rubrique d'actualité. Le lien Recrutement mène au formulaire de contact.",
+        "Votre page LinkedIn est active : la dernière publication date de la semaine dernière. Le site n'en reprend rien."
+      ],
+      "freine": "Le réseau international et le recrutement. Vos 28 distributeurs présentent la marque dans 51 pays. Le site leur donne l'histoire du fondateur. Il montre peu l'entreprise d'aujourd'hui.",
+      "question": "Quelle histoire Caragum raconte-t-elle à un client qui ne connaît pas son fondateur ?"
+    }
+  ],
+  "ambition": {
+    "titre": "Notre ambition pour Caragum",
+    "texte": "Que Caragum soit lue comme un formulateur de référence sur ses deux marchés. Qu'un distributeur, dans chacun des 51 pays, dispose de la même histoire et des mêmes preuves."
+  },
+  "proposition": {
+    "titre": "Notre proposition : une direction marketing externalisée",
+    "texte": "ARKT devient votre direction marketing, de la plateforme de marque aux supports de vos distributeurs. Vous n'avez pas de directeur marketing à recruter.",
+    "inclus_titre": "Ce que cela comprend",
+    "inclus": [
+      "Un point de pilotage mensuel avec la direction",
+      "Les arbitrages et la validation des actions",
+      "La coordination de vos prestataires",
+      "La cohérence de l'ensemble, du site aux supports des distributeurs"
+    ],
+    "phases_titre": "Trois temps",
+    "phases": [
+      {
+        "offre": "Clarifier",
+        "quand": "Début 2027",
+        "titre": "La plateforme de marque",
+        "actions": [
+          "Entretiens avec la direction, des clients, des distributeurs",
+          "Positionnement sur les deux marchés",
+          "Architecture : Caragum, les gammes, Neogum Systems",
+          "Récit de l'entreprise"
+        ]
+      },
+      {
+        "offre": "Piloter",
+        "quand": "2027",
+        "titre": "Le déploiement, mois après mois",
+        "actions": [
+          "Site en deux langues, univers cosmétique",
+          "Kit de marque pour les distributeurs",
+          "Prise de parole des dirigeants",
+          "Marque employeur"
+        ]
+      },
+      {
+        "offre": "Activer",
+        "quand": "Selon votre calendrier",
+        "titre": "Les temps forts",
+        "actions": [
+          "Lancements produits",
+          "Salons professionnels",
+          "Presse spécialisée",
+          "Bilan avec les distributeurs"
+        ]
+      }
+    ]
+  },
+  "aparte": "Hors analyse de marque, un point technique : votre page d'accueil contient un lien vers une adresse de test, testo.floneo.fr.",
+  "sources": "caragum.com (24 pages), page LinkedIn de l'entreprise, L'Écho du Mardi (23 janvier 2025), comptes publiés et registre du commerce (API Recherche d'entreprises, relevé du 6 décembre 2026). Relevé du 8 décembre 2026.",
+  "projets": [
+    "meulerie",
+    "palauma",
+    "horsdoeuvre"
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "slug": "av-composites-z5n7d",
+  "date": "2026-12-08",
+  "societe": "AV Composites",
+  "site": "avcomposites.com",
+  "contact": {
+    "prenom": "Vincent",
+    "nom": "Aprin",
+    "fonction": "Président, cofondateur"
+  },
+  "titre": "AV Composites : quelle marque pour un nouveau site et le marché américain ?",
+  "intro": "Vincent, j'ai lu votre interview au Journal des Entreprises de juillet 2024. Le projet est net : un nouveau site à Saint-Rémy-de-Provence, davantage d'automatisation et un relais de croissance aux États-Unis.\n\nAvec l'équipe d'ARKT, nous avons regardé si la marque est prête à porter ce projet. Notre lecture repose sur ce qui est public : votre site, vos pages LinkedIn, la presse, les comptes publiés. L'interview date de 2024 : le projet a pu évoluer depuis.\n\nMa conviction : AV Composites a changé de taille et sa marque ne le montre pas encore. Votre site raconte l'entreprise de 2015.",
+  "projet": {
+    "titre": "Le projet annoncé",
+    "texte": "Ce que vous avez annoncé en juillet 2024.",
+    "ambition": "Bâtir un nouveau site et prolonger la croissance par l'export.",
+    "leviers": [
+      {
+        "titre": "Un nouveau site",
+        "texte": "20 000 m² dont 10 000 couverts à Saint-Rémy-de-Provence. Le projet était à l'étude avec la mairie."
+      },
+      {
+        "titre": "L'automatisation",
+        "texte": "Une ligne d'encollage automatisée, après plusieurs centaines de milliers d'euros investis dans les machines."
+      },
+      {
+        "titre": "Les États-Unis",
+        "texte": "Un salarié permanent, un distributeur sur une trentaine d'États. 200 000 € de ventes en 2023, un million attendu en 2024. « C'est incontestablement un relais de croissance », disiez-vous."
+      },
+      {
+        "titre": "L'innovation",
+        "texte": "15 à 20 projets en développement, plusieurs brevets."
+      }
+    ],
+    "source": "Source : Le Journal des Entreprises, 1er juillet 2024."
+  },
+  "lecture": {
+    "titre": "Notre lecture",
+    "these": "Vue de l'extérieur, la marque AV Composites vit chez ses clients fabricants, qui connaissent les produits. Le projet lui demande de convaincre ceux qui ne les connaissent pas : les distributeurs et les clients américains, les candidats, les partenaires du nouveau site.",
+    "actifs_titre": "Ce sur quoi construire",
+    "actifs": [
+      {
+        "titre": "2005",
+        "texte": "Plus de vingt ans d'existence. Une entreprise créée à la suite d'un concours du ministère de la Recherche."
+      },
+      {
+        "titre": "14 M€",
+        "texte": "De chiffre d'affaires en 2023, presque le double de cinq ans plus tôt (Journal des Entreprises). 14,39 M€ en 2025 (comptes publiés)."
+      },
+      {
+        "titre": "Des marques déposées",
+        "texte": "Novatoit, Novafermt, Novaclean, Sunnylounger."
+      },
+      {
+        "titre": "Un argument environnemental",
+        "texte": "Une mousse isolante issue de plus de 6 millions de bouteilles recyclées (Journal des Entreprises)."
+      }
+    ]
+  },
+  "freins_titre": "Trois freins",
+  "freins": [
+    {
+      "poste": "Récit",
+      "titre": "Votre site raconte l'entreprise de 2015.",
+      "faits": [
+        "Votre page d'accueil cite un objectif fixé en 2015 : dépasser 10 M€ de chiffre d'affaires en 2018. Vous avez atteint 14 M€ en 2023.",
+        "L'histoire du site industriel s'y arrête en 2013. Le pied de page est daté de 2016.",
+        "La dernière actualité date du 26 février 2021. Elle annonce une décision de justice. Les salons cités en page d'accueil sont ceux de 2018.",
+        "Le projet de nouveau site n'apparaît pas. Les États-Unis se résument à une adresse à Miami et à un lien vers un second site."
+      ],
+      "capture": {
+        "src": "/audit-assets/av-composites-z5n7d/accueil.jpg",
+        "alt": "Page d'accueil d'avcomposites.com : le texte de présentation cite un objectif fixé en 2015 pour 2018.",
+        "legende": "avcomposites.com, page d'accueil. Capture du 8 décembre 2026, surlignage ARKT."
+      },
+      "freine": "Le nouveau site et le recrutement. Une collectivité, une banque ou un candidat qui vous cherche en ligne lit l'entreprise d'il y a dix ans.",
+      "question": "Quelle entreprise AV Composites veut-elle montrer : la PME innovante de 2010 ou l'industriel de 2027 ?"
+    },
+    {
+      "poste": "Positionnement",
+      "titre": "« Leader européen », avec des preuves de 2010.",
+      "faits": [
+        "Votre site vous présente en « leader européen » des panneaux sandwich isolants.",
+        "Les distinctions qu'il cite datent de 2004 à 2010.",
+        "Vos arguments récents figurent dans votre interview : la mousse en bouteilles recyclées, la finition jugée haut de gamme aux États-Unis, 15 à 20 projets en développement. Votre site ne les reprend pas. Le recyclage n'y est pas mentionné."
+      ],
+      "freine": "L'export. Un distributeur étranger compare des fiches techniques. Rien ne lui dit ce qui distingue vos panneaux.",
+      "question": "Sur quelle preuve AV Composites fonde-t-elle sa place de leader en 2027 ?"
+    },
+    {
+      "poste": "Architecture de marques",
+      "titre": "Quatre marques produits, deux sites, trois pages LinkedIn.",
+      "faits": [
+        "Votre offre porte quatre noms déposés : Novatoit, Novafermt, Novaclean, Sunnylounger. Novatoit couvre deux univers, la véranda et l'outdoor.",
+        "Les États-Unis ont leur propre site, relié au vôtre par un lien.",
+        "LinkedIn compte trois pages : AV Composites, AV Composites USA et AV Composites SAS. La première réunit 275 abonnés et n'affiche aucune publication."
+      ],
+      "freine": "Le marché américain. Les pergolas et les carports appréciés aux États-Unis portent le même nom que vos toitures de véranda. Un client américain peut retenir le nom du produit, celui de l'entreprise ou celui du distributeur.",
+      "question": "Quel nom les clients américains doivent-ils retenir : celui de l'entreprise ou celui du produit ?"
+    }
+  ],
+  "ambition": {
+    "titre": "Notre ambition pour AV Composites",
+    "texte": "Que la marque AV Composites montre l'industriel qu'elle est devenue : innovant, exportateur, engagé dans le recyclage. Qu'un distributeur américain et un candidat de Saint-Rémy le lisent en une minute."
+  },
+  "proposition": {
+    "titre": "Notre proposition : une direction marketing externalisée",
+    "texte": "ARKT devient votre direction marketing pour accompagner le nouveau site et l'export. Vous n'avez pas de directeur marketing à recruter.",
+    "inclus_titre": "Ce que cela comprend",
+    "inclus": [
+      "Un point de pilotage mensuel avec la direction",
+      "Les arbitrages et la validation des actions",
+      "La coordination de vos prestataires",
+      "La cohérence de l'ensemble, du site aux salons"
+    ],
+    "phases_titre": "Trois temps",
+    "phases": [
+      {
+        "offre": "Clarifier",
+        "quand": "Début 2027",
+        "titre": "La plateforme de marque",
+        "actions": [
+          "Entretiens avec la direction, des clients, votre distributeur américain",
+          "Positionnement et preuves",
+          "Rôle des marques produits, lien entre la France et les États-Unis",
+          "Récit : de 2005 au nouveau site"
+        ]
+      },
+      {
+        "offre": "Piloter",
+        "quand": "2027",
+        "titre": "Le déploiement, mois après mois",
+        "actions": [
+          "Refonte du site en cinq langues",
+          "Catalogue et fiches produits",
+          "LinkedIn : une page, une ligne éditoriale",
+          "Marque employeur"
+        ]
+      },
+      {
+        "offre": "Activer",
+        "quand": "Selon votre calendrier",
+        "titre": "Les temps forts",
+        "actions": [
+          "Annonce du nouveau site",
+          "Salons professionnels",
+          "Lancements produits",
+          "Campagne États-Unis"
+        ]
+      }
+    ]
+  },
+  "sources": "avcomposites.com (15 pages), pages LinkedIn de l'entreprise, Le Journal des Entreprises (1er juillet 2024), comptes publiés (API Recherche d'entreprises, relevé du 6 décembre 2026). Relevé du 8 décembre 2026.",
+  "projets": [
+    "meulerie",
+    "palauma",
+    "horsdoeuvre"
+  ]
+}

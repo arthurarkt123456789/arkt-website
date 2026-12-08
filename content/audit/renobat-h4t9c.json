@@ -1,0 +1,204 @@
+{
+  "slug": "renobat-h4t9c",
+  "date": "2026-12-08",
+  "societe": "Renobat",
+  "site": "renobat-paca.com",
+  "contact": {
+    "prenom": "Bertrand",
+    "nom": "Rigaud",
+    "fonction": "Directeur, cofondateur"
+  },
+  "titre": "Renobat : quelle marque pour dupliquer le modèle hors de Marseille ?",
+  "intro": "Bertrand, j'ai lu votre interview au Journal des Entreprises de décembre 2025. Le projet est net : structurer Renobat, puis dupliquer le modèle. Le Var et Montpellier en 2026-2027, d'autres grandes villes d'ici 2028.\n\nAvec l'équipe d'ARKT, nous avons regardé si la marque est prête à porter ce projet. Notre lecture repose sur ce qui est public : votre site, votre page LinkedIn, la presse.\n\nMa conviction : Renobat aura dix ans en 2027, au moment de ses premières agences. C'est le bon rendez-vous pour donner à la marque une portée nationale.",
+  "projet": {
+    "titre": "Le projet annoncé",
+    "texte": "Ce que vous avez annoncé avec l'entrée de Capital Croissance, fin 2025.",
+    "ambition": "« On a tout audité pour mieux structurer avant de dupliquer. »",
+    "leviers": [
+      {
+        "titre": "Deux premières agences",
+        "texte": "Le Var et Montpellier, en 2026-2027. Un objectif de 2 M€ de chiffre d'affaires chacune dès la première année."
+      },
+      {
+        "titre": "D'autres grandes villes",
+        "texte": "Toulouse, Bordeaux, Lille : vous y voyez le même besoin. Vos bureaux d'études partenaires y sont déjà implantés. Horizon 2028."
+      },
+      {
+        "titre": "Des équipes d'agence",
+        "texte": "Une dizaine de collaborateurs par agence, pour viser 4 à 5 M€."
+      },
+      {
+        "titre": "Des salariés associés",
+        "texte": "Un plan d'actions pour que les salariés partagent la valeur qu'ils créent."
+      }
+    ],
+    "constante": {
+      "titre": "Sans perdre la main",
+      "texte": "Les deux fondateurs restent majoritaires. Capital Croissance est actionnaire minoritaire."
+    },
+    "source": "Source : Le Journal des Entreprises, 19 décembre 2025."
+  },
+  "lecture": {
+    "titre": "Notre lecture",
+    "these": "Vue de l'extérieur, la marque Renobat s'est construite sur un territoire : Marseille, ses immeubles trois fenêtres, l'après rue d'Aubagne. Le projet lui demande de convaincre des syndics, des bureaux d'études, des collectivités et des candidats qui n'ont pas vécu cette histoire.",
+    "actifs_titre": "Ce sur quoi construire",
+    "actifs": [
+      {
+        "titre": "2017",
+        "texte": "Dix ans en 2027. Deux fondateurs ingénieurs en génie civil."
+      },
+      {
+        "titre": "30 % par an",
+        "texte": "Votre croissance depuis 2017, selon vos mots. 16,8 M€ de chiffre d'affaires, 40 salariés (Journal des Entreprises)."
+      },
+      {
+        "titre": "380 chantiers en 2024",
+        "texte": "Et plus de 2 000 clients, d'après votre site."
+      },
+      {
+        "titre": "Une expertise rare",
+        "texte": "Le bâti ancien fragilisé, de la mesure conservatoire à la réhabilitation lourde."
+      }
+    ]
+  },
+  "freins_titre": "Trois freins",
+  "freins": [
+    {
+      "poste": "Territoire",
+      "titre": "L'adresse de la marque s'arrête à PACA. Le projet va jusqu'à Lille.",
+      "faits": [
+        "Votre site répond à l'adresse renobat-paca.com. Votre e-mail de contact porte le même nom.",
+        "Votre actualité sur l'entrée de Capital Croissance parle de la région PACA et des enjeux du territoire. Elle annonce un développement sur d'autres territoires, sans les nommer.",
+        "Aucune page du site ne mentionne le Var, Montpellier ou une agence. Les chantiers que nous y avons relevés se situent tous dans les Bouches-du-Rhône : Marseille, Éguilles, Auriol."
+      ],
+      "capture": {
+        "src": "/audit-assets/renobat-h4t9c/actualite.jpg",
+        "alt": "Actualité du site renobat-paca.com sur l'entrée de Capital Croissance : le texte parle de la région PACA et des enjeux du territoire.",
+        "legende": "renobat-paca.com, actualité du 19 novembre 2025. Capture du 8 décembre 2026, surlignage ARKT."
+      },
+      "freine": "L'ouverture des agences. Un syndic de Montpellier ou un bureau d'études de Toulouse qui vous découvre lit une entreprise marseillaise. Votre futur chef d'agence doit expliquer pourquoi elle vient chez lui.",
+      "question": "Renobat est-elle une entreprise de Provence qui s'étend, ou la référence nationale du bâti ancien en péril ?"
+    },
+    {
+      "poste": "Positionnement",
+      "titre": "Trois signatures pour un même métier.",
+      "faits": [
+        "Votre site signe « Renforcer l'ancien pour bâtir demain ».",
+        "Votre page d'accueil titre sur l'expertise du renforcement au service de l'habitat. Votre page contact vous présente en spécialiste de l'urgence. Votre page LinkedIn aligne trois verbes : sécuriser, renforcer, réhabiliter.",
+        "Vos chiffres les plus parlants figurent dans une seule actualité : 380 chantiers en 2024, plus de 2 000 clients. La page d'accueil n'en affiche aucun."
+      ],
+      "freine": "La duplication. Chaque agence devra dire en une phrase ce que fait Renobat et pourquoi elle. Sans formulation arrêtée, chaque équipe écrira la sienne.",
+      "question": "Urgence, renforcement ou réhabilitation : par quel métier Renobat entre-t-elle dans une nouvelle ville ?"
+    },
+    {
+      "poste": "Marque employeur",
+      "titre": "Le projet repose sur des équipes à recruter. La promesse qui leur est faite reste à écrire.",
+      "faits": [
+        "Vous prévoyez une dizaine de collaborateurs par agence et un plan pour associer les salariés à la valeur créée.",
+        "Votre page recrutement présente deux offres : conducteur de travaux et comptable. Elle ne mentionne ni les agences à venir ni ce plan.",
+        "Votre fonction varie selon les supports : directeur et co-gérant sur la page du groupe, PDG dans votre actualité, codirigeant dans la presse."
+      ],
+      "freine": "Le recrutement des équipes d'agence. Un conducteur de travaux de Toulon ou de Montpellier ne lit nulle part ce que vous dites à la presse : qu'il peut devenir entrepreneur chez vous.",
+      "question": "Que promet Renobat à celui qui ouvrira une agence ?"
+    }
+  ],
+  "echeance": {
+    "de": "2017",
+    "a": "2027",
+    "duree": "10 ans",
+    "titre": "2027 : dix ans.",
+    "chapeau": "Le rendez-vous des premières agences.",
+    "texte": "Renobat a été fondée en 2017. Ses dix ans tombent dans la période annoncée pour les deux premières agences, 2026-2027. Une marque a rarement une raison aussi simple de s'adresser à tous ses publics en même temps : syndics, bureaux d'études, collectivités, équipes, candidats.\n\nL'anniversaire donne un calendrier au travail de marque : positionnement et promesse employeur arrêtés début 2027, portés à l'ouverture de chaque agence.",
+    "portees_titre": "Ce que les dix ans peuvent porter",
+    "portees": [
+      {
+        "titre": "Le récit des fondateurs",
+        "texte": "Deux ingénieurs, une conviction de 2017, dix ans de chantiers. L'histoire racontée par vous."
+      },
+      {
+        "titre": "La marque nationale",
+        "texte": "Un nom, une adresse et une signature qui valent à Marseille comme à Lille."
+      },
+      {
+        "titre": "L'ouverture des agences",
+        "texte": "Un motif de prise de contact pour chaque nouvelle équipe auprès des syndics et des bureaux d'études de sa ville."
+      }
+    ],
+    "jalons": [
+      {
+        "an": "2017",
+        "texte": "Création"
+      },
+      {
+        "an": "2025",
+        "texte": "Entrée de Capital Croissance"
+      },
+      {
+        "an": "2027",
+        "texte": "Dix ans, premières agences"
+      },
+      {
+        "an": "2028",
+        "texte": "Autres grandes villes"
+      }
+    ]
+  },
+  "ambition": {
+    "titre": "Notre ambition pour Renobat",
+    "texte": "Que Renobat soit, en 2028, le nom qu'un syndic ou un bureau d'études cite dans chaque grande ville quand un immeuble ancien menace. Que ses agences recrutent sur une promesse écrite."
+  },
+  "proposition": {
+    "titre": "Notre proposition : une direction marketing externalisée",
+    "texte": "ARKT devient votre direction marketing, de 2027 à l'ouverture des agences. Vous n'avez pas de directeur marketing à recruter.",
+    "inclus_titre": "Ce que cela comprend",
+    "inclus": [
+      "Un point de pilotage mensuel avec la direction",
+      "Les arbitrages et la validation des actions",
+      "La coordination de vos prestataires",
+      "La cohérence de l'ensemble, du siège aux agences"
+    ],
+    "phases_titre": "Trois temps jusqu'en 2028",
+    "phases": [
+      {
+        "offre": "Clarifier",
+        "quand": "Début 2027",
+        "titre": "La plateforme de marque",
+        "actions": [
+          "Entretiens avec des syndics, des bureaux d'études, des collectivités, vos équipes",
+          "Positionnement et signature",
+          "Nom de domaine et identité hors de la région d'origine",
+          "Promesse employeur"
+        ]
+      },
+      {
+        "offre": "Piloter",
+        "quand": "2027",
+        "titre": "Le déploiement, mois après mois",
+        "actions": [
+          "Site, références chantiers et chiffres clés",
+          "Prise de parole des dirigeants",
+          "Recrutement des équipes d'agence",
+          "Préparation des dix ans"
+        ]
+      },
+      {
+        "offre": "Activer",
+        "quand": "2027-2028",
+        "titre": "Les ouvertures",
+        "actions": [
+          "Kit de lancement de chaque agence",
+          "Presse locale et professionnelle",
+          "Rendez-vous avec les prescripteurs de chaque ville",
+          "Dix ans de Renobat"
+        ]
+      }
+    ]
+  },
+  "aparte": "Hors analyse de marque, un point technique : sur votre page d'accueil, le lien du chantier de la rue de Tivoli mène à une page introuvable.",
+  "sources": "renobat-paca.com (18 pages), page LinkedIn de l'entreprise, Le Journal des Entreprises (19 décembre 2025). Relevé du 8 décembre 2026.",
+  "projets": [
+    "meulerie",
+    "palauma",
+    "horsdoeuvre"
+  ]
+}
