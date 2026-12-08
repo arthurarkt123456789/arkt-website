@@ -1,0 +1,203 @@
+{
+  "slug": "kiping-q7m2x",
+  "date": "2026-12-08",
+  "societe": "Groupe Kiping",
+  "site": "kiping.fr",
+  "contact": {
+    "prenom": "Johan",
+    "nom": "Bencivenga",
+    "fonction": "Dirigeant"
+  },
+  "titre": "Kiping : quelle marque pour grandir par acquisitions ?",
+  "intro": "Johan, j'ai lu le communiqué qui annonce l'entrée de Siparex Entrepreneurs à votre capital, en juillet 2026. Le projet est net : consolider Kiping en Provence-Alpes-Côte d'Azur et grandir par acquisitions, de l'Île-de-France au nord de l'Italie.\n\nAvec l'équipe d'ARKT, nous avons regardé si la marque est prête à porter ce projet. Notre lecture repose sur ce qui est public : votre site, LinkedIn, le communiqué.\n\nMa conviction : Kiping a 125 ans cette année et ni son site ni LinkedIn ne le disent. La première acquisition est le rendez-vous pour donner au groupe une marque à la mesure de son histoire.",
+  "projet": {
+    "titre": "Le projet annoncé",
+    "texte": "Ce que vous et Siparex Entrepreneurs avez annoncé le 16 juillet 2026.",
+    "ambition": "Consolider la région d'origine et engager la croissance externe.",
+    "leviers": [
+      {
+        "titre": "Des acquisitions",
+        "texte": "Racheter des sociétés du cœur de métier, jusqu'à la maintenance multi-techniques et la gestion technique des bâtiments."
+      },
+      {
+        "titre": "De nouvelles régions",
+        "texte": "Trois zones prioritaires : l'Île-de-France, l'Auvergne-Rhône-Alpes et l'arc méditerranéen, de l'Occitanie au nord de l'Italie."
+      },
+      {
+        "titre": "La gestion énergétique",
+        "texte": "Faire évoluer la maintenance vers la gestion énergétique des bâtiments."
+      },
+      {
+        "titre": "Un management au capital",
+        "texte": "Le management se renforce au capital, aux côtés de Siparex, de BNP Paribas Développement et de BTP Capital Investissement."
+      }
+    ],
+    "constante": {
+      "titre": "Sans quitter son socle",
+      "texte": "Une PME familiale fondée à Marseille en 1901, dirigée par la cinquième génération. Une clientèle de professionnels : hôpitaux, institutions d'État, tertiaire, industrie."
+    },
+    "source": "Source : communiqué Siparex Entrepreneurs, 16 juillet 2026."
+  },
+  "lecture": {
+    "titre": "Notre lecture",
+    "these": "Vue de l'extérieur, la marque Kiping vit dans la relation entre vos équipes et vos clients de la région. Le projet lui demande de convaincre ceux qui ne vous connaissent pas : les dirigeants des sociétés à racheter, leurs salariés, les donneurs d'ordre d'Île-de-France ou de Lyon.",
+    "actifs_titre": "Ce sur quoi construire",
+    "actifs": [
+      {
+        "titre": "1901",
+        "texte": "125 ans cette année. Cinq générations à la tête de l'entreprise."
+      },
+      {
+        "titre": "Près de 100 salariés",
+        "texte": "Plus de 21 M€ de chiffre d'affaires en 2026 (communiqué Siparex)."
+      },
+      {
+        "titre": "Des clients exigeants",
+        "texte": "Hôpitaux, institutions d'État, tertiaire, industrie. Une clientèle exclusivement professionnelle."
+      },
+      {
+        "titre": "Une chaîne complète",
+        "texte": "Bureau d'études intégré, travaux, entretien et maintenance."
+      }
+    ]
+  },
+  "freins_titre": "Trois freins",
+  "freins": [
+    {
+      "poste": "Positionnement",
+      "titre": "Le projet parle de services énergétiques. La marque se présente en installateur.",
+      "faits": [
+        "Le communiqué présente Kiping en « leader indépendant des services énergétiques » de sa région.",
+        "Le titre de votre site annonce le génie climatique : chauffage, climatisation, plomberie sanitaire.",
+        "Votre page d'accueil tient en une accroche et des coordonnées. Elle ne présente ni offre, ni référence client, ni chiffre."
+      ],
+      "freine": "L'évolution de la maintenance vers la gestion énergétique. Un directeur technique d'hôpital ou un gestionnaire de parc tertiaire qui vous découvre lit l'offre d'un installateur. Vos équipes doivent tout démontrer à l'oral.",
+      "question": "Installateur de génie climatique ou groupe de services énergétiques : quelle place Kiping veut-elle tenir chez un donneur d'ordre en 2028 ?"
+    },
+    {
+      "poste": "Architecture de marques",
+      "titre": "Sept noms sur une page, avant la première acquisition.",
+      "faits": [
+        "Votre site affiche le logo Kiping et six marques, chacune avec son logo et sa couleur : Climatech, Cimelec, Facilita, Clim Alp, Euroclim, Climatec.",
+        "Rien n'y explique le rôle de chacune ni son lien avec le groupe.",
+        "Le communiqué de juillet 2026 ne cite aucune de ces six marques. Il parle du Groupe Kiping."
+      ],
+      "capture": {
+        "src": "/audit-assets/kiping-q7m2x/accueil.jpg",
+        "alt": "Page d'accueil de kiping.fr : le logo Kiping Groupe, une accroche, puis les logos Climatech, Cimelec et Facilita avec leurs coordonnées.",
+        "legende": "kiping.fr, page d'accueil. Capture du 8 décembre 2026."
+      },
+      "freine": "La croissance externe. Chaque société rachetée arrive avec son nom, son logo, ses clients. Sans règle, la liste s'allonge et le groupe reste en retrait derrière ses marques.",
+      "question": "Les sociétés rachetées gardent-elles leur nom, et que signe Kiping ?"
+    },
+    {
+      "poste": "Récit",
+      "titre": "125 ans d'histoire, absents de vos supports.",
+      "faits": [
+        "Votre site tient en une page. Son pied de page indique 2016. Elle ne mentionne ni 1901, ni les cinq générations, ni l'entrée de Siparex.",
+        "Elle ne comporte ni rubrique recrutement ni actualité. Les numéros de fax y figurent encore.",
+        "Sur LinkedIn, la recherche « Kiping » renvoie une seule page d'entreprise. LinkedIn l'a créée automatiquement et la classe en services financiers."
+      ],
+      "freine": "Les acquisitions et le recrutement. Un dirigeant qui envisage de vous céder son entreprise, ses salariés, un ingénieur approché à Lyon : chacun vous cherche en ligne et trouve une page de coordonnées.",
+      "question": "Comment raconter une maison de 125 ans à ceux qui vont la rejoindre ?"
+    }
+  ],
+  "echeance": {
+    "de": "1901",
+    "a": "2026",
+    "duree": "125 ans",
+    "titre": "2026 : cent vingt-cinq ans.",
+    "chapeau": "L'année où le groupe change d'échelle.",
+    "texte": "Kiping a été fondé à Marseille en 1901. Le groupe a 125 ans l'année où Siparex Entrepreneurs entre à son capital et où la croissance externe s'engage. Pour un dirigeant qui cherche à qui confier son entreprise, cette continuité est un argument.\n\nLa première acquisition donne une échéance au travail de marque : positionnement, architecture et récit arrêtés avant l'annonce, portés le jour où elle sort.",
+    "portees_titre": "Ce que la première acquisition peut porter",
+    "portees": [
+      {
+        "titre": "Le récit de la maison",
+        "texte": "Cinq générations, 125 ans, un projet de groupe. L'histoire complète, racontée par vous."
+      },
+      {
+        "titre": "La règle du jeu",
+        "texte": "Ce que devient le nom d'une société qui rejoint Kiping. Dite une fois, appliquée à chaque opération."
+      },
+      {
+        "titre": "L'entrée dans une région",
+        "texte": "Une présentation du groupe pour les clients et les candidats de la société rachetée."
+      }
+    ],
+    "jalons": [
+      {
+        "an": "1901",
+        "texte": "Fondation à Marseille"
+      },
+      {
+        "an": "2026",
+        "texte": "125 ans, entrée de Siparex"
+      },
+      {
+        "an": "2027",
+        "texte": "Marque de groupe"
+      },
+      {
+        "an": "Ensuite",
+        "texte": "Première acquisition"
+      }
+    ]
+  },
+  "ambition": {
+    "titre": "Notre ambition pour Kiping",
+    "texte": "Que Kiping soit identifié, dans chaque région visée, comme le groupe familial de services énergétiques à qui un dirigeant confie son entreprise. Que ses 125 ans deviennent un argument pour ses clients, ses équipes et ses futurs partenaires."
+  },
+  "proposition": {
+    "titre": "Notre proposition : une direction marketing externalisée",
+    "texte": "ARKT devient votre direction marketing, de la plateforme de marque à l'intégration des sociétés rachetées. Vous n'avez pas de directeur marketing à recruter.",
+    "inclus_titre": "Ce que cela comprend",
+    "inclus": [
+      "Un point de pilotage mensuel avec la direction",
+      "Les arbitrages et la validation des actions",
+      "La coordination de vos prestataires",
+      "La cohérence de l'ensemble, du site aux réponses aux appels d'offres"
+    ],
+    "phases_titre": "Trois temps",
+    "phases": [
+      {
+        "offre": "Clarifier",
+        "quand": "Début 2027",
+        "titre": "La plateforme de marque du groupe",
+        "actions": [
+          "Entretiens avec la direction, des clients, des salariés",
+          "Positionnement : du génie climatique aux services énergétiques",
+          "Rôle des six marques, règle d'accueil des sociétés rachetées",
+          "Récit des 125 ans"
+        ]
+      },
+      {
+        "offre": "Piloter",
+        "quand": "2027",
+        "titre": "Le déploiement, mois après mois",
+        "actions": [
+          "Identité de groupe, site, page LinkedIn",
+          "Prise de parole du dirigeant",
+          "Dossier de présentation pour les cédants",
+          "Marque employeur"
+        ]
+      },
+      {
+        "offre": "Activer",
+        "quand": "À chaque acquisition",
+        "titre": "L'intégration",
+        "actions": [
+          "Annonce aux clients et aux équipes",
+          "Presse régionale et professionnelle",
+          "Passage de la société rachetée sous la marque du groupe",
+          "Bilan à six mois"
+        ]
+      }
+    ]
+  },
+  "sources": "kiping.fr (page unique), recherche LinkedIn, communiqué Siparex Entrepreneurs (16 juillet 2026). Relevé du 8 décembre 2026.",
+  "projets": [
+    "meulerie",
+    "palauma",
+    "horsdoeuvre"
+  ]
+}

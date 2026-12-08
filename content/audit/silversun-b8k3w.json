@@ -1,0 +1,203 @@
+{
+  "slug": "silversun-b8k3w",
+  "date": "2026-12-08",
+  "societe": "Groupe Silversun",
+  "site": "groupe-silversun.com",
+  "contact": {
+    "prenom": "Frédéric",
+    "nom": "Blanc",
+    "fonction": "Président"
+  },
+  "titre": "Silversun : quelle marque pour un producteur d'énergie de dimension nationale ?",
+  "intro": "Frédéric, j'ai lu vos interviews à Gomet' et au Journal des Entreprises. Le projet est net : faire de Silversun un producteur d'énergie indépendant, de dimension nationale, et ouvrir avec Helioneo un nouveau levier de croissance.\n\nAvec l'équipe d'ARKT, nous avons regardé si la marque est prête à porter ce projet. Notre lecture repose sur ce qui est public : vos sites, votre page LinkedIn, la presse.\n\nMa conviction : votre communication est active. Le travail à mener se situe en amont, sur le positionnement du groupe et la place d'Helioneo. L'objectif annoncé en 2023 donne l'horizon : 2028.",
+  "projet": {
+    "titre": "Le projet annoncé",
+    "texte": "Ce que vous avez annoncé depuis l'entrée d'Amundi et du Crédit Agricole au capital, en 2023.",
+    "ambition": "Devenir producteur d'énergie indépendant, avec 500 MW de projets en cinq ans.",
+    "leviers": [
+      {
+        "titre": "Une dimension nationale",
+        "texte": "Sortir du grand Sud-Est. Vous disiez vouloir « prendre une dimension nationale » (Gomet', 2023)."
+      },
+      {
+        "titre": "Vos propres centrales",
+        "texte": "150 centrales en propriété au printemps 2025, 150 autres prévues. 40 M€ levés en 2025, puis 41 M€ de dette senior début 2026."
+      },
+      {
+        "titre": "Helioneo",
+        "texte": "Une plateforme d'autoconsommation collective, lancée au printemps 2025 face à la baisse des tarifs de rachat."
+      },
+      {
+        "titre": "Des recrutements",
+        "texte": "Une quinzaine d'embauches annoncées en 2025, pour une centaine de salariés."
+      }
+    ],
+    "constante": {
+      "titre": "Un modèle intégré",
+      "texte": "Développement, construction, exploitation, financement : le groupe garde tous les métiers en interne."
+    },
+    "source": "Sources : Gomet' (19 septembre 2023), Le Journal des Entreprises (31 mars 2025 et 14 janvier 2026)."
+  },
+  "lecture": {
+    "titre": "Notre lecture",
+    "these": "Vue de l'extérieur, la marque Silversun est celle d'un spécialiste de l'installation solaire, né dans le Sud-Est. Le projet lui demande de convaincre d'autres publics : des propriétaires fonciers et des collectivités dans toute la France, des financeurs, des producteurs et des consommateurs appelés à rejoindre Helioneo.",
+    "actifs_titre": "Ce sur quoi construire",
+    "actifs": [
+      {
+        "titre": "48 M€ en 2025",
+        "texte": "Plus de 35 % de croissance organique (Journal des Entreprises)."
+      },
+      {
+        "titre": "+900 centrales",
+        "texte": "En exploitation, selon votre site. Plus de 150 MWc posés."
+      },
+      {
+        "titre": "Des actionnaires solides",
+        "texte": "Amundi et Sofipaca au capital depuis 2023."
+      },
+      {
+        "titre": "Une communication active",
+        "texte": "2 945 abonnés sur LinkedIn, une publication il y a deux semaines."
+      }
+    ]
+  },
+  "freins_titre": "Trois freins",
+  "freins": [
+    {
+      "poste": "Positionnement",
+      "titre": "Le projet est celui d'un producteur d'énergie. La marque parle en installateur.",
+      "faits": [
+        "Votre page d'accueil présente Silversun en expert des solutions photovoltaïques. Votre site signe « Le Solaire en toute Confiance ».",
+        "Votre page Groupe s'adresse dans la même phrase aux particuliers, aux opérateurs et aux énergéticiens.",
+        "Votre titre aligne trois métiers : développeur, constructeur, producteur. L'ordre change sur LinkedIn : constructeur, développeur, producteur."
+      ],
+      "freine": "Le passage au statut de producteur national. Un propriétaire foncier, un élu ou un financeur hors du Sud-Est lit l'offre d'un installateur parmi d'autres.",
+      "question": "Installateur, développeur ou producteur : par quel métier Silversun veut-elle être connue en 2028 ?"
+    },
+    {
+      "poste": "Architecture de marques",
+      "titre": "Helioneo : filiale revendiquée ou plateforme indépendante ?",
+      "faits": [
+        "Votre site présente Helioneo comme une expertise indépendante.",
+        "Le site d'Helioneo présente Silversun comme sa maison mère.",
+        "Helioneo a son site, son nom et sa signature. S'y ajoutent Silversolutions, citée sur votre page Métallerie, et Silversun Technics, votre société de construction (Gomet'). Votre page Groupe parle de filiales spécialisées sans les nommer."
+      ],
+      "freine": "La montée en puissance d'Helioneo. La plateforme a besoin de producteurs tiers et de consommateurs multisites. Un producteur concurrent de Silversun doit savoir à qui il confie son énergie.",
+      "question": "Helioneo est-elle une marque du groupe ou une place de marché neutre ?"
+    },
+    {
+      "poste": "Récit",
+      "titre": "Trois repères de date, aucun fondateur nommé.",
+      "faits": [
+        "Votre page d'accueil parle de 15 années d'expérience. Votre page Groupe commence en 2019.",
+        "La presse donne deux dates : une création en 2019 (Gomet') et une fondation en 2005 (Le Journal des Entreprises, janvier 2026).",
+        "Le texte des 13 pages de votre site ne nomme aucun des trois fondateurs, rubrique Gouvernance comprise."
+      ],
+      "capture": {
+        "src": "/audit-assets/silversun-b8k3w/accueil.jpg",
+        "alt": "Page d'accueil de groupe-silversun.com : le texte évoque 15 années d'expérience.",
+        "legende": "groupe-silversun.com, page d'accueil. Capture du 8 décembre 2026, surlignage ARKT."
+      },
+      "freine": "Le recrutement, les financements et la croissance externe. Un candidat, un prêteur ou un dirigeant approché pour une acquisition cherche qui dirige le groupe et depuis quand.",
+      "question": "Quelle histoire Silversun raconte-t-elle : celle de 2019 et de ses trois fondateurs, ou une autre ?"
+    }
+  ],
+  "echeance": {
+    "de": "2023",
+    "a": "2028",
+    "duree": "5 ans",
+    "titre": "2028 : l'objectif des 500 MW.",
+    "chapeau": "L'horizon annoncé en 2023.",
+    "texte": "En septembre 2023, l'entrée d'Amundi et du Crédit Agricole s'accompagnait d'un objectif : 500 MW de projets en cinq ans, en producteur d'énergie indépendant. L'échéance tombe en 2028.\n\nElle donne un calendrier au travail de marque : positionnement et architecture arrêtés en 2027, portés en 2028 avec les résultats.",
+    "portees_titre": "Ce que 2028 peut porter",
+    "portees": [
+      {
+        "titre": "Le nouveau statut",
+        "texte": "Silversun producteur d'énergie, présenté comme tel à ses partenaires fonciers et financiers."
+      },
+      {
+        "titre": "La place d'Helioneo",
+        "texte": "Une marque dont le lien avec le groupe est dit clairement aux producteurs et aux consommateurs."
+      },
+      {
+        "titre": "Le récit du groupe",
+        "texte": "Une date de naissance, des fondateurs, une trajectoire. La même histoire sur tous les supports."
+      }
+    ],
+    "jalons": [
+      {
+        "an": "2019",
+        "texte": "Création à Lambesc"
+      },
+      {
+        "an": "2023",
+        "texte": "Amundi et Sofipaca au capital"
+      },
+      {
+        "an": "2025",
+        "texte": "Lancement d'Helioneo"
+      },
+      {
+        "an": "2028",
+        "texte": "Objectif 500 MW"
+      }
+    ]
+  },
+  "ambition": {
+    "titre": "Notre ambition pour Silversun",
+    "texte": "Que Silversun soit reconnu en 2028 comme un producteur d'énergie indépendant de dimension nationale. Que la relation entre le groupe et Helioneo soit lisible pour un producteur, un consommateur et un financeur."
+  },
+  "proposition": {
+    "titre": "Notre proposition : une direction marketing externalisée",
+    "texte": "ARKT prend la direction marketing du groupe jusqu'en 2028, aux côtés de votre équipe communication. Nous apportons la stratégie de marque. Votre équipe garde la main sur la production.",
+    "inclus_titre": "Ce que cela comprend",
+    "inclus": [
+      "Un point de pilotage mensuel avec la direction",
+      "Les arbitrages de marque entre le groupe et ses filiales",
+      "L'appui à votre équipe communication et la coordination des prestataires",
+      "La cohérence de l'ensemble, du site aux dossiers de financement"
+    ],
+    "phases_titre": "Trois temps jusqu'en 2028",
+    "phases": [
+      {
+        "offre": "Clarifier",
+        "quand": "Début 2027",
+        "titre": "La plateforme de marque",
+        "actions": [
+          "Entretiens avec la direction, des clients, des partenaires financiers, des participants d'Helioneo",
+          "Positionnement du groupe",
+          "Architecture : Silversun, Helioneo, filiales",
+          "Récit du groupe et de ses fondateurs"
+        ]
+      },
+      {
+        "offre": "Piloter",
+        "quand": "2027",
+        "titre": "Le déploiement, mois après mois",
+        "actions": [
+          "Site et supports alignés sur la plateforme",
+          "Prise de parole des dirigeants",
+          "Marque employeur",
+          "Supports pour les partenaires fonciers et financiers"
+        ]
+      },
+      {
+        "offre": "Activer",
+        "quand": "2028",
+        "titre": "L'objectif 500 MW",
+        "actions": [
+          "Bilan public de la trajectoire",
+          "Presse nationale et spécialisée",
+          "Temps fort avec les partenaires",
+          "Campagne Helioneo"
+        ]
+      }
+    ]
+  },
+  "sources": "groupe-silversun.com (13 pages), helioneo.com, page LinkedIn de l'entreprise, Gomet' (19 septembre 2023), Le Journal des Entreprises (31 mars 2025, 14 janvier 2026). Relevé du 8 décembre 2026.",
+  "projets": [
+    "meulerie",
+    "palauma",
+    "horsdoeuvre"
+  ]
+}
