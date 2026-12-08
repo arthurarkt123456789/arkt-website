@@ -102,11 +102,93 @@ const typo = (t) => String(t ?? "")
   .replace(/ ([:;?!»%€])/g, `${NB}$1`)
   .replace(/(\d) (M€|k€|ans?\b|pages\b|pharmaciens\b)/g, `$1${NB}$2`)
   .replace(/« /g, `«${NB}`);
+/* Mesure de consultation : durée de lecture active, parties atteintes, clics.
+   Aucun cookie, aucun identifiant conservé chez le visiteur : la visite porte un numéro tiré au hasard,
+   gardé en mémoire le temps de la page. Les envois partent vers /api/audit-mesure.
+   Ouvrir la page avec ?moi exclut ce navigateur des mesures (réglage local, pour l'équipe ARKT). */
+function useMesure(slug) {
+  useEffect(() => {
+    try {
+      if (new URLSearchParams(window.location.search).has("moi")) window.localStorage.setItem("arkt_interne", "1");
+      if (window.localStorage.getItem("arkt_interne") === "1") return undefined;
+    } catch (e) { /* stockage indisponible : la mesure continue */ }
+    if (navigator.webdriver) return undefined;
+
+    const sid = Array.from({ length: 12 }, () => "abcdefghijklmnopqrstuvwxyz0123456789"[Math.floor(Math.random() * 36)]).join("");
+    const etat = { t: 0, max: 0, parts: new Set(["intro"]), clics: {}, humain: false };
+    let activite = Date.now(), commence = false, dernier = 0, finEnvoyee = -1;
+
+    /* une partie est atteinte dès que son haut passe les trois quarts de l'écran, même en défilement rapide */
+    const reperes = [...document.querySelectorAll("[data-m-part]")];
+    const voir = () => {
+      const seuil = window.innerHeight * 0.75;
+      reperes.forEach((el) => { if (el.getBoundingClientRect().top < seuil) etat.parts.add(el.getAttribute("data-m-part")); });
+    };
+
+    const envoyer = (fin) => {
+      if (!commence) return;
+      if (fin && finEnvoyee === etat.t) return; /* fermeture : visibilitychange et pagehide arrivent ensemble */
+      if (fin) finEnvoyee = etat.t;
+      dernier = etat.t;
+      voir();
+      const corps = JSON.stringify({
+        slug, sid, t: etat.t, max: etat.max, parts: [...etat.parts], clics: etat.clics,
+        mobile: window.innerWidth < 860, humain: etat.humain, fin: !!fin,
+        ref: (document.referrer.match(/^https?:\/\/([^/]+)/) || [])[1] || "",
+      });
+      const ok = navigator.sendBeacon && navigator.sendBeacon("/api/audit-mesure", new Blob([corps], { type: "application/json" }));
+      if (!ok) fetch("/api/audit-mesure", { method: "POST", body: corps, keepalive: true, headers: { "content-type": "application/json" } }).catch(() => {});
+    };
+
+    /* une seconde compte si l'onglet est visible et si le visiteur a bougé dans la dernière minute */
+    const horloge = setInterval(() => {
+      if (document.visibilityState !== "visible" || Date.now() - activite > 60000) return;
+      etat.t += 1;
+      if (!commence && etat.t >= (etat.humain ? 3 : 8)) { commence = true; envoyer(false); }
+      else if (commence && etat.t - dernier >= 15) envoyer(false);
+    }, 1000);
+
+    const bouge = () => { activite = Date.now(); etat.humain = true; };
+    const defile = () => {
+      bouge();
+      voir();
+      const h = document.documentElement.scrollHeight;
+      etat.max = Math.max(etat.max, Math.min(100, Math.round(((window.scrollY + window.innerHeight) / h) * 100)));
+    };
+    const clic = (e) => {
+      bouge();
+      const cible = e.target.closest && (e.target.closest("[data-m]") || e.target.closest(".pcarr"));
+      if (!cible) return;
+      const k = cible.getAttribute("data-m") || "carrousel";
+      etat.clics[k] = (etat.clics[k] || 0) + 1;
+      if (k === "rdv") { commence = true; envoyer(false); }
+    };
+    const cache = () => { if (document.visibilityState === "hidden") envoyer(true); };
+    const quitte = () => envoyer(true);
+
+    window.addEventListener("scroll", defile, { passive: true });
+    window.addEventListener("pointerdown", bouge, { passive: true });
+    window.addEventListener("keydown", bouge);
+    document.addEventListener("click", clic, true);
+    document.addEventListener("visibilitychange", cache);
+    window.addEventListener("pagehide", quitte);
+    return () => {
+      clearInterval(horloge);
+      window.removeEventListener("scroll", defile);
+      window.removeEventListener("pointerdown", bouge);
+      window.removeEventListener("keydown", bouge);
+      document.removeEventListener("click", clic, true);
+      document.removeEventListener("visibilitychange", cache);
+      window.removeEventListener("pagehide", quitte);
+    };
+  }, [slug]);
+}
+
 const paras = (t) => String(t || "").split(/\n\s*\n/).map((x) => typo(x.trim())).filter(Boolean);
 
-function Partie({ n, titre, children, className = "" }) {
+function Partie({ n, titre, cle, children, className = "" }) {
   return (
-    <section className={`au-part au-reveal ${className}`}>
+    <section className={`au-part au-reveal ${className}`} data-m-part={cle}>
       <header className="au-part-head">
         <span className="au-part-n" aria-hidden="true">{n}</span>
         <h2 className="au-part-title">{titre}</h2>
@@ -122,6 +204,7 @@ export default function AuditPage({ audit, reglages = {} }) {
   const ouvrirRdv = useRdv(rdv);
   const [tous, setTous] = useState(false);
   useReveal();
+  useMesure(a.slug);
 
   const projets = (a.projets || []).map((p) => getProjectForDetail(typeof p === "string" ? p : p.id)).filter(Boolean).slice(0, 3);
   const equipe = (ARKT.team || []).map((m) => (m.name === "Arthur Barret" ? { ...m, img: PORTRAIT_CARRE } : { ...m, img: asset(m.img) }));
@@ -132,7 +215,7 @@ export default function AuditPage({ audit, reglages = {} }) {
   let n = 0;
 
   const lienRdv = (className) => (
-    <a className={className} href={rdv} onClick={ouvrirRdv}>
+    <a className={className} href={rdv} onClick={ouvrirRdv} data-m="rdv">
       <span>Prendre rendez-vous</span>
       <span className="au-btn-arr" aria-hidden="true"><Arrow size={14} /></span>
     </a>
@@ -164,7 +247,7 @@ export default function AuditPage({ audit, reglages = {} }) {
             </div>
 
             {a.projet && (
-              <Partie n={++n} titre={typo(a.projet.titre)}>
+              <Partie n={++n} cle="projet" titre={typo(a.projet.titre)}>
                 {a.projet.texte && <p className="au-lead">{typo(a.projet.texte)}</p>}
                 {a.projet.ambition && <p className="au-cap">{typo(a.projet.ambition)}</p>}
                 <div className="au-cards au-cards-4">
@@ -186,7 +269,7 @@ export default function AuditPage({ audit, reglages = {} }) {
             )}
 
             {a.lecture && (
-              <Partie n={++n} titre={typo(a.lecture.titre)}>
+              <Partie n={++n} cle="lecture" titre={typo(a.lecture.titre)}>
                 <p className="au-these">{typo(a.lecture.these)}</p>
                 {a.lecture.actifs?.length > 0 && (
                   <>
@@ -205,7 +288,7 @@ export default function AuditPage({ audit, reglages = {} }) {
             )}
 
             {a.freins?.length > 0 && (
-              <Partie n={++n} titre={typo(a.freins_titre || "Les freins")}>
+              <Partie n={++n} cle="freins" titre={typo(a.freins_titre || "Les freins")}>
                 {a.freins.map((f, i) => (
                   <article key={f.titre} className="au-frein">
                     <header className="au-frein-head">
@@ -243,7 +326,7 @@ export default function AuditPage({ audit, reglages = {} }) {
           {/* ---------- l'échéance : pièce centrale ---------- */}
           {a.echeance && (
             <div className="au-wrap">
-              <section className="au-cent au-reveal">
+              <section className="au-cent au-reveal" data-m-part="echeance">
                 <div className="au-cent-years" aria-hidden="true">
                   <span>{a.echeance.de}</span>
                   <i><b>{typo(a.echeance.duree)}</b></i>
@@ -280,14 +363,14 @@ export default function AuditPage({ audit, reglages = {} }) {
 
           <div className="au-wrap">
             {a.ambition && (
-              <Partie n={++n} titre={typo(a.ambition.titre)} className="au-part-noline">
+              <Partie n={++n} cle="ambition" titre={typo(a.ambition.titre)} className="au-part-noline">
                 <p className="au-these">{typo(a.ambition.texte)}</p>
               </Partie>
             )}
 
             {/* la proposition : direction marketing externalisée, en titre de partie */}
             {a.proposition && (
-              <Partie n={++n} titre={typo(a.proposition.titre)}>
+              <Partie n={++n} cle="proposition" titre={typo(a.proposition.titre)}>
                 {a.proposition.texte && <p className="au-cap au-cap-wide">{typo(a.proposition.texte)}</p>}
                 {a.proposition.inclus?.length > 0 && (
                   <>
@@ -328,7 +411,7 @@ export default function AuditPage({ audit, reglages = {} }) {
         </section>
 
         {/* ---------- ARKT ---------- */}
-        <section className="au-hello">
+        <section className="au-hello" data-m-part="arkt">
           <div className="au-wrap">
             <div className="au-hello-in">
               <div className="au-hello-photo au-reveal"><img src={PORTRAIT} alt="Arthur Barret" loading="lazy" /></div>
@@ -353,7 +436,7 @@ export default function AuditPage({ audit, reglages = {} }) {
           </div>
         </section>
 
-        <section className="au-refs">
+        <section className="au-refs" data-m-part="projets">
           <div className="au-wrap">
             <div className="au-refs-head au-reveal">
               <h2 className="au-display">Nous avons accompagné</h2>
@@ -366,7 +449,7 @@ export default function AuditPage({ audit, reglages = {} }) {
               ))}
             </div>
             <div className="au-all">
-              <button type="button" className={"au-all-btn" + (tous ? " open" : "")} aria-expanded={tous} onClick={() => setTous((v) => !v)}>
+              <button type="button" className={"au-all-btn" + (tous ? " open" : "")} aria-expanded={tous} onClick={() => setTous((v) => !v)} data-m="tous">
                 <span className="au-all-logos" aria-hidden="true">
                   {logos.map((src) => <img key={src} src={src} alt="" loading="lazy" />)}
                 </span>
@@ -383,7 +466,7 @@ export default function AuditPage({ audit, reglages = {} }) {
           </div>
         </section>
 
-        <section className="au-rdv">
+        <section className="au-rdv" data-m-part="rdv">
           <div className="au-wrap au-rdv-in">
             <div>
               <h2 className="au-display">Parlons de {a.societe}.</h2>
@@ -396,7 +479,7 @@ export default function AuditPage({ audit, reglages = {} }) {
 
       <footer className="au-foot">
         <div className="au-wrap">
-          <div className="au-signature">
+          <div className="au-signature" data-m-part="signature">
             <img className="au-signature-photo" src={PORTRAIT_CARRE} alt={sig.nom} loading="lazy" />
             <div className="au-signature-who">
               <strong className="au-display">{sig.nom}</strong>
@@ -406,13 +489,13 @@ export default function AuditPage({ audit, reglages = {} }) {
               {sig.email && (
                 <li>
                   <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14v9H3z M3.5 6l6.5 5 6.5-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" /></svg>
-                  <a href={`mailto:${sig.email}`}>{sig.email}</a>
+                  <a href={`mailto:${sig.email}`} data-m="contact">{sig.email}</a>
                 </li>
               )}
               {sig.telephone && (
                 <li>
                   <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.2 3.2l2 3.3-1.6 1.6c.9 1.9 2.4 3.4 4.3 4.3l1.6-1.6 3.3 2-.6 2.6c-.1.5-.6.9-1.1.8C8.4 15.6 4.4 11.600 3.800 5.900c0-.5.3-1 .8-1.100z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg>
-                  <a href={telHref}>{sig.telephone}</a>
+                  <a href={telHref} data-m="contact">{sig.telephone}</a>
                 </li>
               )}
               {sig.adresse && (
@@ -426,7 +509,7 @@ export default function AuditPage({ audit, reglages = {} }) {
           </div>
           <div className="au-foot-in">
             <span>ARKT Conseil · Conseil en stratégie de marque · Direction marketing externalisée</span>
-            <span>Page privée, non référencée.</span>
+            <span>Page privée, non référencée. Sa consultation est mesurée, sans cookie.</span>
           </div>
         </div>
       </footer>
