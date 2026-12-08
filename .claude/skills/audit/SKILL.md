@@ -16,6 +16,7 @@ Toute la page est aux couleurs d'ARKT. Aucune couleur ni logo de l'entreprise au
 - `content/audit/_reglages.json` : `rdv_url`, lien Calendly commun à tous les audits (`https://calendly.com/arthur-arkt-conseil/echange`). Vide : le bouton ouvre un mail. `signature` : nom, rôle, mail, téléphone et adresse affichés en fin de page avec la photo d'Arthur.
 - `arkt/audit/AuditPage.jsx` et `arkt/audit/audit.css` : gabarit React de la page, rendu au build comme les devis. La mention de fin d'audit y est fixée (`MENTION_DEFAUT`).
 - `public/audit-assets/{slug}/` : captures d'écran.
+- `netlify/functions/audit-mesure.mjs` : mesure des visites (durée de lecture, parties atteintes, clics). Alerte mail à l'adresse de la variable Netlify `AUDIT_NOTIFY_EMAIL` à l'ouverture, puis bilan en fin de visite. Ouvrir une page d'audit avec `?moi` exclut ce navigateur des mesures.
 - `arkt/data.js` : projets, équipe.
 
 ## Étapes

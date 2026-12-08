@@ -280,6 +280,7 @@ async function prerenderAudits(vite) {
   const dir = path.join(__dirname, 'content/audit');
   const files = (await readdir(dir).catch(() => [])).filter((f) => f.endsWith('.json') && !f.startsWith('_'));
   const gabarit = path.join(__dirname, 'dist/audit.html');
+  const indexAudits = {};
 
   if (files.length) {
     const reglages = JSON.parse(await readFile(path.join(dir, '_reglages.json'), 'utf-8').catch(() => '{}'));
@@ -291,6 +292,7 @@ async function prerenderAudits(vite) {
       const audit = JSON.parse(await readFile(path.join(dir, file), 'utf-8'));
       if (audit.slug && audit.slug !== slug) console.warn(`⚠ ${file} : slug "${audit.slug}" ≠ nom du fichier, le nom du fichier fait foi`);
       audit.slug = slug;
+      indexAudits[slug] = { societe: audit.societe || slug };
 
       const title = ['Mini-audit', audit.societe, 'ARKT'].filter(Boolean).join(' · ');
       const html = template
@@ -305,6 +307,9 @@ async function prerenderAudits(vite) {
 
   /* le gabarit ne doit pas être servi tel quel */
   await unlink(gabarit).catch(() => {});
+
+  /* liste des audits publiés, lue par netlify/functions/audit-mesure.mjs (bundlé après le build) */
+  await writeFile(path.join(__dirname, 'netlify/functions/audit-data.generated.json'), JSON.stringify(indexAudits));
 }
 
 async function prerender() {
