@@ -1,13 +1,13 @@
 // Finance Raclette Club. Header requis : x-finance-key: <RC_FINANCE_PASSWORD> (à défaut RC_ADMIN_PASSWORD)
 // POST { action: 'login' }      -> 200 si mot de passe ok
-// GET  ?action=summary          -> C.A., trésorerie, Stripe (frais, virements), factures croisées La Fine Équipe / La Meulerie
+// GET  ?action=summary[&until=YYYY-MM-DD] -> C.A. (frais Stripe déduits),, trésorerie, Stripe (frais, virements), factures croisées La Fine Équipe / La Meulerie
 import { timingSafeEqual } from "node:crypto";
 import { json, sbSelect, stripe, hhmm } from "../lib/rc.mjs";
 
 const VAT_RATE = Number(process.env.RC_VAT_RATE ?? "0.10");            // TVA sur la vente des repas (et la prestation La Fine Équipe)
-const VAT_SERVICES = Number(process.env.RC_VAT_SERVICES ?? "0.20");    // TVA sur licence, frais de plateforme, refacturation des frais Stripe
+const VAT_SERVICES = Number(process.env.RC_VAT_SERVICES ?? "0.20");    // TVA sur licence et frais de plateforme
 const LICENCE_SHARE = Number(process.env.RC_LICENCE_SHARE ?? "0.08");  // licence de marque La Meulerie, % du HT
-const PLATFORM_SHARE = Number(process.env.RC_PLATFORM_SHARE ?? "0.01"); // frais de plateforme de réservation, % du HT
+const PLATFORM_SHARE = Number(process.env.RC_PLATFORM_SHARE ?? "0.02"); // frais de plateforme de réservation, % du HT
 const STRIPE_SINCE = Math.floor(new Date("2026-11-01T00:00:00Z").getTime() / 1000);
 
 function checkFinance(event) {
@@ -24,17 +24,18 @@ const ht = (ttc) => Math.round(ttc / (1 + VAT_RATE));
 /**
  * Factures croisées sur une base HT donnée.
  *  - La Fine Équipe facture La Meulerie : base HT, TVA restauration.
- *  - La Meulerie facture La Fine Équipe : licence + frais de plateforme (% du HT) + frais Stripe au réel (HT), TVA services.
+ *  - La Meulerie facture La Fine Équipe : licence + frais de plateforme (% du HT), TVA services.
  *  - La Meulerie encaisse tout ; elle reverse la différence TTC entre les deux factures.
+ *  La base HT est calculée sur le C.A. TTC net des frais Stripe.
  */
-function invoicesFor(baseHt, stripeFeesHt) {
+function invoicesFor(baseHt) {
   const lfe_ht = baseHt, lfe_vat = Math.round(lfe_ht * VAT_RATE), lfe_ttc = lfe_ht + lfe_vat;
-  const licence_ht = Math.round(baseHt * LICENCE_SHARE), platform_ht = Math.round(baseHt * PLATFORM_SHARE), stripe_ht = stripeFeesHt;
-  const lm_ht = licence_ht + platform_ht + stripe_ht, lm_vat = Math.round(lm_ht * VAT_SERVICES), lm_ttc = lm_ht + lm_vat;
+  const licence_ht = Math.round(baseHt * LICENCE_SHARE), platform_ht = Math.round(baseHt * PLATFORM_SHARE);
+  const lm_ht = licence_ht + platform_ht, lm_vat = Math.round(lm_ht * VAT_SERVICES), lm_ttc = lm_ht + lm_vat;
   return {
     base_ht: baseHt,
     lfe: { ht: lfe_ht, vat: lfe_vat, ttc: lfe_ttc },
-    lm: { licence_ht, platform_ht, stripe_ht, ht: lm_ht, vat: lm_vat, ttc: lm_ttc },
+    lm: { licence_ht, platform_ht, ht: lm_ht, vat: lm_vat, ttc: lm_ttc },
     margin_ht: licence_ht + platform_ht,
     transfer_ttc: lfe_ttc - lm_ttc,
   };
@@ -78,24 +79,26 @@ export const handler = async (event) => {
     if (event.httpMethod !== "GET") return json(405, { error: "Method Not Allowed" });
     const q = event.queryStringParameters || {};
     if (q.action !== "summary") return json(400, { error: "Action inconnue" });
+    const until = /^\d{4}-\d{2}-\d{2}$/.test(q.until || "") ? q.until : null; // services jusqu'à cette date incluse
+    const upTo = (rows) => (until ? rows.filter((r) => r.date <= until) : rows);
 
     const nowIso = new Date().toISOString();
-    const [sold, holds, cancelled] = await Promise.all([
+    const [soldAll, holdsAll, cancelledAll] = await Promise.all([
       sbSelect("rc_bookings", "select=id,date,service,bubble,name,email,seats,amount_cents,status,source,paid_at,manual_paid_at,stripe_payment_intent,group_id,notes&status=in.(paid,manual)&order=date.asc,service.asc,bubble.asc"),
       sbSelect("rc_bookings", `select=id,date,service,bubble,name,email,seats,amount_cents,status,source,expires_at,group_id,notes&status=eq.hold&source=eq.admin&expires_at=gt.${encodeURIComponent(nowIso)}&order=date.asc,service.asc,bubble.asc`),
       sbSelect("rc_bookings", "select=id,date,service,name,seats,amount_cents,refund_id,stripe_payment_intent,group_id&status=eq.cancelled"),
     ]);
+    const sold = upTo(soldAll), holds = upTo(holdsAll), cancelled = upTo(cancelledAll);
 
     // ---- Chiffre d'affaires (réservations confirmées : payées en ligne + manuelles) ----
     const paidOnline = sold.filter((r) => r.status === "paid");
     const manualPaid = sold.filter((r) => r.status === "manual" && r.manual_paid_at);
     const manualDue = sold.filter((r) => r.status === "manual" && !r.manual_paid_at);
-    const total_ttc = sum(sold, (r) => r.amount_cents);
-    const online_ttc = sum(paidOnline, (r) => r.amount_cents);
+    const gross_total_ttc = sum(sold, (r) => r.amount_cents);
+    const gross_online_ttc = sum(paidOnline, (r) => r.amount_cents);
     const manual_paid_ttc = sum(manualPaid, (r) => r.amount_cents);
     const manual_due_ttc = sum(manualDue, (r) => r.amount_cents);
     const holds_ttc = sum(holds, (r) => r.amount_cents);
-    const cashed_ttc = online_ttc + manual_paid_ttc;          // encaissé à date
     const upcoming_ttc = manual_due_ttc;                        // à venir (sur place, virement…)
     const refunded_ttc = sum(cancelled.filter((r) => r.refund_id), (r) => r.amount_cents);
 
@@ -131,10 +134,15 @@ export const handler = async (event) => {
     const stripe_fees = sum(payments, (p) => p.fee_cents || 0);
     const stripe_net = sum(payments, (p) => (p.net_cents ?? p.amount_cents) - p.refunded_cents);
 
+    // C.A. net des frais Stripe (frais de toutes les transactions carte rapprochées)
+    const total_ttc = gross_total_ttc - stripe_fees;
+    const online_ttc = gross_online_ttc - stripe_fees;
+    const cashed_ttc = online_ttc + manual_paid_ttc;          // encaissé à date
+
     const eurBal = (list) => sum((list || []).filter((x) => x.currency === "eur"), (x) => x.amount);
 
     return json(200, {
-      generated_at: nowIso,
+      generated_at: nowIso, until,
       params: { vat_rate: VAT_RATE, vat_services: VAT_SERVICES, licence_share: LICENCE_SHARE, platform_share: PLATFORM_SHARE, stripe_since: STRIPE_SINCE },
       revenue: {
         total_ttc, total_ht: ht(total_ttc), vat: total_ttc - ht(total_ttc),
@@ -149,8 +157,8 @@ export const handler = async (event) => {
         projected_ttc: total_ttc, projected_ht: ht(total_ttc),
       },
       invoices: {
-        cashed: invoicesFor(ht(cashed_ttc), stripe_fees),
-        total: invoicesFor(ht(total_ttc), stripe_fees),
+        cashed: invoicesFor(ht(cashed_ttc)),
+        total: invoicesFor(ht(total_ttc)),
       },
       stripe: {
         ok: stripeOk, error: stripeError,

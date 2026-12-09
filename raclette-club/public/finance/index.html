@@ -57,6 +57,7 @@
 <div class="top"><div class="wrap">
   <h1>Raclette Club · Finance</h1>
   <div class="nav" id="nav">
+    <label style="color:#fff;font-weight:800;font-size:.8rem">Services jusqu'au <input type="date" id="until" style="width:auto;padding:5px 8px;color:var(--ink)" /></label>
     <button class="primary" id="refresh">Actualiser</button>
     <a href="/admin/" style="color:#fff;font-weight:800;text-decoration:none;font-size:.85rem">Gestion →</a>
     <button class="ghost" id="logout">Quitter</button>
@@ -164,6 +165,7 @@
   }
   $('logout').addEventListener('click', logout);
   $('refresh').addEventListener('click', load);
+  $('until').addEventListener('change', load);
   document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b));
     ['payouts', 'payments', 'manual', 'upcoming', 'links'].forEach((t) => $('tab-' + t).classList.toggle('hidden', t !== b.dataset.tab));
@@ -172,9 +174,9 @@
   async function load() {
     $('refresh').disabled = true;
     try {
-      const d = await api('GET', null, { action: 'summary' });
+      const d = await api('GET', null, $('until').value ? { action: 'summary', until: $('until').value } : { action: 'summary' });
       const p = d.params, r = d.revenue, c = d.cash, s = d.split, st = d.stripe;
-      $('caSub').textContent = `${r.bookings} réservations confirmées · ${r.seats} couverts · au ${new Date(d.generated_at).toLocaleString('fr-FR')}`;
+      $('caSub').textContent = `${r.bookings} réservations confirmées · ${r.seats} couverts` + (d.until ? ` · services jusqu'au ${fmtDate(d.until)} inclus` : '') + ` · au ${new Date(d.generated_at).toLocaleString('fr-FR')}`;
       $('caTtc').textContent = eur(r.total_ttc); $('caTtcSub').textContent = `${eur(r.online_ttc)} en ligne · ${eur(r.manual_ttc)} manuel` + (r.refunded_ttc ? ` · ${eur(r.refunded_ttc)} remboursés sur ${r.cancelled_count} annulation(s), hors total` : '');
       $('caHt').textContent = eur(r.total_ht); $('caHtSub').textContent = `TVA ${pct(p.vat_rate)} déduite · base de tous les calculs`;
       $('caTva').textContent = eur(r.vat); $('caTvaSub').textContent = `à ${pct(p.vat_rate)} sur ${eur(r.total_ttc)} TTC`;
@@ -215,7 +217,7 @@
       if (!d.pending_links.length) t.innerHTML = '<tr><td colspan="5">Aucun lien en attente.</td></tr>';
       d.pending_links.forEach((x) => { const tr = document.createElement('tr'); tr.innerHTML = `<td><b>${fmtDate(x.date)}</b> ${esc(x.service)}${x.group ? ' <span class="pill">privatisation</span>' : ''}</td><td>${esc(x.name)}</td><td class="num">${x.seats}</td><td class="num"><b>${eur(x.amount_cents)}</b></td><td>${fmtIso(x.expires_at)}</td>`; t.appendChild(tr); });
 
-      $('method').textContent = `C.A. total = réservations payées en ligne + réservations manuelles (encaissées ou non), annulations exclues. HT = TTC ÷ ${(1 + p.vat_rate).toLocaleString('fr-FR')}. Encaissé = paiements carte Stripe + manuelles cochées « Encaissé ». À venir = manuelles non cochées. Facturation : La Fine Équipe facture le C.A. HT à La Meulerie (TVA ${pct(p.vat_rate)}) ; La Meulerie facture à La Fine Équipe la licence ${pct(p.licence_share)}, les frais de plateforme ${pct(p.platform_share)} et les frais Stripe au réel (TVA ${pct(p.vat_services)}) ; le versement net est la différence des deux TTC. Frais Stripe = somme des frais réels de chaque paiement rapproché à une réservation ; les virements listés sont ceux du compte Stripe entier.`;
+      $('method').textContent = `C.A. total = réservations payées en ligne + réservations manuelles (encaissées ou non), annulations exclues. HT = TTC ÷ ${(1 + p.vat_rate).toLocaleString('fr-FR')}. Encaissé = paiements carte Stripe + manuelles cochées « Encaissé ». À venir = manuelles non cochées. Facturation : La Fine Équipe facture le C.A. HT à La Meulerie (TVA ${pct(p.vat_rate)}) ; La Meulerie facture à La Fine Équipe la licence ${pct(p.licence_share)} et les frais de plateforme ${pct(p.platform_share)} du HT (TVA ${pct(p.vat_services)}) ; le versement net est la différence des deux TTC. Frais Stripe = somme des frais réels de chaque paiement rapproché à une réservation ; les virements listés sont ceux du compte Stripe entier.`;
     } catch (e) { toast(e.message, true); }
     $('refresh').disabled = false;
   }
@@ -223,12 +225,12 @@
     const inv = window.__inv && window.__inv[which]; const p = window.__p; if (!inv) return;
     const row = (l, v, cls) => `<tr class="${cls || ''}"><td>${l}</td><td class="num">${eur(v)}</td></tr>`;
     $('invSub').textContent = which === 'cashed' ? 'montants à facturer sur ce qui est encaissé aujourd\'hui' : 'projection sur le total confirmé, frais Stripe au réel à date';
-    $('invMargin').textContent = eur(inv.margin_ht); $('invMarginSub').textContent = `licence ${pct(p.licence_share)} (${eur(inv.lm.licence_ht)}) + plateforme ${pct(p.platform_share)} (${eur(inv.lm.platform_ht)}) · frais Stripe refacturés en plus, sans marge`;
+    $('invMargin').textContent = eur(inv.margin_ht); $('invMarginSub').textContent = `licence ${pct(p.licence_share)} (${eur(inv.lm.licence_ht)}) + plateforme ${pct(p.platform_share)} (${eur(inv.lm.platform_ht)})`;
     $('invTransfer').textContent = eur(inv.transfer_ttc); $('invTransferSub').textContent = `${eur(inv.lfe.ttc)} TTC facturés par La Fine Équipe − ${eur(inv.lm.ttc)} TTC facturés par La Meulerie`;
     $('invBase').textContent = eur(inv.base_ht); $('invBaseSub').textContent = `C.A. HT (TTC ÷ ${(1 + p.vat_rate).toLocaleString('fr-FR')})`;
     $('invLfe').innerHTML = row('Prestation restauration, base HT', inv.lfe.ht) + row(`TVA ${pct(p.vat_rate)}`, inv.lfe.vat) + row('Total TTC', inv.lfe.ttc, 'tot');
-    $('invLm').innerHTML = row(`Licence de marque La Meulerie, ${pct(p.licence_share)} du HT`, inv.lm.licence_ht) + row(`Frais de plateforme de réservation, ${pct(p.platform_share)} du HT`, inv.lm.platform_ht) + row('Frais Stripe au réel (HT)', inv.lm.stripe_ht) + row('Sous-total HT', inv.lm.ht) + row(`TVA ${pct(p.vat_services)}`, inv.lm.vat) + row('Total TTC', inv.lm.ttc, 'tot');
-    $('invNote').textContent = `La Meulerie encaisse la totalité des ventes (${eur(inv.lfe.ttc)} TTC sur cette base) moins les frais Stripe, puis vire à La Fine Équipe la différence entre les deux factures : ${eur(inv.transfer_ttc)}. Après paiement de sa TVA, il lui reste ${eur(inv.margin_ht)} HT de marge. Les frais Stripe sont facturés par Stripe sans TVA (autoliquidation) et refacturés ici avec TVA ${pct(p.vat_services)}.`;
+    $('invLm').innerHTML = row(`Licence de marque La Meulerie, ${pct(p.licence_share)} du HT`, inv.lm.licence_ht) + row(`Frais de plateforme de réservation, ${pct(p.platform_share)} du HT`, inv.lm.platform_ht) + row('Sous-total HT', inv.lm.ht) + row(`TVA ${pct(p.vat_services)}`, inv.lm.vat) + row('Total TTC', inv.lm.ttc, 'tot');
+    $('invNote').textContent = `La Meulerie encaisse les ventes (${eur(inv.lfe.ttc)} TTC sur cette base), puis vire à La Fine Équipe la différence entre les deux factures : ${eur(inv.transfer_ttc)}. Après paiement de sa TVA, il lui reste ${eur(inv.margin_ht)} HT de marge.`;
   }
   document.querySelectorAll('#invTabs button').forEach((b) => b.addEventListener('click', () => { document.querySelectorAll('#invTabs button').forEach((x) => x.classList.toggle('on', x === b)); renderInvoices(b.dataset.inv); }));
   const toast = (m, err) => { const t = $('toast'); t.textContent = m; t.className = 'toast on' + (err ? ' err' : ''); setTimeout(() => t.className = 'toast', 2600); };
