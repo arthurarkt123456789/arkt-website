@@ -59,6 +59,7 @@
   <div class="nav" id="nav">
     <label style="color:#fff;font-weight:800;font-size:.8rem">Services jusqu'au <input type="date" id="until" style="width:auto;padding:5px 8px;color:var(--ink)" /></label>
     <button class="primary" id="refresh">Actualiser</button>
+    <a href="/finance/stripe/" style="color:#fff;font-weight:800;text-decoration:none;font-size:.85rem">Stripe →</a>
     <a href="/admin/" style="color:#fff;font-weight:800;text-decoration:none;font-size:.85rem">Gestion →</a>
     <button class="ghost" id="logout">Quitter</button>
   </div>
@@ -72,8 +73,6 @@
   </div>
 
   <div id="app" class="hidden">
-    <div id="stripeWarn" class="warn hidden"></div>
-
     <h2 class="sec">Chiffre d'affaires <small id="caSub"></small></h2>
     <div class="grid g3">
       <div class="card y"><div class="lbl">C.A. total HT</div><div class="val" id="caHt">–</div><div class="sub" id="caHtSub"></div></div>
@@ -107,24 +106,13 @@
     </div>
     <p class="note" id="invNote"></p>
 
-    <h2 class="sec">Stripe <small id="stripeSub"></small></h2>
-    <div class="grid g4">
-      <div class="card"><div class="lbl">Encaissé par carte (brut)</div><div class="val" id="sGross">–</div><div class="sub" id="sGrossSub"></div></div>
-      <div class="card"><div class="lbl">Frais Stripe</div><div class="val" id="sFees">–</div><div class="sub" id="sFeesSub"></div></div>
-      <div class="card"><div class="lbl">Net après frais et remboursements</div><div class="val" id="sNet">–</div><div class="sub" id="sNetSub"></div></div>
-      <div class="card"><div class="lbl">Solde Stripe</div><div class="val" id="sBal">–</div><div class="sub" id="sBalSub"></div></div>
-    </div>
-
+    <h2 class="sec">Encaissements</h2>
     <div class="tabs">
-      <button class="on" data-tab="payouts">Virements sur le compte bancaire</button>
-      <button data-tab="payments">Paiements carte</button>
-      <button data-tab="manual">Encaissements manuels</button>
+      <button class="on" data-tab="manual">Encaissements manuels</button>
       <button data-tab="upcoming">À venir</button>
       <button data-tab="links">Liens en attente</button>
     </div>
-    <div id="tab-payouts"><table><thead><tr><th>Arrivée sur le compte</th><th>Statut</th><th>Méthode</th><th class="num">Montant</th></tr></thead><tbody></tbody></table><p class="note" id="payoutsNote"></p></div>
-    <div id="tab-payments" class="hidden"><table><thead><tr><th>Date du paiement</th><th>Réservation</th><th>Client</th><th>Carte</th><th class="num">Brut</th><th class="num">Frais</th><th class="num">Remboursé</th><th class="num">Net</th></tr></thead><tbody></tbody></table></div>
-    <div id="tab-manual" class="hidden"><table><thead><tr><th>Encaissé le</th><th>Réservation</th><th>Client</th><th class="num">Places</th><th class="num">Montant</th></tr></thead><tbody></tbody></table></div>
+    <div id="tab-manual"><table><thead><tr><th>Encaissé le</th><th>Réservation</th><th>Client</th><th class="num">Places</th><th class="num">Montant</th></tr></thead><tbody></tbody></table></div>
     <div id="tab-upcoming" class="hidden"><table><thead><tr><th>Service</th><th>Client</th><th class="num">Places</th><th class="num">Montant</th><th>Remarques</th></tr></thead><tbody></tbody></table><p class="note">Réservations manuelles non encore marquées « Encaissé » dans la gestion.</p></div>
     <div id="tab-links" class="hidden"><table><thead><tr><th>Service</th><th>Client</th><th class="num">Places</th><th class="num">Montant</th><th>Bloqué jusqu'au</th></tr></thead><tbody></tbody></table><p class="note">Blocages avec lien de paiement envoyé, pas encore réglés. Non comptés dans le C.A.</p></div>
 
@@ -166,45 +154,29 @@
   $('logout').addEventListener('click', logout);
   $('refresh').addEventListener('click', load);
   $('until').addEventListener('change', load);
-  document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => {
-    document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b));
-    ['payouts', 'payments', 'manual', 'upcoming', 'links'].forEach((t) => $('tab-' + t).classList.toggle('hidden', t !== b.dataset.tab));
+  document.querySelectorAll('.tabs:not(#invTabs) button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.tabs:not(#invTabs) button').forEach((x) => x.classList.toggle('on', x === b));
+    ['manual', 'upcoming', 'links'].forEach((t) => $('tab-' + t).classList.toggle('hidden', t !== b.dataset.tab));
   }));
 
   async function load() {
     $('refresh').disabled = true;
     try {
       const d = await api('GET', null, $('until').value ? { action: 'summary', until: $('until').value } : { action: 'summary' });
-      const p = d.params, r = d.revenue, c = d.cash, s = d.split, st = d.stripe;
+      const p = d.params, r = d.revenue, c = d.cash;
       $('caSub').textContent = `${r.bookings} réservations confirmées · ${r.seats} couverts` + (d.until ? ` · services jusqu'au ${fmtDate(d.until)} inclus` : '') + ` · au ${new Date(d.generated_at).toLocaleString('fr-FR')}`;
       $('caTtc').textContent = eur(r.total_ttc); $('caTtcSub').textContent = `${eur(r.online_ttc)} en ligne · ${eur(r.manual_ttc)} manuel` + (r.refunded_ttc ? ` · ${eur(r.refunded_ttc)} remboursés sur ${r.cancelled_count} annulation(s), hors total` : '');
       $('caHt').textContent = eur(r.total_ht); $('caHtSub').textContent = `TVA ${pct(p.vat_rate)} déduite · base de tous les calculs`;
       $('caTva').textContent = eur(r.vat); $('caTvaSub').textContent = `à ${pct(p.vat_rate)} sur ${eur(r.total_ttc)} TTC`;
 
-      $('cashed').textContent = eur(c.cashed_ht); $('cashedSub').textContent = `${eur(c.cashed_ttc)} TTC : ${eur(c.cashed_online_ttc)} par carte (Stripe) + ${eur(c.cashed_manual_ttc)} manuels encaissés`;
+      $('cashed').textContent = eur(c.cashed_ht); $('cashedSub').textContent = `${eur(c.cashed_ttc)} TTC : ${eur(c.cashed_online_ttc)} par carte + ${eur(c.cashed_manual_ttc)} manuels encaissés`;
       $('upcoming').textContent = eur(c.upcoming_ht); $('upcomingSub').textContent = `${eur(c.upcoming_ttc)} TTC · ${d.upcoming.length} résa(s) manuelle(s) à encaisser sur place, par virement ou autre`;
       $('pending').textContent = eur(Math.round(c.pending_links_ttc / (1 + p.vat_rate))); $('pendingSub').textContent = `HT · ${eur(c.pending_links_ttc)} TTC · ${c.pending_links_count} lien(s) envoyé(s), hors C.A. tant que non payés`;
 
       window.__inv = d.invoices; window.__p = p; renderInvoices(document.querySelector('#invTabs button.on').dataset.inv);
 
-      $('stripeWarn').classList.toggle('hidden', st.ok);
-      if (!st.ok) $('stripeWarn').textContent = 'Stripe injoignable : ' + st.error;
-      $('stripeSub').textContent = `${st.charges_count} paiement(s) carte rapprochés` + (st.unmatched_charges ? ` · ${st.unmatched_charges} paiement(s) sur le compte Stripe sans réservation Raclette Club (non comptés)` : '');
-      $('sGross').textContent = eur(st.gross_cents); $('sGrossSub').textContent = st.refunded_cents ? `dont ${eur(st.refunded_cents)} remboursés` : 'aucun remboursement';
-      $('sFees').textContent = eur(st.fees_cents); $('sFeesSub').textContent = st.gross_cents ? `${(st.fees_cents / st.gross_cents * 100).toFixed(2).replace('.', ',')} % du brut` : '';
-      $('sNet').textContent = eur(st.net_cents); $('sNetSub').textContent = `brut − frais − remboursements`;
-      $('sBal').textContent = eur((st.balance_available_cents || 0) + (st.balance_pending_cents || 0)); $('sBalSub').textContent = `${eur(st.balance_available_cents)} disponible · ${eur(st.balance_pending_cents)} en attente`;
-
       const tb = (id) => { const t = $(id).querySelector('tbody'); t.innerHTML = ''; return t; };
-      let t = tb('tab-payouts');
-      if (!st.payouts.length) t.innerHTML = '<tr><td colspan="4">Aucun virement Stripe depuis le 1er novembre.</td></tr>';
-      st.payouts.forEach((x) => { const tr = document.createElement('tr'); tr.innerHTML = `<td><b>${fmtTs(x.arrival_date)}</b></td><td><span class="pill ${x.status}">${x.status === 'paid' ? 'arrivé' : x.status === 'in_transit' ? 'en transit' : x.status}</span></td><td>${esc(x.method)}</td><td class="num"><b>${eur(x.amount_cents)}</b></td>`; t.appendChild(tr); });
-      $('payoutsNote').textContent = `${eur(st.payouts_paid_cents)} arrivés sur le compte · ${eur(st.payouts_pending_cents)} en route. Stripe vire l'ensemble du solde du compte Stripe, réservations Raclette Club et autres encaissements confondus.`;
-
-      t = tb('tab-payments');
-      if (!st.payments.length) t.innerHTML = '<tr><td colspan="8">Aucun paiement carte.</td></tr>';
-      st.payments.forEach((x) => { const b = x.booking; const tr = document.createElement('tr'); tr.innerHTML = `<td>${fmtTs(x.created)}</td><td>${b ? `<b>${fmtDate(b.date)}</b> ${esc(b.service)}${b.group ? ' <span class="pill">privatisation</span>' : ''}${b.status === 'cancelled' ? ' <span class="pill canceled">annulée</span>' : ''}` : '–'}</td><td>${b ? esc(b.name) : ''}</td><td>${esc(x.card)}</td><td class="num">${eur(x.amount_cents)}</td><td class="num">${x.fee_cents == null ? '–' : eur(x.fee_cents)}</td><td class="num">${x.refunded_cents ? eur(x.refunded_cents) : ''}</td><td class="num"><b>${eur((x.net_cents ?? x.amount_cents) - x.refunded_cents)}</b></td>`; t.appendChild(tr); });
-
+      let t;
       t = tb('tab-manual');
       if (!d.manual_cashed.length) t.innerHTML = '<tr><td colspan="5">Aucun encaissement manuel.</td></tr>';
       d.manual_cashed.forEach((x) => { const tr = document.createElement('tr'); tr.innerHTML = `<td>${fmtIso(x.paid_at)}</td><td><b>${fmtDate(x.date)}</b> ${esc(x.service)}${x.group ? ' <span class="pill">privatisation</span>' : ''}</td><td>${esc(x.name)}</td><td class="num">${x.seats}</td><td class="num"><b>${eur(x.amount_cents)}</b></td>`; t.appendChild(tr); });
@@ -217,14 +189,14 @@
       if (!d.pending_links.length) t.innerHTML = '<tr><td colspan="5">Aucun lien en attente.</td></tr>';
       d.pending_links.forEach((x) => { const tr = document.createElement('tr'); tr.innerHTML = `<td><b>${fmtDate(x.date)}</b> ${esc(x.service)}${x.group ? ' <span class="pill">privatisation</span>' : ''}</td><td>${esc(x.name)}</td><td class="num">${x.seats}</td><td class="num"><b>${eur(x.amount_cents)}</b></td><td>${fmtIso(x.expires_at)}</td>`; t.appendChild(tr); });
 
-      $('method').textContent = `C.A. total = réservations payées en ligne + réservations manuelles (encaissées ou non), annulations exclues. HT = TTC ÷ ${(1 + p.vat_rate).toLocaleString('fr-FR')}. Encaissé = paiements carte Stripe + manuelles cochées « Encaissé ». À venir = manuelles non cochées. Facturation : La Fine Équipe facture le C.A. HT à La Meulerie (TVA ${pct(p.vat_rate)}) ; La Meulerie facture à La Fine Équipe la licence ${pct(p.licence_share)} et la refacturation frais paiement ${pct(p.platform_share)} du HT (TVA ${pct(p.vat_services)}) ; le versement net est la différence des deux TTC. Frais Stripe = somme des frais réels de chaque paiement rapproché à une réservation ; les virements listés sont ceux du compte Stripe entier.`;
+      $('method').textContent = `C.A. total = réservations payées en ligne + réservations manuelles (encaissées ou non), annulations exclues. HT = TTC ÷ ${(1 + p.vat_rate).toLocaleString('fr-FR')}. Encaissé = paiements carte + manuelles cochées « Encaissé ». À venir = manuelles non cochées. Facturation : La Fine Équipe facture le C.A. HT à La Meulerie (TVA ${pct(p.vat_rate)}) ; La Meulerie facture à La Fine Équipe la licence ${pct(p.licence_share)} et la refacturation frais paiement ${pct(p.platform_share)} du HT (TVA ${pct(p.vat_services)}) ; le versement net est la différence des deux TTC.`;
     } catch (e) { toast(e.message, true); }
     $('refresh').disabled = false;
   }
   function renderInvoices(which) {
     const inv = window.__inv && window.__inv[which]; const p = window.__p; if (!inv) return;
     const row = (l, v, cls) => `<tr class="${cls || ''}"><td>${l}</td><td class="num">${eur(v)}</td></tr>`;
-    $('invSub').textContent = which === 'cashed' ? 'montants à facturer sur ce qui est encaissé aujourd\'hui' : 'projection sur le total confirmé, frais Stripe au réel à date';
+    $('invSub').textContent = which === 'cashed' ? 'montants à facturer sur ce qui est encaissé aujourd\'hui' : 'projection sur le total confirmé';
     $('invMargin').textContent = eur(inv.margin_ht); $('invMarginSub').textContent = `licence ${pct(p.licence_share)} (${eur(inv.lm.licence_ht)}) + refacturation frais paiement ${pct(p.platform_share)} (${eur(inv.lm.platform_ht)})`;
     $('invTransfer').textContent = eur(inv.transfer_ttc); $('invTransferSub').textContent = `${eur(inv.lfe.ttc)} TTC facturés par La Fine Équipe − ${eur(inv.lm.ttc)} TTC facturés par La Meulerie`;
     $('invBase').textContent = eur(inv.base_ht); $('invBaseSub').textContent = `C.A. HT (TTC ÷ ${(1 + p.vat_rate).toLocaleString('fr-FR')})`;
