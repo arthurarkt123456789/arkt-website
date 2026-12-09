@@ -1,0 +1,203 @@
+{
+  "slug": "bsa-groupe-jmanz",
+  "societe": "BSA Groupe",
+  "site": "bsagroupe.fr",
+  "contact": {
+    "prenom": "Bruno",
+    "nom": "Almeida",
+    "fonction": "Président"
+  },
+  "titre": "BSA Groupe : quelle marque pour un groupe de façadiers en deux régions ?",
+  "intro": "Bruno, j'ai lu comment BSA Groupe est né : en avril 2022, vous avez racheté plusieurs entités, alors directeur général. Le groupe compte aujourd'hui quatre sociétés, en Provence et en Occitanie.\n\nAvec l'équipe d'ARKT, nous avons regardé si la marque suit cette construction. Notre lecture repose sur ce qui est public : votre site, LinkedIn, le registre.\n\nMa conviction : le groupe existe dans les faits et pas encore dans la tête de vos clients. Ses cinq ans, en avril 2027, sont le bon rendez-vous pour le faire exister.",
+  "projet": {
+    "titre": "Le projet annoncé",
+    "texte": "Ce que dit bsagroupe.fr de la naissance et de l'organisation du groupe.",
+    "ambition": "Réunir sous un même groupe la façade, l'isolation et l'échafaudage, en Provence et en Occitanie.",
+    "leviers": [
+      {
+        "titre": "Quatre sociétés",
+        "texte": "BSA PACA, BSA Occitanie, BSA Échafaudage et BSA Iso Rénov."
+      },
+      {
+        "titre": "Une deuxième région",
+        "texte": "BSA Occitanie, à Toulouse et à Castries."
+      },
+      {
+        "titre": "L'échafaudage",
+        "texte": "Location avec montage et démontage, pour les professionnels et les particuliers."
+      },
+      {
+        "titre": "Les certifications",
+        "texte": "Qualibat RGE et Pro ITE, avec un bureau d'études intégré."
+      }
+    ],
+    "constante": {
+      "titre": "Sans changer de métier",
+      "texte": "Des équipes qui cumulent plus de 20 ans d'expérience en ravalement, isolation, bardage, parement et échafaudage."
+    },
+    "source": "Source : bsagroupe.fr, relevé le 9 décembre 2026."
+  },
+  "lecture": {
+    "titre": "Notre lecture",
+    "these": "Vue de l'extérieur, BSA Groupe est un groupe de quatre sociétés qui se présente comme un façadier de Provence. Les clients connaissent ses sociétés une par une, et l'Occitanie n'apparaît que dans une liste d'adresses.",
+    "actifs_titre": "Ce sur quoi construire",
+    "actifs": [
+      {
+        "titre": "20,7 M€",
+        "texte": "Chiffre d'affaires 2024 de BSA PACA (API Recherche d'entreprises)."
+      },
+      {
+        "titre": "Quatre sociétés",
+        "texte": "Trois sites : Roquefort-la-Bédoule, Toulouse, Castries."
+      },
+      {
+        "titre": "RGE et Pro ITE",
+        "texte": "Des qualifications qui comptent pour la rénovation énergétique."
+      },
+      {
+        "titre": "Un bureau d'études",
+        "texte": "Études, plans et modélisation en interne."
+      }
+    ]
+  },
+  "freins": [
+    {
+      "poste": "Positionnement",
+      "titre": "Un groupe en deux régions, un site « en PACA ».",
+      "faits": [
+        "Le titre de votre site est « Façadier, isolation et échafaudage en PACA ».",
+        "La carte « La force d'un réseau » place BSA Occitanie à Toulouse et à Castries.",
+        "Les avis de la page d'accueil citent Marseille et les Bouches-du-Rhône. Aucun ne cite l'Occitanie."
+      ],
+      "capture": {
+        "src": "/audit-assets/bsa-groupe-jmanz/reseau.jpg",
+        "alt": "Bloc « La force d'un réseau » de bsagroupe.fr : une carte de France avec trois repères et les adresses de BSA PACA, BSA Occitanie, BSA Échafaudage et BSA Iso Rénov.",
+        "legende": "bsagroupe.fr, page d'accueil. Capture du 9 décembre 2026."
+      },
+      "freine": "Le développement en Occitanie. Un syndic ou un maître d'ouvrage toulousain qui vous cherche lit l'offre d'un façadier provençal.",
+      "question": "Groupe régional du Sud ou façadier de Provence avec une agence à Toulouse : que doit dire BSA Groupe ?"
+    },
+    {
+      "poste": "Architecture de marques",
+      "titre": "Quatre sociétés, une adresse, des clients qui citent une autre marque.",
+      "faits": [
+        "Trois de vos quatre sociétés partagent la même adresse et le même numéro à Roquefort-la-Bédoule.",
+        "Les avis clients de la page d'accueil nomment BSA Iso Rénov. Aucun ne nomme BSA Groupe.",
+        "BSA Équipements, créée en septembre 2026 selon le registre, n'apparaît pas sur le site."
+      ],
+      "freine": "La croissance du groupe. Chaque nouvelle société ajoute un nom. Le client ne sait pas à qui il confie sa façade.",
+      "question": "Le client achète-t-il BSA Groupe ou l'une de ses sociétés ?"
+    },
+    {
+      "poste": "Preuves et marque employeur",
+      "titre": "Des chantiers d'immeubles, racontés par des particuliers.",
+      "faits": [
+        "Votre page d'accueil montre des résidences de plusieurs étages. Ses avis sont signés de particuliers, souvent d'un prénom et d'une initiale.",
+        "Le site ne renvoie vers aucun réseau social. La page LinkedIn du groupe compte 1 219 abonnés.",
+        "Le bloc recrutement indique qu'aucun poste n'est à pourvoir."
+      ],
+      "freine": "Les marchés de copropriétés et de bailleurs, et le recrutement de compagnons. Un syndic cherche des références comparables. Un façadier qualifié cherche une entreprise qui recrute.",
+      "question": "Quelles preuves un syndic ou un candidat doit-il trouver en trente secondes ?"
+    }
+  ],
+  "echeance": {
+    "de": "2022",
+    "a": "2027",
+    "duree": "5 ans",
+    "titre": "Avril 2027 : cinq ans de groupe.",
+    "chapeau": "Le premier anniversaire de BSA Groupe.",
+    "texte": "Vous avez créé BSA Groupe en avril 2022. En cinq ans, il est passé à quatre sociétés, dans deux régions, et une cinquième est née en 2026.\n\nCet anniversaire donne une échéance au travail de marque : une promesse de groupe, une règle entre les sociétés, et des preuves pour chaque région.",
+    "portees_titre": "Ce que les cinq ans peuvent porter",
+    "portees": [
+      {
+        "titre": "Le récit du groupe",
+        "texte": "D'un directeur général qui rachète ses entreprises à un groupe en deux régions."
+      },
+      {
+        "titre": "Les chantiers de référence",
+        "texte": "Un chantier par métier et par région, chiffré et photographié."
+      },
+      {
+        "titre": "L'Occitanie",
+        "texte": "Une présence visible pour les donneurs d'ordre de Toulouse et de Montpellier."
+      }
+    ],
+    "jalons": [
+      {
+        "an": "2022",
+        "texte": "Création du groupe"
+      },
+      {
+        "an": "2024",
+        "texte": "BSA Échafaudage"
+      },
+      {
+        "an": "2026",
+        "texte": "BSA Équipements"
+      },
+      {
+        "an": "Avril 2027",
+        "texte": "Cinq ans"
+      }
+    ]
+  },
+  "ambition": {
+    "titre": "Notre ambition pour BSA Groupe",
+    "texte": "Que BSA Groupe soit le nom que les syndics, les bailleurs et les compagnons associent à la façade dans le Sud, de Marseille à Toulouse. Que chaque société renforce ce nom."
+  },
+  "proposition": {
+    "titre": "Notre proposition : une direction marketing externalisée",
+    "texte": "ARKT devient votre direction marketing, de la plateforme de marque du groupe à ses cinq ans. Vous n'avez pas de directeur marketing à recruter.",
+    "inclus_titre": "Ce que cela comprend",
+    "inclus": [
+      "Un point de pilotage mensuel avec la direction",
+      "Les arbitrages et la validation des actions",
+      "La coordination de vos prestataires",
+      "La cohérence de l'ensemble, du site aux réponses aux appels d'offres"
+    ],
+    "phases_titre": "Trois temps",
+    "phases": [
+      {
+        "offre": "Clarifier",
+        "quand": "Début 2027",
+        "titre": "La plateforme de marque du groupe",
+        "actions": [
+          "Entretiens avec la direction, des syndics, des bailleurs, vos équipes",
+          "Positionnement : un groupe du Sud",
+          "Rôle de chaque société",
+          "Récit du groupe"
+        ]
+      },
+      {
+        "offre": "Piloter",
+        "quand": "2027",
+        "titre": "Le déploiement, mois après mois",
+        "actions": [
+          "Site, références chantiers par région",
+          "Page LinkedIn et prise de parole du président",
+          "Dossier de présentation pour les appels d'offres",
+          "Marque employeur"
+        ]
+      },
+      {
+        "offre": "Activer",
+        "quand": "Avril 2027",
+        "titre": "Les cinq ans",
+        "actions": [
+          "Annonce aux clients et aux équipes",
+          "Presse régionale et professionnelle",
+          "Rendez-vous avec les donneurs d'ordre d'Occitanie",
+          "Bilan à six mois"
+        ]
+      }
+    ]
+  },
+  "sources": "bsagroupe.fr (page d'accueil), page LinkedIn de l'entreprise, registre du commerce, API Recherche d'entreprises (comptes 2024). Relevé du 9 décembre 2026.",
+  "projets": [
+    "palauma",
+    "meulerie",
+    "horsdoeuvre"
+  ],
+  "date": "2026-12-09",
+  "freins_titre": "Trois freins"
+}

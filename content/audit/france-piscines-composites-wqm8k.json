@@ -1,0 +1,203 @@
+{
+  "slug": "france-piscines-composites-wqm8k",
+  "societe": "France Piscines Composites",
+  "site": "francepiscinescomposites.com",
+  "contact": {
+    "prenom": "Frédéric",
+    "nom": "Mata",
+    "fonction": "Président"
+  },
+  "titre": "France Piscines Composites : quelle marque pour un fabricant qui vend par son réseau ?",
+  "intro": "Frédéric, j'ai lu ce que France Piscines Composites dit d'elle-même : un fabricant installé à Istres, plus de 70 modèles, plus de 80 concessionnaires en France, en Suisse et en Belgique. Vous fêtez vos 25 ans.\n\nAvec l'équipe d'ARKT, nous avons regardé si la marque est à la mesure de ce réseau. Notre lecture repose sur ce qui est public : votre site, LinkedIn, le registre.\n\nMa conviction : votre force est industrielle et votre vitrine est celle d'un poseur marseillais. La saison 2027, qui se vend cet hiver, est le bon moment pour aligner les deux.",
+  "projet": {
+    "titre": "Ce que vous mettez en avant",
+    "texte": "Ce que dit francepiscinescomposites.com de l'entreprise et de son développement.",
+    "ambition": "Fabriquer en Provence et vendre dans toute la France et au-delà, par un réseau de concessionnaires.",
+    "leviers": [
+      {
+        "titre": "Le réseau",
+        "texte": "Plus de 80 concessionnaires en France, en Suisse et en Belgique."
+      },
+      {
+        "titre": "Trois gammes",
+        "texte": "France Piscines Composites, Axéo Piscines et Déclic Piscines, chacune avec son procédé."
+      },
+      {
+        "titre": "Le matériel",
+        "texte": "Véga, votre marque de robots, électrolyseurs et pompes à chaleur, lancée en 2017."
+      },
+      {
+        "titre": "La saison 2027",
+        "texte": "Une offre pour toute commande passée avant le 31 décembre 2026, livrée avant le 31 mars 2027."
+      }
+    ],
+    "constante": {
+      "titre": "Sans quitter Istres",
+      "texte": "Des usines à Istres, un centre de recherche et développement interne, une fiche de traçabilité pour chaque coque."
+    },
+    "source": "Source : francepiscinescomposites.com, relevé le 9 décembre 2026."
+  },
+  "lecture": {
+    "titre": "Notre lecture",
+    "these": "Vue de l'extérieur, France Piscines Composites a la puissance d'un fabricant national et la vitrine d'un installateur local. Ses concessionnaires vendent ses coques avec leurs propres mots.",
+    "actifs_titre": "Ce sur quoi construire",
+    "actifs": [
+      {
+        "titre": "25 ans",
+        "texte": "Un anniversaire que vous fêtez avec une garantie de 25 ans."
+      },
+      {
+        "titre": "Plus de 70 modèles",
+        "texte": "Trois gammes fabriquées à Istres."
+      },
+      {
+        "titre": "Plus de 80 concessionnaires",
+        "texte": "En France, en Suisse et en Belgique."
+      },
+      {
+        "titre": "8,4 M€",
+        "texte": "Chiffre d'affaires 2024, pour un résultat net de 2,29 M€ (API Recherche d'entreprises)."
+      }
+    ]
+  },
+  "freins": [
+    {
+      "poste": "Positionnement",
+      "titre": "Un fabricant national qui se présente en poseur marseillais.",
+      "faits": [
+        "Le titre de votre site est « Vente et pose de piscine coque polyester Marseille ».",
+        "Le premier titre de la page parle d'achat de piscine sur Marseille et Aix-en-Provence.",
+        "La même page décrit des usines, un centre de recherche, plus de 80 concessionnaires et trois pays."
+      ],
+      "capture": {
+        "src": "/audit-assets/france-piscines-composites-wqm8k/accueil.jpg",
+        "alt": "Page d'accueil de francepiscinescomposites.com : le logo, des liens vers trois sites, l'accroche « Le spécialiste de la piscine » et les compteurs Facebook, Instagram et YouTube.",
+        "legende": "francepiscinescomposites.com, page d'accueil. Capture du 9 décembre 2026."
+      },
+      "freine": "Le réseau. Un particulier de Lyon ou de Genève qui cherche une coque trouve une offre locale à Marseille. Un futur concessionnaire cherche un fabricant et trouve un concurrent.",
+      "question": "À qui s'adresse francepiscinescomposites.com : au client final, au concessionnaire, ou aux deux ?"
+    },
+    {
+      "poste": "Architecture de marques",
+      "titre": "Quatre marques, trois sites, une page.",
+      "faits": [
+        "Le haut de votre page renvoie vers trois sites : francepiscinescomposites.com, declicpiscines.com, axeopiscines.com.",
+        "La page présente trois gammes et Véga, une quatrième marque pour le matériel.",
+        "Elle annonce trois gammes. Plus bas, la présentation d'un distributeur en annonce cinq."
+      ],
+      "freine": "La vente en concession. Le client final retient un nom de piscine. Le concessionnaire doit savoir lequel mettre en avant.",
+      "question": "Quelle marque le client retient-il, et laquelle signe le concessionnaire ?"
+    },
+    {
+      "poste": "Réseau",
+      "titre": "Le réseau parle pour vous, chacun à sa façon.",
+      "faits": [
+        "Votre page d'accueil publie des présentations de distributeurs, chacune dans son vocabulaire.",
+        "L'un se décrit en entreprise de gros travaux, un autre en spécialiste de la piscine.",
+        "Sur LinkedIn, deux pages portent votre nom : 822 et 42 abonnés."
+      ],
+      "freine": "La saison 2027. Vos 80 concessionnaires vendent cet hiver. Chacun avec ses propres supports.",
+      "question": "Que fournit le fabricant à ses concessionnaires pour vendre la saison ?"
+    }
+  ],
+  "echeance": {
+    "de": "Décembre 2026",
+    "a": "Mars 2027",
+    "duree": "Une saison",
+    "titre": "La saison 2027 se vend cet hiver.",
+    "chapeau": "Celle de vos 25 ans.",
+    "texte": "Votre offre court jusqu'au 31 décembre 2026, pour des livraisons avant le 31 mars 2027. C'est l'hiver que les particuliers choisissent leur piscine et que vos concessionnaires signent.\n\nCette saison donne une échéance au travail de marque : une promesse claire, une règle entre les gammes, des supports communs livrés au réseau avant les commandes de 2028.",
+    "portees_titre": "Ce que la saison peut porter",
+    "portees": [
+      {
+        "titre": "Les 25 ans",
+        "texte": "Un fabricant provençal qui dure, raconté au client final."
+      },
+      {
+        "titre": "Le kit concessionnaire",
+        "texte": "Visuels, argumentaires et campagnes, les mêmes dans tout le réseau."
+      },
+      {
+        "titre": "Le recrutement de concessionnaires",
+        "texte": "Une page et un dossier pour les nouveaux territoires."
+      }
+    ],
+    "jalons": [
+      {
+        "an": "2017",
+        "texte": "Lancement de Véga"
+      },
+      {
+        "an": "25 ans",
+        "texte": "Garantie 25 ans"
+      },
+      {
+        "an": "31 déc.",
+        "texte": "Fin de l'offre de commande"
+      },
+      {
+        "an": "31 mars",
+        "texte": "Livraisons de la saison 2027"
+      }
+    ]
+  },
+  "ambition": {
+    "titre": "Notre ambition pour France Piscines Composites",
+    "texte": "Que France Piscines Composites soit reconnue comme le fabricant français de coques derrière chaque concessionnaire. Que le réseau vende sous une même marque, avec les mêmes arguments, de Marseille à Genève."
+  },
+  "proposition": {
+    "titre": "Notre proposition : une direction marketing externalisée",
+    "texte": "ARKT devient votre direction marketing, de la plateforme de marque aux campagnes de saison. Vous n'avez pas de directeur marketing à recruter.",
+    "inclus_titre": "Ce que cela comprend",
+    "inclus": [
+      "Un point de pilotage mensuel avec la direction",
+      "Les arbitrages et la validation des actions",
+      "La coordination de vos prestataires",
+      "La cohérence de l'ensemble, de l'usine à chaque concession"
+    ],
+    "phases_titre": "Trois temps",
+    "phases": [
+      {
+        "offre": "Clarifier",
+        "quand": "Début 2027",
+        "titre": "La plateforme de marque",
+        "actions": [
+          "Entretiens avec la direction, des concessionnaires, des clients",
+          "Positionnement : le fabricant",
+          "Rôle de chaque gamme et de Véga",
+          "Récit des 25 ans"
+        ]
+      },
+      {
+        "offre": "Piloter",
+        "quand": "2027",
+        "titre": "Le déploiement, mois après mois",
+        "actions": [
+          "Site du fabricant et pages concessionnaires",
+          "Une page LinkedIn unique",
+          "Kit de communication du réseau",
+          "Recrutement de concessionnaires"
+        ]
+      },
+      {
+        "offre": "Activer",
+        "quand": "Hiver 2027-2028",
+        "titre": "La campagne de saison",
+        "actions": [
+          "Offre et campagne communes au réseau",
+          "Réseaux sociaux et publicité locale",
+          "Suivi des demandes par concession",
+          "Bilan de saison"
+        ]
+      }
+    ]
+  },
+  "sources": "francepiscinescomposites.com (page d'accueil), pages LinkedIn de l'entreprise, API Recherche d'entreprises (comptes 2024). Relevé du 9 décembre 2026.",
+  "projets": [
+    "palauma",
+    "meulerie",
+    "horsdoeuvre"
+  ],
+  "date": "2026-12-09",
+  "freins_titre": "Trois freins"
+}

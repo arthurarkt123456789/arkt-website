@@ -1,0 +1,203 @@
+{
+  "slug": "ocargo-t5dw1",
+  "societe": "ÔCargo Food Court",
+  "site": "ocargofoodcourt.com",
+  "contact": {
+    "prenom": "Sébastien",
+    "nom": "Prévot",
+    "fonction": "Cofondateur"
+  },
+  "titre": "ÔCargo : quelle marque pour un food court par département ?",
+  "intro": "Sébastien, j'ai lu l'ambition que vous portez avec Sémi Benloucif : un ÔCargo par département. Sept sites sont ouverts. Villenave-d'Ornon et La Seyne-sur-Mer arrivent.\n\nAvec l'équipe d'ARKT, nous avons regardé si la marque est prête pour cette croissance en franchise. Notre lecture repose sur ce qui est public : vos deux sites, LinkedIn, la presse et les annuaires de franchise.\n\nMa conviction : le concept est là. La marque doit maintenant convaincre des candidats qui n'ont jamais mis les pieds à La Garde.",
+  "projet": {
+    "titre": "Le projet annoncé",
+    "texte": "Ce que vous dites de votre développement, dans la presse et sur franchise.ocargofoodcourt.com.",
+    "ambition": "Faire d'ÔCargo le food court de référence, avec un site par département.",
+    "leviers": [
+      {
+        "titre": "La franchise",
+        "texte": "Un apport à partir de 195 000 €, un chiffre d'affaires annoncé de 1,6 M€ par an, une rentabilité en moins d'un an."
+      },
+      {
+        "titre": "De nouvelles régions",
+        "texte": "Bessan dans l'Hérault, puis Villenave-d'Ornon en Gironde. La Seyne-sur-Mer dans le Var."
+      },
+      {
+        "titre": "L'animation",
+        "texte": "Une centaine d'événements par an : matchs, DJ, concerts, blind tests, soirées jeux."
+      },
+      {
+        "titre": "L'accompagnement",
+        "texte": "Formation, marketing, gestion, animation et bar, promis à chaque franchisé."
+      }
+    ],
+    "constante": {
+      "titre": "Sans changer de recette",
+      "texte": "Un bar central, des box de restauration du monde entier, une fête de village ouverte à toutes les générations."
+    },
+    "source": "Sources : franchise.ocargofoodcourt.com et ocargofoodcourt.com, relevés le 9 décembre 2026 ; Sémi Benloucif dans LSA."
+  },
+  "lecture": {
+    "titre": "Notre lecture",
+    "these": "Vue de l'extérieur, ÔCargo a un concept fort et une promesse claire pour ses clients. Sa marque de franchiseur, celle qui doit convaincre un investisseur de Bordeaux ou de Lyon, reste à construire.",
+    "actifs_titre": "Ce sur quoi construire",
+    "actifs": [
+      {
+        "titre": "7 sites",
+        "texte": "La Garde, Fréjus, Avignon, Aix-en-Provence, Saint-Maximin, Bessan, Marseille 12."
+      },
+      {
+        "titre": "Une signature",
+        "texte": "« Une fête de village à l'année du biberon au dentier »."
+      },
+      {
+        "titre": "Une distinction",
+        "texte": "Révélation de la Franchise en 2024."
+      },
+      {
+        "titre": "Un format",
+        "texte": "Bar, restauration et animation dans un même lieu, sept jours sur sept."
+      }
+    ]
+  },
+  "freins": [
+    {
+      "poste": "Marque franchiseur",
+      "titre": "Un candidat lit trois chiffres, et aucune preuve.",
+      "faits": [
+        "Votre page franchise affiche 195 K€ d'apport, une rentabilité en moins d'un an et 1,6 M€ de chiffre d'affaires par an.",
+        "Elle ne cite ni le nombre de sites ouverts, ni un franchisé, ni un résultat de site.",
+        "Les annuaires de franchise affichent d'autres apports : 180 K€ chez Franchise Magazine (avril 2026), 166 K€ chez AC Franchise, 150 K€ chez Toute la Franchise."
+      ],
+      "capture": {
+        "src": "/audit-assets/ocargo-t5dw1/franchise.jpg",
+        "alt": "Page franchise d'ÔCargo : trois encadrés, 195 K€ d'apport à partir de, moins d'un an de rentabilité, 1,6 M€ de chiffre d'affaires par an.",
+        "legende": "franchise.ocargofoodcourt.com. Capture du 9 décembre 2026."
+      },
+      "freine": "Le recrutement de franchisés hors du Sud-Est. Un candidat qui engage près de 200 000 € compare les réseaux. Il trouve quatre montants et aucun témoignage.",
+      "question": "Qu'est-ce qui convainc un candidat de Gironde d'apporter 195 000 € ?"
+    },
+    {
+      "poste": "Identité",
+      "titre": "Un nom, plusieurs graphies.",
+      "faits": [
+        "Votre site s'intitule « Ôcargo Food Court ». Ses titres écrivent « ÔCargo ». Le logo écrit « ÔCARGO ».",
+        "Votre page LinkedIn « ÔCARGO FOODCOURT FRANCE » décrit encore le seul site de La Garde et ses 3 500 m².",
+        "Le pied de page du site indique « ÔCargo Food Court by Jeff Concept »."
+      ],
+      "freine": "La notoriété promise aux franchisés. Un nom écrit de trois façons se retient mal. Un client de Bordeaux doit reconnaître celui d'Avignon.",
+      "question": "Quelle charte un franchisé reçoit-il le jour de la signature ?"
+    },
+    {
+      "poste": "Récit",
+      "titre": "Deux fondateurs et un concept primé, absents du site.",
+      "faits": [
+        "La page d'accueil d'ocargofoodcourt.com ne nomme pas ses fondateurs.",
+        "Elle ne mentionne pas la distinction Révélation de la Franchise 2024.",
+        "Le parcours de candidature commence par un rendez-vous physique à La Garde."
+      ],
+      "freine": "La confiance des candidats et des bailleurs. Un franchiseur se choisit aussi pour ses dirigeants. Aujourd'hui, tout se joue à l'oral.",
+      "question": "Comment raconter ÔCargo à ceux qui ne l'ont jamais vu ?"
+    }
+  ],
+  "echeance": {
+    "de": "2021",
+    "a": "2026",
+    "duree": "5 ans",
+    "titre": "Villenave-d'Ornon : le premier ÔCargo en Nouvelle-Aquitaine.",
+    "chapeau": "La première ouverture loin de La Garde.",
+    "texte": "ÔCargo est né à La Garde en 2021. Cinq ans plus tard, sept sites sont ouverts, dans le Var, les Bouches-du-Rhône, le Vaucluse et l'Hérault. Villenave-d'Ornon, en Gironde, sera le premier hors de cette zone.\n\nCette ouverture donne une échéance au travail de marque : une identité stable, un dossier franchiseur, un kit d'ouverture testé sur un territoire où personne ne vous connaît.",
+    "portees_titre": "Ce que cette ouverture peut porter",
+    "portees": [
+      {
+        "titre": "Le kit d'ouverture",
+        "texte": "Ce que chaque franchisé reçoit pour lancer son site : charte, supports, calendrier, presse."
+      },
+      {
+        "titre": "Le dossier franchiseur",
+        "texte": "Les sites, les chiffres, les franchisés. Les preuves d'un réseau qui tient sa promesse."
+      },
+      {
+        "titre": "La preuve hors du Sud",
+        "texte": "Un premier site atlantique, raconté à tous les candidats suivants."
+      }
+    ],
+    "jalons": [
+      {
+        "an": "2021",
+        "texte": "La Garde"
+      },
+      {
+        "an": "2024",
+        "texte": "Révélation de la Franchise"
+      },
+      {
+        "an": "2026",
+        "texte": "Sept sites"
+      },
+      {
+        "an": "Bientôt",
+        "texte": "Villenave-d'Ornon, La Seyne-sur-Mer"
+      }
+    ]
+  },
+  "ambition": {
+    "titre": "Notre ambition pour ÔCargo",
+    "texte": "Que chaque ouverture renforce une seule marque, reconnue d'un département à l'autre. Que le dossier franchiseur d'ÔCargo convainque un candidat avant même le rendez-vous à La Garde."
+  },
+  "proposition": {
+    "titre": "Notre proposition : une direction marketing externalisée",
+    "texte": "ARKT devient votre direction marketing, du dossier franchiseur à chaque ouverture. Vous n'avez pas de directeur marketing à recruter.",
+    "inclus_titre": "Ce que cela comprend",
+    "inclus": [
+      "Un point de pilotage mensuel avec la direction",
+      "Les arbitrages et la validation des actions",
+      "La coordination de vos prestataires",
+      "La cohérence de l'ensemble, du siège à chaque site franchisé"
+    ],
+    "phases_titre": "Trois temps",
+    "phases": [
+      {
+        "offre": "Clarifier",
+        "quand": "Début 2027",
+        "titre": "La plateforme de marque",
+        "actions": [
+          "Entretiens avec les fondateurs, des franchisés, des clients",
+          "Nom, graphie et charte",
+          "Promesse au client et promesse au franchisé",
+          "Récit d'ÔCargo"
+        ]
+      },
+      {
+        "offre": "Piloter",
+        "quand": "2027",
+        "titre": "Le déploiement, mois après mois",
+        "actions": [
+          "Site franchise, chiffres et témoignages",
+          "Page LinkedIn et prise de parole des fondateurs",
+          "Mise à jour des annuaires de franchise",
+          "Calendrier d'animation commun"
+        ]
+      },
+      {
+        "offre": "Activer",
+        "quand": "À chaque ouverture",
+        "titre": "Le kit d'ouverture",
+        "actions": [
+          "Lancement local : presse, réseaux, partenaires",
+          "Supports aux couleurs du réseau",
+          "Événement d'ouverture",
+          "Bilan à trois mois"
+        ]
+      }
+    ]
+  },
+  "sources": "ocargofoodcourt.com, franchise.ocargofoodcourt.com, page LinkedIn de l'entreprise, LSA, Franchise Magazine, AC Franchise, Toute la Franchise. Relevé du 9 décembre 2026.",
+  "projets": [
+    "meulerie",
+    "chezcharlot",
+    "crousty"
+  ],
+  "date": "2026-12-09",
+  "freins_titre": "Trois freins"
+}
