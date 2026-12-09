@@ -141,7 +141,7 @@
   let key = sessionStorage.getItem('rc_finance_key') || '';
   const eur = (c) => ((c || 0) / 100).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 2 });
   const eur0 = (c) => ((c || 0) / 100).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
-  const pct = (x) => Math.round(x * 100) + ' %';
+  const pct = (x) => (Math.round(x * 10000) / 100).toLocaleString('fr-FR') + ' %';
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmtDate = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
   const fmtTs = (ts) => new Date(ts * 1000).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -217,7 +217,7 @@
       if (!d.pending_links.length) t.innerHTML = '<tr><td colspan="5">Aucun lien en attente.</td></tr>';
       d.pending_links.forEach((x) => { const tr = document.createElement('tr'); tr.innerHTML = `<td><b>${fmtDate(x.date)}</b> ${esc(x.service)}${x.group ? ' <span class="pill">privatisation</span>' : ''}</td><td>${esc(x.name)}</td><td class="num">${x.seats}</td><td class="num"><b>${eur(x.amount_cents)}</b></td><td>${fmtIso(x.expires_at)}</td>`; t.appendChild(tr); });
 
-      $('method').textContent = `C.A. total = réservations payées en ligne + réservations manuelles (encaissées ou non), annulations exclues. HT = TTC ÷ ${(1 + p.vat_rate).toLocaleString('fr-FR')}. Encaissé = paiements carte Stripe + manuelles cochées « Encaissé ». À venir = manuelles non cochées. Facturation : La Fine Équipe facture le C.A. HT à La Meulerie (TVA ${pct(p.vat_rate)}) ; La Meulerie facture à La Fine Équipe la licence ${pct(p.licence_share)} et les frais de plateforme ${pct(p.platform_share)} du HT (TVA ${pct(p.vat_services)}) ; le versement net est la différence des deux TTC. Frais Stripe = somme des frais réels de chaque paiement rapproché à une réservation ; les virements listés sont ceux du compte Stripe entier.`;
+      $('method').textContent = `C.A. total = réservations payées en ligne + réservations manuelles (encaissées ou non), annulations exclues. HT = TTC ÷ ${(1 + p.vat_rate).toLocaleString('fr-FR')}. Encaissé = paiements carte Stripe + manuelles cochées « Encaissé ». À venir = manuelles non cochées. Facturation : La Fine Équipe facture le C.A. HT à La Meulerie (TVA ${pct(p.vat_rate)}) ; La Meulerie facture à La Fine Équipe la licence ${pct(p.licence_share)} et la refacturation frais paiement ${pct(p.platform_share)} du HT (TVA ${pct(p.vat_services)}) ; le versement net est la différence des deux TTC. Frais Stripe = somme des frais réels de chaque paiement rapproché à une réservation ; les virements listés sont ceux du compte Stripe entier.`;
     } catch (e) { toast(e.message, true); }
     $('refresh').disabled = false;
   }
@@ -225,11 +225,11 @@
     const inv = window.__inv && window.__inv[which]; const p = window.__p; if (!inv) return;
     const row = (l, v, cls) => `<tr class="${cls || ''}"><td>${l}</td><td class="num">${eur(v)}</td></tr>`;
     $('invSub').textContent = which === 'cashed' ? 'montants à facturer sur ce qui est encaissé aujourd\'hui' : 'projection sur le total confirmé, frais Stripe au réel à date';
-    $('invMargin').textContent = eur(inv.margin_ht); $('invMarginSub').textContent = `licence ${pct(p.licence_share)} (${eur(inv.lm.licence_ht)}) + plateforme ${pct(p.platform_share)} (${eur(inv.lm.platform_ht)})`;
+    $('invMargin').textContent = eur(inv.margin_ht); $('invMarginSub').textContent = `licence ${pct(p.licence_share)} (${eur(inv.lm.licence_ht)}) + refacturation frais paiement ${pct(p.platform_share)} (${eur(inv.lm.platform_ht)})`;
     $('invTransfer').textContent = eur(inv.transfer_ttc); $('invTransferSub').textContent = `${eur(inv.lfe.ttc)} TTC facturés par La Fine Équipe − ${eur(inv.lm.ttc)} TTC facturés par La Meulerie`;
     $('invBase').textContent = eur(inv.base_ht); $('invBaseSub').textContent = `C.A. HT (TTC ÷ ${(1 + p.vat_rate).toLocaleString('fr-FR')})`;
     $('invLfe').innerHTML = row('Prestation restauration, base HT', inv.lfe.ht) + row(`TVA ${pct(p.vat_rate)}`, inv.lfe.vat) + row('Total TTC', inv.lfe.ttc, 'tot');
-    $('invLm').innerHTML = row(`Licence de marque La Meulerie, ${pct(p.licence_share)} du HT`, inv.lm.licence_ht) + row(`Frais de plateforme de réservation, ${pct(p.platform_share)} du HT`, inv.lm.platform_ht) + row('Sous-total HT', inv.lm.ht) + row(`TVA ${pct(p.vat_services)}`, inv.lm.vat) + row('Total TTC', inv.lm.ttc, 'tot');
+    $('invLm').innerHTML = row(`Licence de marque La Meulerie, ${pct(p.licence_share)} du HT`, inv.lm.licence_ht) + row(`Refacturation frais paiement, ${pct(p.platform_share)} du HT`, inv.lm.platform_ht) + row('Sous-total HT', inv.lm.ht) + row(`TVA ${pct(p.vat_services)}`, inv.lm.vat) + row('Total TTC', inv.lm.ttc, 'tot');
     $('invNote').textContent = `La Meulerie encaisse les ventes (${eur(inv.lfe.ttc)} TTC sur cette base), puis vire à La Fine Équipe la différence entre les deux factures : ${eur(inv.transfer_ttc)}. Après paiement de sa TVA, il lui reste ${eur(inv.margin_ht)} HT de marge.`;
   }
   document.querySelectorAll('#invTabs button').forEach((b) => b.addEventListener('click', () => { document.querySelectorAll('#invTabs button').forEach((x) => x.classList.toggle('on', x === b)); renderInvoices(b.dataset.inv); }));

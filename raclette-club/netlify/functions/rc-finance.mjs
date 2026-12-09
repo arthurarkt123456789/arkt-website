@@ -7,7 +7,7 @@ import { json, sbSelect, stripe, hhmm } from "../lib/rc.mjs";
 const VAT_RATE = Number(process.env.RC_VAT_RATE ?? "0.10");            // TVA sur la vente des repas (et la prestation La Fine Équipe)
 const VAT_SERVICES = Number(process.env.RC_VAT_SERVICES ?? "0.20");    // TVA sur licence et frais de plateforme
 const LICENCE_SHARE = Number(process.env.RC_LICENCE_SHARE ?? "0.08");  // licence de marque La Meulerie, % du HT
-const PLATFORM_SHARE = Number(process.env.RC_PLATFORM_SHARE ?? "0.02"); // frais de plateforme de réservation, % du HT
+const PLATFORM_SHARE = Number(process.env.RC_PLATFORM_SHARE ?? "0.0189"); // refacturation frais de paiement, % du HT
 const STRIPE_SINCE = Math.floor(new Date("2026-11-01T00:00:00Z").getTime() / 1000);
 
 function checkFinance(event) {
@@ -24,7 +24,7 @@ const ht = (ttc) => Math.round(ttc / (1 + VAT_RATE));
 /**
  * Factures croisées sur une base HT donnée.
  *  - La Fine Équipe facture La Meulerie : base HT, TVA restauration.
- *  - La Meulerie facture La Fine Équipe : licence + frais de plateforme (% du HT), TVA services.
+ *  - La Meulerie facture La Fine Équipe : licence + refacturation frais de paiement (% du HT), TVA services.
  *  - La Meulerie encaisse tout ; elle reverse la différence TTC entre les deux factures.
  *  La base HT est calculée sur le C.A. TTC net des frais Stripe.
  */
