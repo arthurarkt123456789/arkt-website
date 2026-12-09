@@ -1,0 +1,203 @@
+{
+  "slug": "fls-eghot",
+  "societe": "FLS",
+  "site": "fls-location.fr",
+  "contact": {
+    "prenom": "Éric",
+    "nom": "Freche",
+    "fonction": "Dirigeant"
+  },
+  "titre": "FLS : quelle marque pour un loueur devenu national ?",
+  "intro": "Éric, j'ai lu comment FLS a changé d'échelle : la reprise des agences Locamod en 2025, puis Saint-Jean-d'Illac et Saint-Herblain en 2026. Votre page Histoire ajoute que FLS a 60 ans cette année.\n\nAvec l'équipe d'ARKT, nous avons regardé si la marque suit ce changement d'échelle. Notre lecture repose sur ce qui est public : votre site, la presse, vos réseaux.\n\nMa conviction : FLS a pris une dimension nationale. Sa marque doit maintenant le dire aux clients qui ne connaissent pas Freche Location.",
+  "projet": {
+    "titre": "Le projet annoncé",
+    "texte": "Ce que vous dites de FLS sur votre site et dans la presse.",
+    "ambition": "Devenir un loueur d'envergure nationale, sans perdre l'esprit familial.",
+    "leviers": [
+      {
+        "titre": "La croissance externe",
+        "texte": "Le rachat d'agences Locamod en 2025, qui ouvre trois nouvelles régions."
+      },
+      {
+        "titre": "De nouvelles agences",
+        "texte": "33 agences fin 2025, puis Saint-Jean-d'Illac et Saint-Herblain en 2026."
+      },
+      {
+        "titre": "Le parc",
+        "texte": "Des machines récentes, avec ou sans opérateur, et une gamme de matériels verts."
+      },
+      {
+        "titre": "L'industrie",
+        "texte": "Fos-sur-Mer et Martigues pour l'énergie mobile et les arrêts d'usine."
+      }
+    ],
+    "constante": {
+      "titre": "Sans changer de famille",
+      "texte": "Une entreprise familiale créée à Vitrolles en 1966, dirigée par la troisième génération, rejointe par la quatrième."
+    },
+    "source": "Sources : fls-location.fr (Histoire, Actualités), relevé le 9 décembre 2026 ; Le Journal des Entreprises."
+  },
+  "lecture": {
+    "titre": "Notre lecture",
+    "these": "Vue de l'extérieur, FLS a fait un saut d'échelle en deux ans. Sa marque raconte encore le loueur provençal qu'elle était, avec un nouveau nom posé dessus.",
+    "actifs_titre": "Ce sur quoi construire",
+    "actifs": [
+      {
+        "titre": "1966",
+        "texte": "60 ans cette année, trois générations, une quatrième qui arrive."
+      },
+      {
+        "titre": "Plus de 300",
+        "texte": "Collaborateurs, selon votre page d'accueil."
+      },
+      {
+        "titre": "Plus de 33 agences",
+        "texte": "Du Sud à l'Île-de-France et aux Hauts-de-France."
+      },
+      {
+        "titre": "Des distinctions",
+        "texte": "Commerce, binôme direction générale et ressources humaines, innovation."
+      }
+    ]
+  },
+  "freins": [
+    {
+      "poste": "Récit",
+      "titre": "60 ans, rangés au bas d'une frise.",
+      "faits": [
+        "Votre page d'accueil s'ouvre sur le catalogue des matériels.",
+        "Les 60 ans de FLS figurent en dernière ligne de la frise de la page Histoire.",
+        "La page d'accueil résume l'histoire en une ligne : une expérience familiale reconnue depuis 1966."
+      ],
+      "freine": "L'arrivée dans les nouvelles régions. Un chef de chantier de Nantes ou de Lille ne connaît pas FLS. Soixante ans d'histoire familiale sont votre meilleur argument face aux réseaux nationaux.",
+      "question": "Comment présenter FLS à ceux qui ne l'ont jamais vue ?",
+      "capture": {
+        "src": "/audit-assets/fls-eghot/accueil.jpg",
+        "alt": "Page d'accueil de fls-location.fr : le logo FLS Location BTP & Services, la barre de recherche et le carrousel des familles de matériels.",
+        "legende": "fls-location.fr, page d'accueil. Capture du 9 décembre 2026."
+      }
+    },
+    {
+      "poste": "Identité",
+      "titre": "Un nouveau nom, encore entouré de l'ancien.",
+      "faits": [
+        "Freche Location est devenue FLS en 2023.",
+        "Le lien Facebook de votre site pointe vers une page « Freche-location ».",
+        "L'adresse fls.fr renvoie vers fls-location.fr. Le pied de page indique 2024."
+      ],
+      "freine": "La notoriété du nouveau nom. Chaque trace de l'ancien nom brouille la reconnaissance de FLS dans les régions où personne ne l'a connu.",
+      "question": "FLS doit-elle garder un lien avec Freche, et lequel ?"
+    },
+    {
+      "poste": "Preuves",
+      "titre": "Deux chiffres pour un même parc.",
+      "faits": [
+        "Votre page d'accueil annonce 5 000 machines.",
+        "Votre page Histoire en annonce plus de 6 000.",
+        "La même frise compte près de 300 collaborateurs en 2023, la page d'accueil plus de 300 aujourd'hui."
+      ],
+      "freine": "Les appels d'offres et les grands comptes. Un acheteur compare les loueurs sur leur parc et leur maillage. Deux chiffres différents l'obligent à demander.",
+      "question": "Quels chiffres FLS veut-elle porter, et qui les tient à jour ?"
+    }
+  ],
+  "echeance": {
+    "de": "1966",
+    "a": "2026",
+    "duree": "60 ans",
+    "titre": "2026 : soixante ans.",
+    "chapeau": "L'année où FLS devient nationale.",
+    "texte": "Freche Père & Fils a été créée à Vitrolles en 1966. Soixante ans plus tard, FLS compte plus de 33 agences dans sept régions.\n\nCet anniversaire donne une échéance au travail de marque : un récit qui présente la famille aux nouvelles régions, un nom installé partout, des chiffres uniques.",
+    "portees_titre": "Ce que les 60 ans peuvent porter",
+    "portees": [
+      {
+        "titre": "Le récit de la famille",
+        "texte": "De Vitrolles à sept régions, raconté par trois générations."
+      },
+      {
+        "titre": "L'arrivée dans chaque région",
+        "texte": "Une présentation de FLS pour chaque nouvelle agence."
+      },
+      {
+        "titre": "La marque employeur",
+        "texte": "Un groupe familial qui recrute partout en France."
+      }
+    ],
+    "jalons": [
+      {
+        "an": "1966",
+        "texte": "Freche Père & Fils"
+      },
+      {
+        "an": "2023",
+        "texte": "Freche Location devient FLS"
+      },
+      {
+        "an": "2025",
+        "texte": "Agences Locamod"
+      },
+      {
+        "an": "2026",
+        "texte": "60 ans"
+      }
+    ]
+  },
+  "ambition": {
+    "titre": "Notre ambition pour FLS",
+    "texte": "Que FLS soit reconnue, de Marseille à Lille, comme le loueur familial qui tient ses engagements. Que chaque nouvelle agence arrive avec une réputation déjà faite."
+  },
+  "proposition": {
+    "titre": "Notre proposition : une direction marketing externalisée",
+    "texte": "ARKT devient votre direction marketing, de la plateforme de marque à chaque ouverture d'agence. Vous n'avez pas de directeur marketing à recruter.",
+    "inclus_titre": "Ce que cela comprend",
+    "inclus": [
+      "Un point de pilotage mensuel avec la direction",
+      "Les arbitrages et la validation des actions",
+      "La coordination de vos prestataires",
+      "La cohérence de l'ensemble, du siège à chaque agence"
+    ],
+    "phases_titre": "Trois temps",
+    "phases": [
+      {
+        "offre": "Clarifier",
+        "quand": "Début 2027",
+        "titre": "La plateforme de marque",
+        "actions": [
+          "Entretiens avec la famille, des clients, des chefs d'agence",
+          "Promesse nationale",
+          "Le lien entre Freche et FLS",
+          "Récit des 60 ans"
+        ]
+      },
+      {
+        "offre": "Piloter",
+        "quand": "2027",
+        "titre": "Le déploiement, mois après mois",
+        "actions": [
+          "Site, chiffres et pages régionales",
+          "Réseaux sociaux au nom de FLS",
+          "Dossier grands comptes",
+          "Marque employeur"
+        ]
+      },
+      {
+        "offre": "Activer",
+        "quand": "À chaque ouverture",
+        "titre": "Le kit d'agence",
+        "actions": [
+          "Lancement local",
+          "Presse régionale",
+          "Rencontres clients",
+          "Bilan à trois mois"
+        ]
+      }
+    ]
+  },
+  "sources": "fls-location.fr (accueil, Histoire, Actualités), page Facebook liée au site, Le Journal des Entreprises. Relevé du 9 décembre 2026.",
+  "date": "2026-12-09",
+  "freins_titre": "Trois freins",
+  "projets": [
+    "palauma",
+    "meulerie",
+    "horsdoeuvre"
+  ]
+}

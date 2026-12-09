@@ -1,0 +1,162 @@
+{
+  "slug": "caractere-tj3h5",
+  "societe": "Caractère Imprimeur",
+  "site": "caractere-imprimeur.com",
+  "contact": {
+    "prenom": "Stéphane",
+    "nom": "Chazel",
+    "fonction": "Fondateur et associé"
+  },
+  "titre": "Caractère : quelle marque pour le leader de l'impression en Provence ?",
+  "intro": "Stéphane, j'ai lu comment Caractère est devenue l'une des plus grandes imprimeries du Sud-Est : Sira en 2017, puis Print Concept à Aubagne. Vous visez 20 M€ de chiffre d'affaires d'ici cinq ans.\n\nAvec l'équipe d'ARKT, nous avons regardé si la marque raconte ce groupe. Notre lecture repose sur ce qui est public : votre site et la presse.\n\nMa conviction : Caractère imprime la communication des autres. Sa propre marque est restée en retrait de sa croissance.",
+  "projet": {
+    "titre": "Le projet annoncé",
+    "texte": "Ce que vous avez dit dans Le Journal des Entreprises et Made in Marseille.",
+    "ambition": "Devenir le leader de l'impression en Provence et atteindre 20 M€ de chiffre d'affaires.",
+    "leviers": [
+      {
+        "titre": "Les acquisitions",
+        "texte": "Sira dans le Var en 2017, Print Concept à Aubagne ensuite."
+      },
+      {
+        "titre": "Les sites",
+        "texte": "L'impression à Marseille, le façonnage à Aubagne."
+      },
+      {
+        "titre": "L'investissement",
+        "texte": "Un plan de 2 M€ pour intégrer de nouvelles finitions."
+      },
+      {
+        "titre": "Les actionnaires",
+        "texte": "Les fonds Connect Pro et Smalt Capital, présents depuis 2016."
+      }
+    ],
+    "constante": {
+      "titre": "Sans changer de famille",
+      "texte": "Une imprimerie fondée à Marseille en 1993, dirigée par la famille Chazel et ses associés."
+    },
+    "source": "Sources : Le Journal des Entreprises ; Made in Marseille ; caractere-imprimeur.com, relevé le 9 décembre 2026."
+  },
+  "lecture": {
+    "titre": "Notre lecture",
+    "these": "Vue de l'extérieur, Caractère est devenu un groupe régional de l'imprimé. Son site présente encore deux imprimeries, et ne dit rien de la troisième.",
+    "actifs_titre": "Ce sur quoi construire",
+    "actifs": [
+      {
+        "titre": "1993",
+        "texte": "Plus de 30 ans d'imprimerie à Marseille."
+      },
+      {
+        "titre": "17 M€",
+        "texte": "De chiffre d'affaires cumulé fin 2024 (Made in Marseille)."
+      },
+      {
+        "titre": "Offset et numérique",
+        "texte": "L'offre la plus complète de la région, selon votre site."
+      },
+      {
+        "titre": "Une démarche RSE",
+        "texte": "Engagée dès 2006."
+      }
+    ]
+  },
+  "freins": [
+    {
+      "poste": "Architecture de marques",
+      "titre": "Trois imprimeries, deux sur le site.",
+      "faits": [
+        "Votre page d'accueil présente « le groupe Caractere & Sira basé à Marseille et Toulon ».",
+        "Ni Print Concept ni Aubagne n'apparaissent sur l'accueil ou la page contact.",
+        "Caractère et Sira ont chacune leur adresse de contact."
+      ],
+      "freine": "L'intégration de Print Concept. Ses clients ne savent pas qu'ils font désormais partie d'un groupe. Vos clients ne savent pas que le façonnage se fait à Aubagne.",
+      "question": "Que signe le groupe, et que deviennent Sira et Print Concept ?",
+      "capture": {
+        "src": "/audit-assets/caractere-tj3h5/accueil.jpg",
+        "alt": "Page d'accueil de caractere-imprimeur.com : le logo Caractère Imprimeur, un module de devis et l'accroche « La référence du Sud » sur une photo de rotative.",
+        "legende": "caractere-imprimeur.com, page d'accueil. Capture du 9 décembre 2026."
+      }
+    },
+    {
+      "poste": "Positionnement",
+      "titre": "Un leader régional qui se présente par ses produits.",
+      "faits": [
+        "Votre page d'accueil s'ouvre sur un formulaire de devis : brochure, flyers, affiches, carte de visite, roll-up.",
+        "Elle revendique d'être « La référence du Sud ».",
+        "La presse décrit un groupe de 17 M€, l'une des trois plus grandes imprimeries du Sud-Est."
+      ],
+      "freine": "Les grands comptes et les marchés publics. Un acheteur qui imprime des catalogues en volume cherche un industriel. Il trouve un imprimeur de proximité.",
+      "question": "Imprimeur de proximité ou groupe industriel de l'imprimé : à qui Caractère veut-elle parler en premier ?"
+    },
+    {
+      "poste": "Visibilité",
+      "titre": "Une imprimerie sans réseaux.",
+      "faits": [
+        "Votre site ne renvoie vers aucun réseau social.",
+        "Il ne comporte pas de rubrique d'actualités.",
+        "Son menu ne propose pas de page de réalisations."
+      ],
+      "freine": "La fidélisation et le recrutement. Vos clients sont des communicants. Ils jugent un imprimeur sur ce qu'il montre de son travail.",
+      "question": "Comment Caractère peut-elle montrer ce qu'elle imprime ?"
+    }
+  ],
+  "ambition": {
+    "titre": "Notre ambition pour Caractère",
+    "texte": "Que Caractère soit le nom qu'un service communication de Provence cite en premier pour imprimer. Que chaque imprimerie rachetée renforce cette marque."
+  },
+  "proposition": {
+    "titre": "Notre proposition : une direction marketing externalisée",
+    "texte": "ARKT devient votre direction marketing, de la marque du groupe à la prospection des grands comptes. Vous n'avez pas de directeur marketing à recruter.",
+    "inclus_titre": "Ce que cela comprend",
+    "inclus": [
+      "Un point de pilotage mensuel avec la direction",
+      "Les arbitrages et la validation des actions",
+      "La coordination de vos prestataires",
+      "La cohérence de l'ensemble, des devis aux réponses aux marchés publics"
+    ],
+    "phases_titre": "Trois temps",
+    "phases": [
+      {
+        "offre": "Clarifier",
+        "quand": "Début 2027",
+        "titre": "La plateforme de marque du groupe",
+        "actions": [
+          "Entretiens avec les associés, des clients, des agences",
+          "Positionnement : le groupe de l'imprimé",
+          "Architecture : Caractère, Sira, Print Concept",
+          "Récit de la famille"
+        ]
+      },
+      {
+        "offre": "Piloter",
+        "quand": "2027",
+        "titre": "Le déploiement, mois après mois",
+        "actions": [
+          "Site du groupe et réalisations",
+          "Réseaux sociaux",
+          "Dossier grands comptes et marchés publics",
+          "Marque employeur"
+        ]
+      },
+      {
+        "offre": "Activer",
+        "quand": "2027-2028",
+        "titre": "Les clients",
+        "actions": [
+          "Rencontres avec les services communication",
+          "Visites d'atelier",
+          "Presse régionale",
+          "Bilan annuel"
+        ]
+      }
+    ]
+  },
+  "sources": "caractere-imprimeur.com (accueil, contact), Le Journal des Entreprises, Made in Marseille, Marseille Tourisme. Relevé du 9 décembre 2026.",
+  "date": "2026-12-09",
+  "freins_titre": "Trois freins",
+  "projets": [
+    "palauma",
+    "meulerie",
+    "horsdoeuvre"
+  ]
+}

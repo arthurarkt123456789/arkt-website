@@ -1,0 +1,203 @@
+{
+  "slug": "delta-sertec-ondl2",
+  "societe": "Delta Sertec",
+  "site": "deltasertec.com",
+  "contact": {
+    "prenom": "Arnaud",
+    "nom": "Brouquier",
+    "fonction": "Dirigeant"
+  },
+  "titre": "Delta Sertec : quelle marque pour un pilote de données du bâtiment ?",
+  "intro": "Arnaud, j'ai lu l'inauguration de Smart Massalia, le 17 septembre. Dans Le Journal des Entreprises, votre associé résume six années de croissance : un chiffre d'affaires doublé entre 2020 et 2026.\n\nAvec l'équipe d'ARKT, nous avons regardé si la marque suit ce changement de métier. Notre lecture repose sur ce qui est public : votre site, la presse, LinkedIn.\n\nMa conviction : Delta Sertec a changé de métier plus vite que de marque. Les 50 ans, en 2029, sont le rendez-vous pour que l'une rattrape l'autre.",
+  "projet": {
+    "titre": "Le projet annoncé",
+    "texte": "Ce que vous dites de Delta Sertec, sur votre site et dans la presse.",
+    "ambition": "Passer d'électricien du bâtiment à pilote des données du bâtiment intelligent.",
+    "leviers": [
+      {
+        "titre": "Un siège vitrine",
+        "texte": "Smart Massalia, 1 000 m² à Château-Gombert, pensé comme une démonstration du bâtiment intelligent."
+      },
+      {
+        "titre": "Les données",
+        "texte": "Hypervision, cybersécurité, gestion d'énergie : piloter les bâtiments à partir de leurs équipements."
+      },
+      {
+        "titre": "La formation",
+        "texte": "La DS Academy en interne, puis Massalia Smart Campus pour former les techniciens du bâtiment connecté."
+      },
+      {
+        "titre": "De nouveaux services",
+        "texte": "MonBadge.fr, lancé le 3 décembre 2026, pour commander badges et télécommandes de copropriété."
+      }
+    ],
+    "constante": {
+      "titre": "Sans quitter son socle",
+      "texte": "Une entreprise familiale fondée en 1979, ancrée à Marseille et au Thor, qui accompagne ses clients de l'étude à la maintenance."
+    },
+    "source": "Sources : deltasertec.com, relevé le 9 décembre 2026 ; Le Journal des Entreprises ; Made in Marseille."
+  },
+  "lecture": {
+    "titre": "Notre lecture",
+    "these": "Vue de l'extérieur, Delta Sertec a fait le plus difficile : un nouveau métier, un nouveau siège, une école. Sa marque présente encore une entreprise de sûreté et de réseaux en Provence, entourée de nouveaux noms.",
+    "actifs_titre": "Ce sur quoi construire",
+    "actifs": [
+      {
+        "titre": "1979",
+        "texte": "47 ans de métier, des courants faibles à l'IP puis aux données."
+      },
+      {
+        "titre": "62 collaborateurs",
+        "texte": "Au siège de Marseille et à l'agence du Thor (site)."
+      },
+      {
+        "titre": "7,7 M€",
+        "texte": "Chiffre d'affaires 2025 du groupe Delta Smart Technologies (Le Journal des Entreprises)."
+      },
+      {
+        "titre": "Smart Massalia",
+        "texte": "Un siège qui montre le savoir-faire, inauguré devant près de 300 invités."
+      }
+    ]
+  },
+  "freins": [
+    {
+      "poste": "Positionnement",
+      "titre": "Un pilote de données qui se présente en installateur provençal.",
+      "faits": [
+        "Le titre de votre site est « Sûreté, réseaux et hypervision en Provence ».",
+        "Sa page d'accueil s'ouvre sur « Smart Technologies, Smart Data, Smart Building ».",
+        "Elle s'adresse à la fois aux commerces et TPE, aux grands groupes, aux collectivités, aux bailleurs, aux hôpitaux et aux sites sensibles."
+      ],
+      "freine": "La montée vers l'hypervision et la cybersécurité. Un directeur immobilier ou un responsable sécurité de grand groupe cherche un spécialiste. Il trouve un prestataire qui parle à tout le monde.",
+      "question": "Électricien du bâtiment connecté ou opérateur de la donnée du bâtiment : que doit promettre Delta Sertec ?",
+      "capture": {
+        "src": "/audit-assets/delta-sertec-ondl2/accueil.jpg",
+        "alt": "Page d'accueil de deltasertec.com : le logo Delta Sertec, le menu, et le titre « Smart Technologies, Smart Data, Smart Building » sur une image de tour.",
+        "legende": "deltasertec.com, page d'accueil. Capture du 9 décembre 2026."
+      }
+    },
+    {
+      "poste": "Architecture de marques",
+      "titre": "Huit noms autour d'une seule entreprise.",
+      "faits": [
+        "Sur votre site : Delta Sertec, Smart Massalia, Smart Vallis, DS Academy, Massalia Smart Campus, MonBadge.fr, MyDS.",
+        "La presse présente Delta Sertec comme l'entité historique du groupe Delta Smart Technologies.",
+        "Chaque nouveau projet reçoit un nom propre."
+      ],
+      "freine": "Le développement des nouveaux services. Chaque nom doit se faire connaître seul. Un client ne voit pas qu'ils viennent tous de la même maison.",
+      "question": "Que signe le groupe, et qu'est-ce qui mérite un nom à part ?"
+    },
+    {
+      "poste": "Portée",
+      "titre": "Un discours national, une marque régionale.",
+      "faits": [
+        "Votre page entreprise annonce un accompagnement « dans toute la France » en hypervision et en cybersécurité.",
+        "Le titre du site et les coordonnées mettent en avant la Provence, Marseille et Le Thor.",
+        "Les seules adresses données sont Marseille et Le Thor."
+      ],
+      "freine": "Les contrats nationaux en hypervision. Un client multisite attend des références dans plusieurs régions. Il ne les trouve pas.",
+      "question": "Jusqu'où Delta Sertec veut-elle être connue ?"
+    }
+  ],
+  "echeance": {
+    "de": "1979",
+    "a": "2029",
+    "duree": "50 ans",
+    "titre": "2029 : cinquante ans.",
+    "chapeau": "Le temps de faire connaître le nouveau métier.",
+    "texte": "Delta Sertec a été fondée en 1979. Ses 50 ans tombent en 2029, trois ans après l'inauguration de Smart Massalia.\n\nCette date donne une échéance au travail de marque : une promesse arrêtée, des noms rangés sous une même signature, des preuves construites chantier après chantier.",
+    "portees_titre": "Ce que les 50 ans peuvent porter",
+    "portees": [
+      {
+        "titre": "Le récit d'un changement de métier",
+        "texte": "Des courants faibles aux données, raconté par l'équipe."
+      },
+      {
+        "titre": "Une marque de groupe",
+        "texte": "Les services et les lieux présentés sous une même signature."
+      },
+      {
+        "titre": "Des références nationales",
+        "texte": "Les projets d'hypervision montrés aux clients multisites."
+      }
+    ],
+    "jalons": [
+      {
+        "an": "1979",
+        "texte": "Fondation à Marseille"
+      },
+      {
+        "an": "2026",
+        "texte": "Smart Massalia"
+      },
+      {
+        "an": "2027",
+        "texte": "Plateforme de marque"
+      },
+      {
+        "an": "2029",
+        "texte": "50 ans"
+      }
+    ]
+  },
+  "ambition": {
+    "titre": "Notre ambition pour Delta Sertec",
+    "texte": "Que Delta Sertec soit identifiée, à Marseille et au-delà, comme la référence du bâtiment intelligent. Que ses nouveaux services renforcent une seule marque."
+  },
+  "proposition": {
+    "titre": "Notre proposition : une direction marketing externalisée",
+    "texte": "ARKT devient votre direction marketing, de la plateforme de marque aux 50 ans. Vous n'avez pas de directeur marketing à recruter.",
+    "inclus_titre": "Ce que cela comprend",
+    "inclus": [
+      "Un point de pilotage mensuel avec la direction",
+      "Les arbitrages et la validation des actions",
+      "La coordination de vos prestataires",
+      "La cohérence de l'ensemble, du site aux nouveaux services"
+    ],
+    "phases_titre": "Trois temps jusqu'en 2029",
+    "phases": [
+      {
+        "offre": "Clarifier",
+        "quand": "Début 2027",
+        "titre": "La plateforme de marque",
+        "actions": [
+          "Entretiens avec la direction, des clients, des partenaires",
+          "Positionnement : le bâtiment piloté par la donnée",
+          "Architecture : groupe, lieux, services",
+          "Récit des 47 ans"
+        ]
+      },
+      {
+        "offre": "Piloter",
+        "quand": "2027-2028",
+        "titre": "Le déploiement, mois après mois",
+        "actions": [
+          "Site et références par segment",
+          "Prise de parole des dirigeants",
+          "Lancement des nouveaux services",
+          "Marque employeur et campus"
+        ]
+      },
+      {
+        "offre": "Activer",
+        "quand": "2029",
+        "titre": "Les 50 ans",
+        "actions": [
+          "Événement à Smart Massalia",
+          "Presse régionale et professionnelle",
+          "Rendez-vous clients grands comptes",
+          "Bilan et suite"
+        ]
+      }
+    ]
+  },
+  "sources": "deltasertec.com (accueil, entreprise, actualités, clients), Le Journal des Entreprises, Made in Marseille, page LinkedIn. Relevé du 9 décembre 2026.",
+  "date": "2026-12-09",
+  "freins_titre": "Trois freins",
+  "projets": [
+    "palauma",
+    "meulerie",
+    "horsdoeuvre"
+  ]
+}
