@@ -1,0 +1,203 @@
+{
+  "slug": "csti-groupe-ii4ta",
+  "societe": "CSTI Groupe",
+  "site": "csti-groupe.com",
+  "contact": {
+    "prenom": "Mikaël",
+    "nom": "Fricheteau",
+    "fonction": "Directeur général"
+  },
+  "titre": "CSTI : quelle marque pour un groupe industriel né d'acquisitions ?",
+  "intro": "Mikaël, j'ai lu l'histoire de CSTI : une PME familiale fondée en 1986 à Peyrolles, devenue un groupe par acquisitions, d'Isographe en 2008 à SI2E en 2022.\n\nAvec l'équipe d'ARKT, nous avons regardé si la marque raconte ce groupe. Notre lecture repose sur ce qui est public : votre site, la presse, LinkedIn.\n\nMa conviction : CSTI a 40 ans cette année et un groupe à présenter. C'est le bon moment pour lui donner une marque.",
+  "projet": {
+    "titre": "Le projet annoncé",
+    "texte": "Ce que vous dites de CSTI, sur votre site et dans la presse.",
+    "ambition": "Grandir par croissance organique et externe sur des marchés à forte valeur ajoutée.",
+    "leviers": [
+      {
+        "titre": "Les acquisitions",
+        "texte": "Isographe en 2008, ID² en 2020, Coreti en 2021, SI2E en 2022."
+      },
+      {
+        "titre": "Les ateliers",
+        "texte": "Un atelier de 1 000 m² en 2019, puis un atelier d'usinage de 1 000 m² en 2023."
+      },
+      {
+        "titre": "Les secteurs",
+        "texte": "Nucléaire, énergies renouvelables, défense, laboratoires de recherche."
+      },
+      {
+        "titre": "Le recrutement",
+        "texte": "Ingénieurs calcul, chefs de projet, projeteurs, en continu."
+      }
+    ],
+    "constante": {
+      "titre": "Sans quitter son socle",
+      "texte": "Une PME familiale implantée à Peyrolles-en-Provence, qui maîtrise un projet de la conception à l'installation."
+    },
+    "source": "Sources : csti-groupe.com, relevé le 9 décembre 2026 ; Le Journal des Entreprises."
+  },
+  "lecture": {
+    "titre": "Notre lecture",
+    "these": "Vue de l'extérieur, CSTI est devenu un groupe en quinze ans. Sa marque en parle comme d'une seule entreprise, et ses sociétés n'apparaissent que dans une frise.",
+    "actifs_titre": "Ce sur quoi construire",
+    "actifs": [
+      {
+        "titre": "1986",
+        "texte": "40 ans cette année."
+      },
+      {
+        "titre": "Des clients exigeants",
+        "texte": "Le CEA, Framatome, Orano, Technicatome, EDF (Le Journal des Entreprises)."
+      },
+      {
+        "titre": "Une chaîne complète",
+        "texte": "Conception, fabrication, installation, formation."
+      },
+      {
+        "titre": "Des ateliers récents",
+        "texte": "Plus de 2 000 m² ouverts entre 2019 et 2023."
+      }
+    ]
+  },
+  "freins": [
+    {
+      "poste": "Architecture de marques",
+      "titre": "Un groupe dont les sociétés n'ont pas de page.",
+      "faits": [
+        "Coreti et SI2E n'apparaissent sur votre site que dans la frise historique.",
+        "ID² renvoie vers un site séparé, idcarre.com.",
+        "Votre page LinkedIn s'intitule CSTI Industrie."
+      ],
+      "freine": "Les offres globales et le recrutement. Un acheteur du nucléaire voit une entreprise. Un candidat ne sait pas quelle société il rejoint.",
+      "question": "Que signe le groupe, et que garde chaque société ?",
+      "capture": {
+        "src": "/audit-assets/csti-groupe-ii4ta/accueil.jpg",
+        "alt": "Page d'accueil de csti-groupe.com : CSTI Groupe, « accompagner les acteurs des secteurs nucléaire et industriel avec exigence et expertise », puis quatre visuels de secteurs.",
+        "legende": "csti-groupe.com, page d'accueil. Capture du 9 décembre 2026."
+      }
+    },
+    {
+      "poste": "Récit",
+      "titre": "40 ans, ou 38.",
+      "faits": [
+        "Votre page d'accueil annonce 40 ans de savoir-faire.",
+        "Votre page Expertises écrit « depuis 38 ans ».",
+        "Le site ne comporte aucune rubrique d'actualités."
+      ],
+      "freine": "La crédibilité face aux grands donneurs d'ordre. Un site qui ne se met pas à jour donne l'image d'une entreprise qui n'avance pas, l'inverse de votre histoire récente.",
+      "question": "Comment raconter les 40 ans de CSTI et ce qui se passe aujourd'hui ?"
+    },
+    {
+      "poste": "Marque employeur",
+      "titre": "Un groupe qui recrute, une page carrière seule.",
+      "faits": [
+        "Votre page Carrière annonce des recrutements d'ingénieurs calcul, de chefs de projet et de projeteurs.",
+        "La presse annonçait 220 salariés et un objectif de 300.",
+        "Un lien de votre site mène à une page introuvable."
+      ],
+      "freine": "Le recrutement d'ingénieurs. Les profils que vous cherchez comparent les employeurs du nucléaire. Les grands groupes leur montrent bien plus.",
+      "question": "Que doit voir un ingénieur calcul pour choisir CSTI ?"
+    }
+  ],
+  "echeance": {
+    "de": "1986",
+    "a": "2026",
+    "duree": "40 ans",
+    "titre": "2026 : quarante ans.",
+    "chapeau": "Et quatre ans d'acquisitions à raconter.",
+    "texte": "CSTI a été créée en 1986 à Peyrolles-en-Provence. Quarante ans plus tard, c'est un groupe de plusieurs sociétés, qui a ouvert plus de 2 000 m² d'ateliers en quatre ans.\n\nCet anniversaire donne une échéance au travail de marque : une architecture claire, un récit à jour, une marque employeur à la hauteur des recrutements.",
+    "portees_titre": "Ce que les 40 ans peuvent porter",
+    "portees": [
+      {
+        "titre": "Le récit du groupe",
+        "texte": "De la PME de 1986 au groupe d'aujourd'hui."
+      },
+      {
+        "titre": "La règle des marques",
+        "texte": "Ce que devient le nom d'une société qui rejoint CSTI."
+      },
+      {
+        "titre": "Les ingénieurs",
+        "texte": "Les projets et les équipes, montrés aux candidats."
+      }
+    ],
+    "jalons": [
+      {
+        "an": "1986",
+        "texte": "Création"
+      },
+      {
+        "an": "2008",
+        "texte": "CSTI Groupe"
+      },
+      {
+        "an": "2022",
+        "texte": "SI2E"
+      },
+      {
+        "an": "2026",
+        "texte": "40 ans"
+      }
+    ]
+  },
+  "ambition": {
+    "titre": "Notre ambition pour CSTI",
+    "texte": "Que CSTI soit reconnu par les grands donneurs d'ordre et par les ingénieurs comme le groupe industriel provençal de référence du nucléaire. Que chaque acquisition renforce ce nom."
+  },
+  "proposition": {
+    "titre": "Notre proposition : une direction marketing externalisée",
+    "texte": "ARKT devient votre direction marketing, de l'architecture de marques au recrutement. Vous n'avez pas de directeur marketing à recruter.",
+    "inclus_titre": "Ce que cela comprend",
+    "inclus": [
+      "Un point de pilotage mensuel avec la direction",
+      "Les arbitrages et la validation des actions",
+      "La coordination de vos prestataires",
+      "La cohérence de l'ensemble, du site aux réponses aux appels d'offres"
+    ],
+    "phases_titre": "Trois temps",
+    "phases": [
+      {
+        "offre": "Clarifier",
+        "quand": "Début 2027",
+        "titre": "La plateforme de marque du groupe",
+        "actions": [
+          "Entretiens avec la direction, des clients, des ingénieurs",
+          "Architecture : groupe et sociétés",
+          "Règle d'accueil des sociétés rachetées",
+          "Récit des 40 ans"
+        ]
+      },
+      {
+        "offre": "Piloter",
+        "quand": "2027",
+        "titre": "Le déploiement, mois après mois",
+        "actions": [
+          "Site du groupe et actualités",
+          "Page LinkedIn unique",
+          "Références par secteur",
+          "Marque employeur"
+        ]
+      },
+      {
+        "offre": "Activer",
+        "quand": "À chaque acquisition",
+        "titre": "L'intégration",
+        "actions": [
+          "Annonce aux clients et aux équipes",
+          "Presse professionnelle",
+          "Passage sous la marque du groupe",
+          "Bilan à six mois"
+        ]
+      }
+    ]
+  },
+  "sources": "csti-groupe.com (accueil, qui sommes-nous, expertises, carrière), page LinkedIn, Le Journal des Entreprises. Relevé du 9 décembre 2026.",
+  "date": "2026-12-09",
+  "freins_titre": "Trois freins",
+  "projets": [
+    "palauma",
+    "meulerie",
+    "horsdoeuvre"
+  ]
+}

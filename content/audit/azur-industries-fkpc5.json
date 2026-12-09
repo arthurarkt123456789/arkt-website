@@ -1,0 +1,162 @@
+{
+  "slug": "azur-industries-fkpc5",
+  "societe": "Azur Industries",
+  "site": "azurindustries.com",
+  "contact": {
+    "prenom": "Phillip",
+    "nom": "Grattarola",
+    "fonction": "Président de Groupazur"
+  },
+  "titre": "Azur Industries : quelle marque pour un groupe industriel familial ?",
+  "intro": "Phillip, j'ai lu l'histoire d'Azur Industries : fondée en 1982 avec Patrick, devenue un groupe de trois sociétés, Azur Industries, Promeca et Provence Découpe.\n\nAvec l'équipe d'ARKT, nous avons regardé si la marque présente ce groupe. Notre lecture repose sur ce qui est public : votre site, le registre, les comptes publiés.\n\nMa conviction : Groupazur existe dans les faits. Sa marque doit maintenant le dire aux clients et aux candidats.",
+  "projet": {
+    "titre": "Ce que nous lisons",
+    "texte": "Aucun projet n'est annoncé publiquement. Voici ce que montrent votre site et le registre.",
+    "ambition": "Être l'interlocuteur unique des industriels, de l'étude à la mise en service.",
+    "leviers": [
+      {
+        "titre": "Le groupe",
+        "texte": "Azur Industries, Promeca à Bédarrides, Provence Découpe à Fos-sur-Mer."
+      },
+      {
+        "titre": "Les métiers",
+        "texte": "Chaudronnerie, tuyauterie, charpente, usinage, turbomachines, bureau d'études."
+      },
+      {
+        "titre": "La disponibilité",
+        "texte": "Une intervention 24 heures sur 24 pour les arrêts d'unité."
+      },
+      {
+        "titre": "La transmission",
+        "texte": "Deux directrices générales aux côtés du président (registre)."
+      }
+    ],
+    "constante": {
+      "titre": "Sans quitter Fos",
+      "texte": "Une entreprise familiale installée dans la zone de La Feuillane depuis 1982, certifiée MASE depuis 1999."
+    },
+    "source": "Sources : azurindustries.com, relevé le 9 décembre 2026 ; registre du commerce ; API Recherche d'entreprises."
+  },
+  "lecture": {
+    "titre": "Notre lecture",
+    "these": "Vue de l'extérieur, Azur Industries sert les plus grands industriels du golfe de Fos. Sa marque raconte une entreprise et laisse le groupe en deux phrases.",
+    "actifs_titre": "Ce sur quoi construire",
+    "actifs": [
+      {
+        "titre": "1982",
+        "texte": "Plus de 40 ans au service de l'industrie."
+      },
+      {
+        "titre": "31,9 M€",
+        "texte": "Chiffre d'affaires 2025 (API Recherche d'entreprises)."
+      },
+      {
+        "titre": "Des clients exigeants",
+        "texte": "ArcelorMittal, Lavera Energie, Rhône Énergies dans vos actualités 2026."
+      },
+      {
+        "titre": "MASE depuis 1999",
+        "texte": "Une culture sécurité ancienne."
+      }
+    ]
+  },
+  "freins": [
+    {
+      "poste": "Architecture de marques",
+      "titre": "Un groupe en deux phrases.",
+      "faits": [
+        "Votre page Groupazur tient en deux phrases.",
+        "Promeca et Provence Découpe ont chacune leurs coordonnées sur votre page contact.",
+        "Le recrutement se fait au nom de Groupazur, le reste du site au nom d'Azur Industries."
+      ],
+      "freine": "L'offre globale. Un industriel qui cherche un interlocuteur unique doit comprendre ce que le groupe sait faire ensemble.",
+      "question": "Que signe le groupe, et que garde chaque société ?",
+      "capture": {
+        "src": "/audit-assets/azur-industries-fkpc5/accueil.jpg",
+        "alt": "Page d'accueil d'azurindustries.com : le logo Azur Industries sur une photo d'équipement industriel et l'accroche « À votre service depuis ».",
+        "legende": "azurindustries.com, page d'accueil. Capture du 9 décembre 2026."
+      }
+    },
+    {
+      "poste": "Récit",
+      "titre": "Les fondateurs nommés, la suite absente.",
+      "faits": [
+        "Votre site présente la création en 1982 par Philip et Patrick Grattarola.",
+        "Il ne dit rien de la direction actuelle.",
+        "Le registre compte deux directrices générales aux côtés du président."
+      ],
+      "freine": "La transmission. Les clients et les équipes ont besoin de savoir qui portera l'entreprise demain.",
+      "question": "Comment raconter la génération qui arrive ?"
+    },
+    {
+      "poste": "Marque employeur",
+      "titre": "Aucun réseau, un bouton pour candidater.",
+      "faits": [
+        "Votre site ne renvoie vers aucun réseau social.",
+        "Le recrutement tient en une ligne et un bouton en bas de la page contact.",
+        "Vos actualités montrent pourtant des chantiers pour ArcelorMittal ou Lavera Energie."
+      ],
+      "freine": "Le recrutement de chaudronniers, tuyauteurs et soudeurs. Ces profils comparent les employeurs de Fos. Vos chantiers sont votre meilleur argument, et ils restent sur votre site.",
+      "question": "Que doit voir un soudeur qualifié pour choisir Groupazur ?"
+    }
+  ],
+  "ambition": {
+    "titre": "Notre ambition pour Azur Industries",
+    "texte": "Que Groupazur soit identifié par les industriels de la région comme le partenaire familial capable de tout faire, de l'étude à la mise en service. Que les meilleurs techniciens aient envie de le rejoindre."
+  },
+  "proposition": {
+    "titre": "Notre proposition : une direction marketing externalisée",
+    "texte": "ARKT devient votre direction marketing, de la marque du groupe au recrutement. Vous n'avez pas de directeur marketing à recruter.",
+    "inclus_titre": "Ce que cela comprend",
+    "inclus": [
+      "Un point de pilotage mensuel avec la direction",
+      "Les arbitrages et la validation des actions",
+      "La coordination de vos prestataires",
+      "La cohérence de l'ensemble, du site aux réponses aux consultations"
+    ],
+    "phases_titre": "Trois temps",
+    "phases": [
+      {
+        "offre": "Clarifier",
+        "quand": "Début 2027",
+        "titre": "La plateforme de marque du groupe",
+        "actions": [
+          "Entretiens avec la famille, des clients, des équipes",
+          "Architecture : Groupazur et ses sociétés",
+          "Récit de la transmission",
+          "Promesse employeur"
+        ]
+      },
+      {
+        "offre": "Piloter",
+        "quand": "2027",
+        "titre": "Le déploiement, mois après mois",
+        "actions": [
+          "Site du groupe",
+          "Page LinkedIn et chantiers",
+          "Dossier de présentation",
+          "Recrutement"
+        ]
+      },
+      {
+        "offre": "Activer",
+        "quand": "2027-2028",
+        "titre": "Les chantiers comme preuves",
+        "actions": [
+          "Reportages sur les arrêts d'unité",
+          "Présence sur les salons industriels",
+          "Presse régionale",
+          "Bilan annuel"
+        ]
+      }
+    ]
+  },
+  "sources": "azurindustries.com (accueil, Groupazur, Azur Industries, certifications, actualités, contact), registre du commerce, API Recherche d'entreprises. Relevé du 9 décembre 2026.",
+  "date": "2026-12-09",
+  "freins_titre": "Trois freins",
+  "projets": [
+    "palauma",
+    "meulerie",
+    "horsdoeuvre"
+  ]
+}

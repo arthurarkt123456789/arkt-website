@@ -1,0 +1,162 @@
+{
+  "slug": "pro-bureau-amenagement-lmst7",
+  "societe": "PBA - Pro Bureau Aménagement",
+  "site": "pba-amenagement.com",
+  "contact": {
+    "prenom": "Jacques",
+    "nom": "Zivec",
+    "fonction": "Président"
+  },
+  "titre": "PBA : quelle marque au-delà du mobilier de bureau ?",
+  "intro": "Jacques, j'ai lu comment vous présentez PBA dans Le Journal des Entreprises : un showroom qui va bien au-delà du monde du bureau, du design & build à l'hôtellerie.\n\nAvec l'équipe d'ARKT, nous avons regardé si la marque porte cette ambition. Notre lecture repose sur ce qui est public : votre site, la presse, vos réseaux.\n\nMa conviction : PBA vend aujourd'hui un savoir-faire d'aménageur. Sa marque la présente encore d'abord comme le partenaire de Steelcase.",
+  "projet": {
+    "titre": "Le projet annoncé",
+    "texte": "Ce que vous dites de PBA, sur votre site et dans la presse.",
+    "ambition": "Concevoir et réaliser des espaces de travail et d'accueil complets.",
+    "leviers": [
+      {
+        "titre": "Design & Build",
+        "texte": "Un bureau d'études qui conçoit l'aménagement sur mesure."
+      },
+      {
+        "titre": "Les travaux",
+        "texte": "Travaux tous corps d'état et second œuvre."
+      },
+      {
+        "titre": "L'hôtellerie et la restauration",
+        "texte": "L'agencement sur mesure pour les hôtels et restaurants."
+      },
+      {
+        "titre": "La RSE",
+        "texte": "L'environnement de travail comme levier d'image et de recrutement pour vos clients."
+      }
+    ],
+    "constante": {
+      "titre": "Sans changer d'ancrage",
+      "texte": "Une PME indépendante créée en 1990 à Vitrolles, avec une agence à Avignon et 36 ans de partenariat avec Steelcase."
+    },
+    "source": "Sources : pba-amenagement.com, relevé le 9 décembre 2026 ; Le Journal des Entreprises."
+  },
+  "lecture": {
+    "titre": "Notre lecture",
+    "these": "Vue de l'extérieur, PBA est devenu un aménageur complet. Sa marque se définit d'abord par celle d'un autre, et porte deux noms.",
+    "actifs_titre": "Ce sur quoi construire",
+    "actifs": [
+      {
+        "titre": "1990",
+        "texte": "Plus de 35 ans d'aménagement d'espaces professionnels."
+      },
+      {
+        "titre": "620 m²",
+        "texte": "De showroom à Vitrolles, un second à Avignon."
+      },
+      {
+        "titre": "35 collaborateurs",
+        "texte": "Pour une ancienneté moyenne de 17 ans."
+      },
+      {
+        "titre": "Platinum Partner",
+        "texte": "La plus haute distinction de Steelcase, renouvelée en 2026."
+      }
+    ]
+  },
+  "freins": [
+    {
+      "poste": "Positionnement",
+      "titre": "Un aménageur complet qui se présente par la marque d'un autre.",
+      "faits": [
+        "La première phrase de votre page d'accueil lie votre histoire à celle de Steelcase.",
+        "Le logo Steelcase « 2026 Platinum Partner » figure en haut de votre page d'accueil.",
+        "Vos expertises vont du bureau d'études aux travaux et à l'hôtellerie."
+      ],
+      "freine": "La vente des projets complets. Un dirigeant qui cherche un aménageur clé en main lit d'abord un revendeur de mobilier.",
+      "question": "Revendeur premium ou aménageur des lieux de travail : que doit promettre PBA ?",
+      "capture": {
+        "src": "/audit-assets/pro-bureau-amenagement-lmst7/accueil.jpg",
+        "alt": "Page d'accueil de pba-amenagement.com : le logo pba, le menu, le badge Steelcase 2026 Platinum Partner et le texte de présentation.",
+        "legende": "pba-amenagement.com, page d'accueil. Capture du 9 décembre 2026."
+      }
+    },
+    {
+      "poste": "Identité",
+      "titre": "Deux noms, deux adresses.",
+      "faits": [
+        "Votre site parle tour à tour de PBA et de Pro Bureau Aménagement.",
+        "L'adresse probureauamenagement.com renvoie vers pba-amenagement.com.",
+        "Votre adresse de contact reste en probureauamenagement.com."
+      ],
+      "freine": "La mémorisation. Un client qui a rencontré PBA cherche Pro Bureau Aménagement, ou l'inverse. Chaque écart coûte une recommandation.",
+      "question": "Quel nom PBA veut-elle laisser dans la mémoire de ses clients ?"
+    },
+    {
+      "poste": "Récit",
+      "titre": "35 ans, ou 30.",
+      "faits": [
+        "Votre page d'accueil annonce plus de 35 ans d'accompagnement.",
+        "Votre page « Pourquoi nous faire confiance ? » écrit « depuis plus 30 ans ».",
+        "Votre fiche de présentation annonce plus de 10 M€ de chiffre d'affaires, la presse 12 M€."
+      ],
+      "freine": "La confiance des grands comptes. Les sièges que vous aménagez sont des projets lourds. Les chiffres doivent être les mêmes partout.",
+      "question": "Quels repères PBA veut-elle installer ?"
+    }
+  ],
+  "ambition": {
+    "titre": "Notre ambition pour PBA",
+    "texte": "Que PBA soit, entre Marseille, Aix et Avignon, le nom auquel un dirigeant pense pour concevoir son lieu de travail. Que Steelcase devienne une preuve de son exigence."
+  },
+  "proposition": {
+    "titre": "Notre proposition : une direction marketing externalisée",
+    "texte": "ARKT devient votre direction marketing, de la plateforme de marque à la prospection des grands projets. Vous n'avez pas de directeur marketing à recruter.",
+    "inclus_titre": "Ce que cela comprend",
+    "inclus": [
+      "Un point de pilotage mensuel avec la direction",
+      "Les arbitrages et la validation des actions",
+      "La coordination de vos prestataires",
+      "La cohérence de l'ensemble, des showrooms aux réponses aux consultations"
+    ],
+    "phases_titre": "Trois temps",
+    "phases": [
+      {
+        "offre": "Clarifier",
+        "quand": "Début 2027",
+        "titre": "La plateforme de marque",
+        "actions": [
+          "Entretiens avec la direction, des clients, des architectes",
+          "Positionnement : l'aménageur",
+          "Nom et signature",
+          "Place de Steelcase dans la marque"
+        ]
+      },
+      {
+        "offre": "Piloter",
+        "quand": "2027",
+        "titre": "Le déploiement, mois après mois",
+        "actions": [
+          "Site et réalisations",
+          "Prise de parole du président",
+          "Événements au showroom",
+          "Chiffres et repères harmonisés"
+        ]
+      },
+      {
+        "offre": "Activer",
+        "quand": "2027-2028",
+        "titre": "Les grands projets",
+        "actions": [
+          "Dossier de présentation pour les sièges sociaux",
+          "Relations avec les prescripteurs",
+          "Presse régionale",
+          "Bilan annuel"
+        ]
+      }
+    ]
+  },
+  "sources": "pba-amenagement.com (accueil, présentation, pourquoi nous faire confiance, actualités, réalisations), Le Journal des Entreprises. Relevé du 9 décembre 2026.",
+  "date": "2026-12-09",
+  "freins_titre": "Trois freins",
+  "projets": [
+    "palauma",
+    "meulerie",
+    "horsdoeuvre"
+  ]
+}

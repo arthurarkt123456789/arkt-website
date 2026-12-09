@@ -1,0 +1,203 @@
+{
+  "slug": "aerautec-7j6ip",
+  "societe": "Groupe Aerautec",
+  "site": "aerautec.fr",
+  "contact": {
+    "prenom": "Éric",
+    "nom": "Tixidor",
+    "fonction": "Fondateur et dirigeant"
+  },
+  "titre": "Aerautec : quelle marque pour devenir une ETI de l'air intérieur ?",
+  "intro": "Éric, j'ai lu votre ambition dans Le Journal des Entreprises : faire d'Aerautec une ETI, avec une première acquisition et une présence dans toute la France sauf la Bretagne et l'Est.\n\nAvec l'équipe d'ARKT, nous avons regardé si la marque suit cette accélération. Notre lecture repose sur ce qui est public : votre site, la presse, LinkedIn.\n\nMa conviction : l'entreprise a changé de taille depuis 2022. Sa vitrine montre encore celle de 2022.",
+  "projet": {
+    "titre": "Le projet annoncé",
+    "texte": "Ce que vous avez annoncé dans Le Journal des Entreprises.",
+    "ambition": "Devenir une ETI nationale du traitement et de la qualité de l'air intérieur.",
+    "leviers": [
+      {
+        "titre": "Les acquisitions",
+        "texte": "Une première acquisition qui apporte le nettoyage vapeur technique."
+      },
+      {
+        "titre": "Le territoire",
+        "texte": "La Bretagne et l'Est, à conquérir en 2026."
+      },
+      {
+        "titre": "Une offre globale",
+        "texte": "Installation aéraulique, entretien et maintenance, diagnostic et contrôle, monitoring."
+      },
+      {
+        "titre": "La qualité",
+        "texte": "Un système qualité qui suit les exigences de la norme ISO 17025."
+      }
+    ],
+    "constante": {
+      "titre": "Sans quitter Six-Fours",
+      "texte": "Un groupe fondé en 2016, dont le siège reste à Six-Fours-les-Plages."
+    },
+    "source": "Sources : Le Journal des Entreprises ; aerautec.fr, relevé le 9 décembre 2026."
+  },
+  "lecture": {
+    "titre": "Notre lecture",
+    "these": "Vue de l'extérieur, Aerautec s'est fait une place nationale en quatre ans. Sa marque montre encore une PME régionale, avec des chiffres de 2022 et une image de banque d'images.",
+    "actifs_titre": "Ce sur quoi construire",
+    "actifs": [
+      {
+        "titre": "2016",
+        "texte": "Dix ans cette année."
+      },
+      {
+        "titre": "Une offre complète",
+        "texte": "De l'installation au monitoring de la qualité de l'air."
+      },
+      {
+        "titre": "Des secteurs exigeants",
+        "texte": "Santé, pharmacie, aéronautique, agroalimentaire, recherche."
+      },
+      {
+        "titre": "ISO 17025",
+        "texte": "Une exigence de laboratoire appliquée au terrain."
+      }
+    ]
+  },
+  "freins": [
+    {
+      "poste": "Positionnement",
+      "titre": "Un spécialiste de l'air, illustré par une photo de rue.",
+      "faits": [
+        "Votre page d'accueil annonce « Le spécialiste du traitement de l'air ».",
+        "Elle l'illustre par la photo d'une jeune femme en bonnet qui regarde son téléphone.",
+        "Rien dans l'image ne montre un chantier, un laboratoire ou une installation."
+      ],
+      "freine": "Les marchés exigeants. Un responsable de salle propre en pharmacie ou à l'hôpital cherche un expert. L'image d'accueil ne lui en montre aucun.",
+      "question": "Qu'est-ce qu'un client doit voir en premier pour faire confiance à Aerautec ?",
+      "capture": {
+        "src": "/audit-assets/aerautec-7j6ip/accueil.jpg",
+        "alt": "Page d'accueil d'aerautec.fr : le logo aérautec, le menu, et l'accroche « Aerautec Groupe, le spécialiste du traitement de l'air » sur la photo d'une jeune femme en bonnet qui regarde son téléphone.",
+        "legende": "aerautec.fr, page d'accueil. Capture du 9 décembre 2026."
+      }
+    },
+    {
+      "poste": "Preuves",
+      "titre": "Des chiffres de 2022 pour une entreprise de 2026.",
+      "faits": [
+        "Votre page d'accueil affiche les interventions et le chiffre d'affaires de 2022.",
+        "Elle annonce 6 agences.",
+        "La presse décrit un groupe présent partout en France sauf en Bretagne et dans l'Est."
+      ],
+      "freine": "La croissance nationale. Un client multisite ou un cédant juge votre taille sur ce qu'il voit. Il voit l'entreprise d'il y a quatre ans.",
+      "question": "Quels chiffres Aerautec veut-elle montrer, et qui les tient à jour ?"
+    },
+    {
+      "poste": "Identité",
+      "titre": "Un nom, trois graphies.",
+      "faits": [
+        "Votre site écrit Aérautec, AERAUTEC et aerautec.",
+        "Votre page LinkedIn a pour adresse groupe-aerautecc, avec deux c.",
+        "Votre logo l'écrit en minuscules, sans majuscule ni accent sur le premier a."
+      ],
+      "freine": "La notoriété nationale. Un nom qui s'écrit de trois façons se retient mal et se cherche mal.",
+      "question": "Quelle identité pour le groupe et les sociétés qui le rejoignent ?"
+    }
+  ],
+  "echeance": {
+    "de": "2016",
+    "a": "2026",
+    "duree": "10 ans",
+    "titre": "2026 : dix ans.",
+    "chapeau": "L'année de la Bretagne et de l'Est.",
+    "texte": "Aerautec a été fondé en 2016 à Six-Fours. Dix ans plus tard, le groupe couvre presque toute la France et prépare ses dernières régions.\n\nCet anniversaire donne une échéance au travail de marque : une image qui montre le métier, des chiffres à jour, une identité qui accueille les sociétés rachetées.",
+    "portees_titre": "Ce que les dix ans peuvent porter",
+    "portees": [
+      {
+        "titre": "Le récit de la croissance",
+        "texte": "De Six-Fours à toute la France en quatre ans."
+      },
+      {
+        "titre": "Les preuves",
+        "texte": "Les installations et les contrôles, montrés secteur par secteur."
+      },
+      {
+        "titre": "La règle des marques",
+        "texte": "Ce que devient une société qui rejoint le groupe."
+      }
+    ],
+    "jalons": [
+      {
+        "an": "2016",
+        "texte": "Fondation"
+      },
+      {
+        "an": "2021",
+        "texte": "L'accélération"
+      },
+      {
+        "an": "Puis",
+        "texte": "Première acquisition"
+      },
+      {
+        "an": "2026",
+        "texte": "Dix ans"
+      }
+    ]
+  },
+  "ambition": {
+    "titre": "Notre ambition pour Aerautec",
+    "texte": "Qu'Aerautec soit identifié dans toute la France comme le spécialiste de l'air intérieur des environnements exigeants. Que chaque acquisition renforce une seule marque."
+  },
+  "proposition": {
+    "titre": "Notre proposition : une direction marketing externalisée",
+    "texte": "ARKT devient votre direction marketing, de la plateforme de marque à l'intégration des sociétés rachetées. Vous n'avez pas de directeur marketing à recruter.",
+    "inclus_titre": "Ce que cela comprend",
+    "inclus": [
+      "Un point de pilotage mensuel avec la direction",
+      "Les arbitrages et la validation des actions",
+      "La coordination de vos prestataires",
+      "La cohérence de l'ensemble, du site aux réponses aux appels d'offres"
+    ],
+    "phases_titre": "Trois temps",
+    "phases": [
+      {
+        "offre": "Clarifier",
+        "quand": "Début 2027",
+        "titre": "La plateforme de marque du groupe",
+        "actions": [
+          "Entretiens avec la direction, des clients, des techniciens",
+          "Positionnement : l'air des environnements exigeants",
+          "Identité et règle des marques",
+          "Récit des dix ans"
+        ]
+      },
+      {
+        "offre": "Piloter",
+        "quand": "2027",
+        "titre": "Le déploiement, mois après mois",
+        "actions": [
+          "Site, images de chantier, chiffres à jour",
+          "Page LinkedIn et prise de parole du dirigeant",
+          "Références par secteur",
+          "Marque employeur"
+        ]
+      },
+      {
+        "offre": "Activer",
+        "quand": "À chaque acquisition",
+        "titre": "L'intégration",
+        "actions": [
+          "Annonce aux clients et aux équipes",
+          "Presse professionnelle",
+          "Passage sous la marque du groupe",
+          "Bilan à six mois"
+        ]
+      }
+    ]
+  },
+  "sources": "aerautec.fr (accueil, groupe), page LinkedIn, Le Journal des Entreprises. Relevé du 9 décembre 2026.",
+  "date": "2026-12-09",
+  "freins_titre": "Trois freins",
+  "projets": [
+    "palauma",
+    "meulerie",
+    "horsdoeuvre"
+  ]
+}
