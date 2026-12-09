@@ -48,7 +48,8 @@ export async function findOrCreateCustomer({ ref, name, email, phone, address, p
 /** Crée une facture finalisée pour une réservation (vue agrégée pour une privatisation) et l'envoie par email. */
 export async function invoiceBooking(b, { customer, deadlineDays = 30, send = true, recipients }) {
   const today = new Date();
-  const deadline = new Date(today.getTime() + deadlineDays * 86400000);
+  const paidOnline = b.status === "paid" && b.paid_at; // déjà réglée par carte : facture acquittée, échéance au jour
+  const deadline = paidOnline ? today : new Date(today.getTime() + deadlineDays * 86400000);
   const iso = (d) => d.toISOString().slice(0, 10);
   const where = b.group ? `services ${b.group.label} privatisés (${b.group.bubbles} bulles)` : `service ${hhmm(b.service)}`;
   const label = (n, what, unit) => `${n} menu${n > 1 ? "s" : ""} Raclette Club ${what} × ${money(unit)} € TTC · ${fmtDate(b.date)}, ${where}`;
@@ -65,7 +66,7 @@ export async function invoiceBooking(b, { customer, deadlineDays = 30, send = tr
     customer_id: customer.id, date: iso(today), deadline: iso(deadline), draft: false,
     invoice_lines: lines, external_reference: `RC-${b.id.slice(0, 8).toUpperCase()}`, language: "fr_FR",
     pdf_invoice_subject: `La Meulerie Raclette Club · ${fmtDate(b.date)}`,
-    pdf_invoice_free_text: `Réservation ${b.id.slice(0, 8).toUpperCase()} · ${b.name}${b.notes ? ` · ${b.notes}` : ""}`,
+    pdf_invoice_free_text: `Réservation ${b.id.slice(0, 8).toUpperCase()} · ${b.name}${paidOnline ? ` · Facture acquittée : réglée par carte bancaire en ligne le ${new Date(b.paid_at).toLocaleDateString("fr-FR", { timeZone: "Europe/Paris" })}` : ""}`,
     ...(process.env.PENNYLANE_TEMPLATE_ID ? { customer_invoice_template_id: Number(process.env.PENNYLANE_TEMPLATE_ID) } : {}),
   };
   const inv = await pl("POST", "/customer_invoices", body);

@@ -280,7 +280,7 @@ export const handler = async (event) => {
         const rows = await sbSelect("rc_bookings", `id=eq.${encodeURIComponent(d.id)}&limit=1`);
         const b0 = rows[0];
         if (!b0) return json(404, { error: "Introuvable" });
-        if (b0.status !== "manual") return json(409, { error: "Seule une réservation manuelle se facture" });
+        if (b0.status !== "manual" && b0.status !== "paid") return json(409, { error: "Seule une réservation payée ou manuelle se facture" });
         if (b0.pennylane_invoice_id) return json(409, { error: `Déjà facturée (${b0.pennylane_invoice_number || b0.pennylane_invoice_id})` });
         const b = await groupView(b0);
         if (!b.amount_cents) return json(400, { error: "Montant à 0 : rien à facturer" });
