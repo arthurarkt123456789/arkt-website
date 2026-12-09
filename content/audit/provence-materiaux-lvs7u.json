@@ -1,0 +1,203 @@
+{
+  "slug": "provence-materiaux-lvs7u",
+  "societe": "Provence Matériaux",
+  "site": "provencemateriaux.com",
+  "contact": {
+    "prenom": "Margot",
+    "nom": "Agostini",
+    "fonction": "Directrice des opérations"
+  },
+  "titre": "Provence Matériaux : quelle marque pour la troisième génération ?",
+  "intro": "Margot, j'ai lu l'histoire de Provence Matériaux sur votre site. Elle se termine sur vous et sur Quentin : la rénovation des magasins et des salles d'exposition, puis l'agence de Sénas en 2024.\n\nAvec l'équipe d'ARKT, nous avons regardé si la marque accompagne ce nouveau chapitre. Notre lecture repose sur ce qui est public : votre site, vos actualités, le registre.\n\nMa conviction : votre maison aura 80 ans en 2028. C'est le bon rendez-vous pour donner à la troisième génération une marque à la hauteur des showrooms qu'elle rénove.",
+  "projet": {
+    "titre": "Le projet que raconte votre site",
+    "texte": "Ce que dit la partie « Notre histoire » de provencemateriaux.com.",
+    "ambition": "Faire entrer le groupe familial dans sa troisième génération.",
+    "leviers": [
+      {
+        "titre": "Des showrooms rénovés",
+        "texte": "Une campagne de rénovation des magasins et des salles d'exposition, dont le showroom carrelage des Taillades."
+      },
+      {
+        "titre": "Un nouveau métier",
+        "texte": "Une agence spécialisée en plâtrerie, plafond et isolation, ouverte à Sénas en 2024."
+      },
+      {
+        "titre": "Les énergies renouvelables",
+        "texte": "Provence Eco Energie en 2009, le rachat d'Elexpert en 2020, Provence Hydro Energie en 2023."
+      },
+      {
+        "titre": "Le service aux chantiers",
+        "texte": "Un bureau d'études, des commerciaux techniciens, une flotte de camions pour livrer les chantiers."
+      }
+    ],
+    "constante": {
+      "titre": "Sans quitter son socle",
+      "texte": "Une entreprise familiale et indépendante, fondée en 1948. Huit agences dans les Bouches-du-Rhône et le Vaucluse, pour les professionnels et les particuliers."
+    },
+    "source": "Source : provencemateriaux.com, partie « Notre histoire », relevée le 9 décembre 2026."
+  },
+  "lecture": {
+    "titre": "Notre lecture",
+    "these": "Vue de l'extérieur, Provence Matériaux a l'histoire d'une maison de 78 ans et la vitrine d'un magasin de bricolage. La troisième génération investit dans le conseil et l'exposition, et la marque parle encore de prix.",
+    "actifs_titre": "Ce sur quoi construire",
+    "actifs": [
+      {
+        "titre": "1948",
+        "texte": "Les établissements Bounoir, repris en 1958 par Aimée et Jean-Claude Agostini."
+      },
+      {
+        "titre": "8 agences",
+        "texte": "Des Alpilles au pays d'Aix, avec des salles d'exposition carrelage et menuiserie."
+      },
+      {
+        "titre": "31,3 M€",
+        "texte": "Chiffre d'affaires 2024 (API Recherche d'entreprises)."
+      },
+      {
+        "titre": "Un groupe",
+        "texte": "Négoce, agglos, bricolage, énergies renouvelables."
+      }
+    ]
+  },
+  "freins": [
+    {
+      "poste": "Positionnement",
+      "titre": "Des showrooms rénovés, un site qui promet le bricolage pas cher.",
+      "faits": [
+        "Le titre de votre site est « Magasin de bricolage pas cher à Cavaillon ».",
+        "Sa page d'accueil décrit un bureau d'études, des commerciaux techniciens et de vastes salles d'exposition.",
+        "Vos actualités annoncent le nouveau showroom carrelage des Taillades et un article du Journal des Alpilles sur vos showrooms."
+      ],
+      "capture": {
+        "src": "/audit-assets/provence-materiaux-lvs7u/accueil.jpg",
+        "alt": "Page d'accueil de provencemateriaux.com : le logo, le menu par familles de produits, et le bandeau « Construire et aménager ensemble depuis 1948 ».",
+        "legende": "provencemateriaux.com, page d'accueil. Capture du 9 décembre 2026."
+      },
+      "freine": "La rénovation des salles d'exposition. Un particulier qui prépare une salle de bains ou une cuisine choisit un lieu de conseil. Il trouve en premier une promesse de prix.",
+      "question": "Négoce de proximité au meilleur prix ou maison de conseil pour les projets d'aménagement : que doit promettre Provence Matériaux ?"
+    },
+    {
+      "poste": "Architecture de marques",
+      "titre": "Un groupe de plusieurs sociétés, une seule vitrine.",
+      "faits": [
+        "Votre histoire cite Provence Agglos, Provence Eco Energie, Elexpert, Provence Hydro Energie et deux magasins Mr Bricolage.",
+        "Le nom du groupe, Provence Corporation, n'apparaît qu'une fois sur la page d'accueil : dans une actualité sur la soirée annuelle de décembre 2023.",
+        "Le menu ne propose aucune page sur le groupe ni sur ses autres sociétés."
+      ],
+      "freine": "La diversification. Un artisan client de vos agences ne sait pas que le groupe pose du photovoltaïque. Un client d'Elexpert ne sait pas qu'il peut acheter ses matériaux chez vous.",
+      "question": "Que signe le groupe, et que garde chaque enseigne ?"
+    },
+    {
+      "poste": "Récit et marque employeur",
+      "titre": "La troisième génération tient en une phrase.",
+      "faits": [
+        "Margot et Quentin apparaissent dans la dernière phrase de votre histoire, sans leur fonction.",
+        "La page d'accueil annonce « plus de 70 ans d'expérience ». Depuis 1948, Provence Matériaux en compte 78.",
+        "Vos actualités ne sont pas datées. Le recrutement partage une entrée de menu avec le contact. Xerfi compte 120 salariés."
+      ],
+      "freine": "Le recrutement des équipes d'agence et de l'activité plâtrerie. Un candidat qui vous cherche en ligne ne voit ni les projets de la nouvelle génération, ni ce qu'elle attend de lui.",
+      "question": "Comment raconter la troisième génération aux clients et aux candidats ?"
+    }
+  ],
+  "echeance": {
+    "de": "1948",
+    "a": "2028",
+    "duree": "80 ans",
+    "titre": "2028 : quatre-vingts ans.",
+    "chapeau": "Et soixante-dix ans du nom Provence Matériaux.",
+    "texte": "Les établissements Bounoir ont été fondés en 1948. Aimée et Jean-Claude Agostini les ont repris en 1958 sous le nom de Provence Matériaux. En 2028, la maison aura 80 ans et son nom 70 ans.\n\nCette date donne une échéance au travail de marque : un positionnement arrêté en 2027, des showrooms et des agences qui le portent, un anniversaire pour le raconter.",
+    "portees_titre": "Ce que les 80 ans peuvent porter",
+    "portees": [
+      {
+        "titre": "Le récit des trois générations",
+        "texte": "De la reconstruction d'après-guerre aux showrooms d'aujourd'hui, raconté par la famille."
+      },
+      {
+        "titre": "La marque du groupe",
+        "texte": "Ce que chaque société apporte, présenté une fois, à tous vos clients."
+      },
+      {
+        "titre": "Un rendez-vous dans chaque agence",
+        "texte": "Un événement pour les artisans et les particuliers de chaque territoire."
+      }
+    ],
+    "jalons": [
+      {
+        "an": "1948",
+        "texte": "Établissements Bounoir"
+      },
+      {
+        "an": "1958",
+        "texte": "Provence Matériaux à Saint-Andiol"
+      },
+      {
+        "an": "2024",
+        "texte": "Agence de Sénas"
+      },
+      {
+        "an": "2028",
+        "texte": "80 ans"
+      }
+    ]
+  },
+  "ambition": {
+    "titre": "Notre ambition pour Provence Matériaux",
+    "texte": "Que Provence Matériaux soit, des Alpilles au pays d'Aix, la maison familiale où l'on va pour être conseillé sur un projet. Que ses 80 ans deviennent un argument pour ses clients, ses équipes et ses futurs salariés."
+  },
+  "proposition": {
+    "titre": "Notre proposition : une direction marketing externalisée",
+    "texte": "ARKT devient votre direction marketing, de la plateforme de marque aux 80 ans. Vous n'avez pas de directeur marketing à recruter.",
+    "inclus_titre": "Ce que cela comprend",
+    "inclus": [
+      "Un point de pilotage mensuel avec la direction",
+      "Les arbitrages et la validation des actions",
+      "La coordination de vos prestataires",
+      "La cohérence de l'ensemble, du site aux salles d'exposition"
+    ],
+    "phases_titre": "Trois temps jusqu'en 2028",
+    "phases": [
+      {
+        "offre": "Clarifier",
+        "quand": "Début 2027",
+        "titre": "La plateforme de marque du groupe",
+        "actions": [
+          "Entretiens avec la famille, des artisans, des particuliers, vos équipes",
+          "Positionnement : du prix au conseil",
+          "Rôle de Provence Matériaux et des autres sociétés du groupe",
+          "Récit des trois générations"
+        ]
+      },
+      {
+        "offre": "Piloter",
+        "quand": "2027",
+        "titre": "Le déploiement, mois après mois",
+        "actions": [
+          "Site, signalétique des showrooms, réseaux sociaux",
+          "Animation commerciale des agences",
+          "Marque employeur et recrutement",
+          "Préparation des 80 ans"
+        ]
+      },
+      {
+        "offre": "Activer",
+        "quand": "2028",
+        "titre": "Les 80 ans",
+        "actions": [
+          "Lancement de l'année anniversaire",
+          "Rendez-vous artisans dans chaque agence",
+          "Presse régionale",
+          "Bilan et suite"
+        ]
+      }
+    ]
+  },
+  "sources": "provencemateriaux.com (page d'accueil et « Notre histoire »), API Recherche d'entreprises (comptes 2024), Xerfi (effectif). Relevé du 9 décembre 2026.",
+  "projets": [
+    "meulerie",
+    "palauma",
+    "horsdoeuvre"
+  ],
+  "date": "2026-12-09",
+  "freins_titre": "Trois freins"
+}
