@@ -31,10 +31,10 @@ Une information manquante et bloquante fait l'objet d'une seule question courte.
 10. `equipe` : noms exacts de `ARKT.team`. Par défaut `["Arthur Barret"]`.
 11. Rédiger `accroche`, `contexte`, `enjeux`, puis `description` et `livrables` de chaque lot.
 12. Slug : nom de la société en kebab-case sans accents + `-` + 5 caractères aléatoires [a-z0-9]. Fichier : `content/devis/{slug}.json`. Le champ `slug` reprend le nom du fichier.
-13. Numéro : `D-{année}-{n}`, n = plus grand numéro existant dans `content/devis/` + 1, sur 3 chiffres.
+13. Numéro : jamais. Les propositions commerciales ne sont pas numérotées. `numero` reste vide ("").
 14. `date` : aujourd'hui. `validite_jours` : 30.
 15. Afficher à Arthur : lots, options, prix, total HT, total TTC. Attendre sa validation.
-16. Après validation : `npm run build`, vérifier `dist/devis/{slug}/index.html`, commit `devis: {société} {numéro}`, push sur `master`.
+16. Après validation : `npm run build`, vérifier `dist/devis/{slug}/index.html`, commit `devis: {société}`, push sur `master`.
 17. Donner l'URL : `https://arkt-conseil.com/devis/{slug}/`.
 
 ## Projets disponibles (`projets_refs`)
