@@ -354,7 +354,7 @@ html.js .dv-reveal.in { opacity: 1; transform: none; }
 /* =================== REMISE =================== */
 .dv-strike { color: var(--on-dark-dim); text-decoration-thickness: 2px; margin-right: 10px; font-weight: 400; }
 .dv-h2 .dv-strike { color: inherit; font-size: .55em; opacity: .4; display: block; }
-.dv-remise-banner { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: -12px 0 32px; padding: 12px 18px 12px 12px; border-radius: 999px; background: rgba(242,83,63,0.14); border: 1px solid rgba(242,83,63,0.5); }
+.dv-remise-banner { display: flex; width: fit-content; max-width: 100%; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: -12px 0 32px; padding: 12px 18px 12px 12px; border-radius: 999px; background: rgba(242,83,63,0.14); border: 1px solid rgba(242,83,63,0.5); }
 .dv-remise-tag { background: var(--accent); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; }
 .dv-remise-val { font-size: 20px; font-weight: 700; color: var(--accent); }
 .dv-remise-txt { font-size: 14px; color: var(--on-dark-dim); }
