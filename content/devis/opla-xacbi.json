@@ -32,9 +32,9 @@
   ],
   "lots": [
     {
-      "titre": "Positionnement et naming",
+      "titre": "Positionnement, stratégie de lancement et naming",
       "tarif_id": "naming",
-      "description": "On part de votre brief et de vos recettes. On en tire un positionnement court, puis un nom que l'on vérifie avant de vous le proposer.",
+      "description": "On part de votre brief et de vos recettes. On en tire un positionnement court et un plan de lancement jusqu'à l'ouverture. Puis un nom que l'on vérifie avant de vous le proposer.",
       "quantite": 1,
       "unite": "forfait",
       "prix_unitaire": 850,
@@ -43,6 +43,13 @@
           "titre": "Atelier de cadrage",
           "livrables": [
             "Fiche positionnement : promesse, cibles, ton"
+          ]
+        },
+        {
+          "titre": "Stratégie de lancement",
+          "livrables": [
+            "Plan de lancement jusqu'à l'ouverture de mai",
+            "Priorités par canal : point de vente, événements, réseaux sociaux"
           ]
         },
         {
@@ -139,7 +146,7 @@
   },
   "planning": [
     {
-      "etape": "Positionnement et naming",
+      "etape": "Positionnement, lancement et naming",
       "duree": "2 semaines"
     },
     {
