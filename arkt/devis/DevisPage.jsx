@@ -126,6 +126,8 @@ export default function DevisPage({ devis }) {
   useEffect(() => { setExpired(isExpired(d)); }, [d]);
 
   const totals = useMemo(() => computeTotals(d, selected), [d, selected]);
+  const base = computeTotals(d, []);
+  const remiseLabel = d.remise?.label || "Remise";
   const projets = (d.projets_refs || []).map(getProjectForDetail).filter(Boolean).slice(0, 3);
   const equipeProjet = ARKT.team.filter((m) => (d.equipe || []).includes(m.name));
   const equipeArkt = ARKT.team;
@@ -182,11 +184,18 @@ export default function DevisPage({ devis }) {
               )}
               <div><dt>Émise le</dt><dd>{fmtDate(d.date)}</dd></div>
               <div><dt>Valable jusqu'au</dt><dd>{fmtDate(exp)}</dd></div>
-              <div><dt>Investissement</dt><dd>{eur(computeTotals(d, []).ht)} HT</dd></div>
+              <div><dt>Investissement</dt><dd>{base.remise > 0 && <s className="dv-strike">{eur(base.brut)}</s>}{eur(base.ht)} HT</dd></div>
               {d.version_precedente && (
                 <div><dt>Révision</dt><dd>V2 · <a href={d.version_precedente} className="dv-hero-v-link">Voir la V1</a></dd></div>
               )}
             </dl>
+            {base.remise > 0 && (
+              <div className="dv-remise-banner">
+                <span className="dv-remise-tag">{remiseLabel}</span>
+                <span className="dv-remise-val">− {eur(base.remise)} HT</span>
+                <span className="dv-remise-txt">déjà déduite du prix affiché</span>
+              </div>
+            )}
             <a href="#proposition" className="dv-btn dv-btn-light">Voir la proposition</a>
           </div>
         </section>
@@ -363,6 +372,14 @@ export default function DevisPage({ devis }) {
                 </article>
               ))}
             </div>
+
+            {base.remise > 0 && (
+              <div className="dv-remise-recap dv-reveal">
+                <div><span>Total des lots</span><s>{eur(base.brut)} HT</s></div>
+                <div className="dv-remise-recap-r"><span>{remiseLabel}</span><strong>− {eur(base.remise)} HT</strong></div>
+                <div className="dv-remise-recap-t"><span>Votre prix</span><strong>{eur(base.ht)} HT</strong></div>
+              </div>
+            )}
 
             {/* Aperçu maquette site */}
             {d.site_preview && (
@@ -594,7 +611,13 @@ export default function DevisPage({ devis }) {
           <div className="dv-wrap dv-split dv-split-top">
             <div className="dv-reveal">
               <Eyebrow>Investissement</Eyebrow>
-              <h2 className="dv-display dv-h2">{eur(totals.ht)} HT</h2>
+              <h2 className="dv-display dv-h2">{totals.remise > 0 && <s className="dv-strike">{eur(totals.brut)}</s>}{eur(totals.ht)} HT</h2>
+              {totals.remise > 0 && (
+                <div className="dv-remise-banner dv-remise-banner-light">
+                  <span className="dv-remise-tag">{remiseLabel}</span>
+                  <span className="dv-remise-val">− {eur(totals.remise)} HT</span>
+                </div>
+              )}
               <table className="dv-totals">
                 <tbody>
                   {(d.lots || []).map((l, i) => (
@@ -604,7 +627,7 @@ export default function DevisPage({ devis }) {
                     </tr>
                   ))}
                   {totals.opts > 0 && <tr><th>Options retenues</th><td>{eur(totals.opts)}</td></tr>}
-                  {totals.remise > 0 && <tr><th>{d.remise?.label || "Remise"}</th><td>− {eur(totals.remise)}</td></tr>}
+                  {totals.remise > 0 && <tr className="dv-tot-remise"><th>{d.remise?.label || "Remise"}</th><td>− {eur(totals.remise)}</td></tr>}
                   <tr className="dv-tot-ht"><th>Total Phase 1 HT</th><td>{eur(totals.ht)}</td></tr>
                   <tr><th>TVA {Math.round(totals.taux * 100)} %</th><td>{eur(totals.tva)}</td></tr>
                   <tr className="dv-tot-ttc"><th>Total TTC</th><td>{eur(totals.ttc)}</td></tr>

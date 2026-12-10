@@ -350,3 +350,20 @@ html.js .dv-reveal.in { opacity: 1; transform: none; }
   .dv-foot { padding: 48px 0 36px; }
   .dv-plan-outer { padding: 0 32px; }
 }
+
+/* =================== REMISE =================== */
+.dv-strike { color: var(--on-dark-dim); text-decoration-thickness: 2px; margin-right: 10px; font-weight: 400; }
+.dv-h2 .dv-strike { color: inherit; font-size: .55em; opacity: .4; display: block; }
+.dv-remise-banner { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: -12px 0 32px; padding: 12px 18px 12px 12px; border-radius: 999px; background: rgba(242,83,63,0.14); border: 1px solid rgba(242,83,63,0.5); }
+.dv-remise-tag { background: var(--accent); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; }
+.dv-remise-val { font-size: 20px; font-weight: 700; color: var(--accent); }
+.dv-remise-txt { font-size: 14px; color: var(--on-dark-dim); }
+.dv-remise-banner-light { margin: 4px 0 24px; }
+.dv-remise-recap { margin-top: 28px; border-radius: 18px; border: 1px solid rgba(242,83,63,0.5); background: rgba(242,83,63,0.10); padding: 8px 24px; }
+.dv-remise-recap div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line-dark); }
+.dv-remise-recap div:last-child { border-bottom: 0; }
+.dv-remise-recap s { color: var(--on-dark-dim); }
+.dv-remise-recap-r strong { color: var(--accent); font-size: 20px; }
+.dv-remise-recap-t strong { font-size: clamp(24px, 2.6vw, 32px); }
+@media (max-width: 720px) { .dv-remise-banner { border-radius: 18px; } }
+.dv-tot-remise th, .dv-tot-remise td { color: var(--accent) !important; font-weight: 600; }
