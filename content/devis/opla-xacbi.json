@@ -32,24 +32,18 @@
   ],
   "lots": [
     {
-      "titre": "Positionnement, stratégie de lancement et naming",
+      "titre": "Note de positionnement, naming et stratégie de lancement",
       "tarif_id": "naming",
-      "description": "On part de votre brief et de vos recettes. On en tire un positionnement court et un plan de lancement jusqu'à l'ouverture. Puis un nom que l'on vérifie avant de vous le proposer.",
+      "description": "On part de votre brief et de vos recettes. On en tire une note de positionnement, puis un nom que l'on vérifie avant de vous le proposer. On termine par le plan de lancement jusqu'à l'ouverture.",
       "quantite": 1,
       "unite": "forfait",
       "prix_unitaire": 850,
       "etapes": [
         {
-          "titre": "Atelier de cadrage",
+          "titre": "Note de positionnement",
           "livrables": [
-            "Fiche positionnement : promesse, cibles, ton"
-          ]
-        },
-        {
-          "titre": "Stratégie de lancement",
-          "livrables": [
-            "Plan de lancement jusqu'à l'ouverture de mai",
-            "Priorités par canal : point de vente, événements, réseaux sociaux"
+            "Atelier de cadrage",
+            "Note de positionnement : promesse, cibles, ton"
           ]
         },
         {
@@ -65,6 +59,13 @@
           "livrables": [
             "Antériorité INPI de premier niveau",
             "Disponibilité du compte Instagram et du nom de domaine"
+          ]
+        },
+        {
+          "titre": "Stratégie de lancement",
+          "livrables": [
+            "Plan de lancement jusqu'à l'ouverture de mai",
+            "Priorités par canal : point de vente, événements, réseaux sociaux"
           ]
         }
       ]
@@ -146,7 +147,7 @@
   },
   "planning": [
     {
-      "etape": "Positionnement, lancement et naming",
+      "etape": "Positionnement, naming et lancement",
       "duree": "2 semaines"
     },
     {
