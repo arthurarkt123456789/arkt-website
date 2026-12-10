@@ -1,0 +1,117 @@
+{
+  "slug": "opla-xacbi",
+  "numero": "D-2026-003",
+  "date": "2026-12-10",
+  "validite_jours": 30,
+  "client": {
+    "societe": "OPLA",
+    "secteur": "Street food, panisses à emporter, Le Panier",
+    "contact": "",
+    "fonction": "Fondateur",
+    "email": ""
+  },
+  "accroche": "Ouvrir votre comptoir à panisses avec un nom, une identité et un cornet prêts à vendre dès mai.",
+  "contexte": "La panisse marseillaise servie en cornet, avec recettes twistées et sauces maison. Un point de vente à emporter au cœur du Panier, entre la Vieille Charité et la rue Marie-Georges. Puis des événements éphémères, de l'événementiel privé et, à plus long terme, hors de Marseille. Une communication en français et en anglais. Les recettes sont prêtes. Le nom actuel, Oh Isse Panisse, est à revoir.",
+  "enjeux": [
+    "Un nom qui porte l'esprit marseillais et se comprend à l'international",
+    "Un logo reconnaissable de loin et lisible en petit, du cornet à l'enseigne",
+    "Une identité qui tient d'une ruelle du Panier à une soirée corporate",
+    "Un packaging simple et marquant, maîtrisé en coût de fabrication",
+    "Être prêt pour une ouverture à l'horizon mai"
+  ],
+  "lots": [
+    {
+      "titre": "Positionnement et naming",
+      "tarif_id": "naming",
+      "description": "Atelier de cadrage à partir de votre brief. Positionnement en une page, recherche de nom et signature. Vérification d'antériorité de premier niveau sur le nom retenu.",
+      "livrables": [
+        "Fiche positionnement (promesse, cibles, ton)",
+        "3 pistes de noms argumentées, testées en français et en anglais",
+        "Nom retenu et signature",
+        "Recherche d'antériorité INPI de premier niveau"
+      ],
+      "quantite": 1,
+      "unite": "forfait",
+      "prix_unitaire": 850
+    },
+    {
+      "titre": "Identité visuelle et packaging",
+      "tarif_id": "logo-charte",
+      "description": "Logo, charte graphique et déclinaisons sur le cornet, le point de vente du Panier et les supports mobiles. La piste de la panisse soleil sert de point de départ.",
+      "livrables": [
+        "Logo en 3 versions : principale, horizontale, symbole seul",
+        "Badge rond",
+        "Charte graphique (couleurs, typographies, règles d'usage)",
+        "Cornet avec porte-sauce et sticker de fermeture",
+        "Enseigne et menu bilingue",
+        "Habillage du chariot ou kiosque mobile",
+        "3 gabarits réseaux sociaux",
+        "Fichiers prêts pour l'imprimeur"
+      ],
+      "quantite": 1,
+      "unite": "forfait",
+      "prix_unitaire": 2500
+    }
+  ],
+  "options": [
+    {
+      "titre": "Shooting photo professionnel",
+      "tarif_id": "shooting-photo",
+      "description": "Une demi-journée sur le stand avant l'ouverture, 25 photos retouchées pour le lancement.",
+      "quantite": 1,
+      "unite": "forfait",
+      "prix_unitaire": 800
+    },
+    {
+      "titre": "Suivi communication",
+      "tarif_id": "suivi-leger",
+      "description": "Conseil et suivi éditorial sur les deux premiers mois d'ouverture.",
+      "quantite": 2,
+      "unite": "mois",
+      "prix_unitaire": 900
+    }
+  ],
+  "refacturations": [
+    {
+      "label": "Dépôt de marque INPI (si engagé)",
+      "estimation": null
+    },
+    {
+      "label": "Impression du packaging et de la signalétique",
+      "estimation": null
+    }
+  ],
+  "remise": {
+    "label": "Remise lancement",
+    "type": "absolu",
+    "valeur": 1150
+  },
+  "planning": [
+    {
+      "etape": "Positionnement et naming",
+      "duree": "2 semaines"
+    },
+    {
+      "etape": "Identité visuelle et packaging",
+      "duree": "4 semaines"
+    },
+    {
+      "etape": "Fichiers imprimeur",
+      "duree": "1 semaine"
+    }
+  ],
+  "conditions": {
+    "paiement": "50 % à la commande, 50 % à la livraison.",
+    "hors_brief": "Toute demande hors du périmètre décrit fait l'objet d'un avenant chiffré."
+  },
+  "projets_refs": [
+    "ciaomisu",
+    "ve",
+    "meulerie"
+  ],
+  "equipe": [
+    "Arthur Barret"
+  ],
+  "pdf_url": null,
+  "tva": 0.2
+}
