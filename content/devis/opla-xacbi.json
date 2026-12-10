@@ -10,54 +10,105 @@
     "fonction": "Fondateur",
     "email": ""
   },
-  "accroche": "Ouvrir votre comptoir à panisses avec un nom, une identité et un cornet prêts à vendre dès mai.",
-  "contexte": "La panisse marseillaise servie en cornet, avec recettes twistées et sauces maison. Un point de vente à emporter au cœur du Panier, entre la Vieille Charité et la rue Marie-Georges. Puis des événements éphémères, de l'événementiel privé et, à plus long terme, hors de Marseille. Une communication en français et en anglais. Les recettes sont prêtes. Le nom actuel, Oh Isse Panisse, est à revoir.",
+  "accroche": "Faire de la panisse le souvenir que l'on emporte du Panier.",
+  "contexte": "Une panisse en cornet, avec des recettes twistées et des sauces maison. Elle s'achète en arrivant au Panier et se mange en visitant. D'abord un point de vente entre la Vieille Charité et la rue Marie-Georges. Puis les boulodromes, les fêtes de quartier, les afterworks d'entreprise et, un jour, hors de Marseille. Les recettes sont prêtes. Il reste à leur donner un nom et une allure.",
   "enjeux": [
-    "Un nom qui porte l'esprit marseillais et se comprend à l'international",
-    "Un logo reconnaissable de loin et lisible en petit, du cornet à l'enseigne",
-    "Une identité qui tient d'une ruelle du Panier à une soirée corporate",
-    "Un packaging simple et marquant, maîtrisé en coût de fabrication",
-    "Être prêt pour une ouverture à l'horizon mai"
+    {
+      "titre": "Le salé manque au Panier",
+      "texte": "Dans les ruelles du Panier, l'offre à emporter est surtout sucrée. Pour manger des panisses, il faut s'attabler. Vous arrivez avec un cornet qui se tient d'une main, sauce comprise. La marque doit rendre cette promesse lisible en deux secondes, pour quelqu'un qui passe sans s'arrêter."
+    },
+    {
+      "titre": "Un nom pour le touriste et pour le Marseillais",
+      "texte": "Vos clients sont des visiteurs et des Marseillais. Le nom doit se prononcer sans effort en anglais. Il garde l'accent sans tomber dans la caricature. Il doit aussi pouvoir se déposer."
+    },
+    {
+      "titre": "Le cornet est votre premier média",
+      "texte": "Chaque cornet part se balader dans le quartier et sur Instagram. Il doit être photogénique et rester simple à produire. Un emballage entièrement personnalisé coûte cher à fabriquer. Nous concevons un système qui marque fort sur un support standard."
+    },
+    {
+      "titre": "De la ruelle à la soirée corporate",
+      "texte": "Point de vente, chariot, boulodrome, afterwork, puis d'autres villes. La même identité doit vendre partout. Chaque support part avec ses déclinaisons prêtes."
+    }
   ],
   "lots": [
     {
       "titre": "Positionnement et naming",
       "tarif_id": "naming",
-      "description": "Atelier de cadrage à partir de votre brief. Positionnement en une page, recherche de nom et signature. Vérification d'antériorité de premier niveau sur le nom retenu.",
-      "livrables": [
-        "Fiche positionnement (promesse, cibles, ton)",
-        "3 pistes de noms argumentées, testées en français et en anglais",
-        "Nom retenu et signature",
-        "Recherche d'antériorité INPI de premier niveau"
-      ],
+      "description": "On part de votre brief et de vos recettes. On en tire un positionnement court, puis un nom que l'on vérifie avant de vous le proposer.",
       "quantite": 1,
       "unite": "forfait",
-      "prix_unitaire": 850
+      "prix_unitaire": 850,
+      "etapes": [
+        {
+          "titre": "Atelier de cadrage",
+          "livrables": [
+            "Fiche positionnement : promesse, cibles, ton"
+          ]
+        },
+        {
+          "titre": "Recherche de nom",
+          "livrables": [
+            "3 pistes argumentées",
+            "Test de sens et de prononciation en anglais",
+            "Signature"
+          ]
+        },
+        {
+          "titre": "Vérifications",
+          "livrables": [
+            "Antériorité INPI de premier niveau",
+            "Disponibilité du compte Instagram et du nom de domaine"
+          ]
+        }
+      ]
     },
     {
       "titre": "Identité visuelle et packaging",
       "tarif_id": "logo-charte",
-      "description": "Logo, charte graphique et déclinaisons sur le cornet, le point de vente du Panier et les supports mobiles. La piste de la panisse soleil sert de point de départ.",
-      "livrables": [
-        "Logo en 3 versions : principale, horizontale, symbole seul",
-        "Badge rond",
-        "Charte graphique (couleurs, typographies, règles d'usage)",
-        "Cornet avec porte-sauce et sticker de fermeture",
-        "Enseigne et menu bilingue",
-        "Habillage du chariot ou kiosque mobile",
-        "3 gabarits réseaux sociaux",
-        "Fichiers prêts pour l'imprimeur"
-      ],
+      "description": "La panisse soleil de votre brief sert de point de départ. On la pousse jusqu'à une identité qui se reconnaît de loin, se lit en petit et tient sur un cornet comme sur une enseigne.",
       "quantite": 1,
       "unite": "forfait",
-      "prix_unitaire": 2500
+      "prix_unitaire": 2500,
+      "etapes": [
+        {
+          "titre": "Identité",
+          "livrables": [
+            "Logo en 3 versions : principale, horizontale, symbole seul",
+            "Badge rond",
+            "Charte graphique : couleurs, typographies, règles d'usage"
+          ]
+        },
+        {
+          "titre": "Packaging",
+          "livrables": [
+            "Cornet avec porte-sauce",
+            "Sticker de fermeture",
+            "Choix des supports selon leur coût unitaire"
+          ]
+        },
+        {
+          "titre": "Points de vente",
+          "livrables": [
+            "Enseigne",
+            "Menu bilingue",
+            "Habillage du chariot ou kiosque mobile",
+            "3 gabarits réseaux sociaux"
+          ]
+        },
+        {
+          "titre": "Fabrication",
+          "livrables": [
+            "Fichiers prêts pour l'imprimeur"
+          ]
+        }
+      ]
     }
   ],
   "options": [
     {
       "titre": "Shooting photo professionnel",
       "tarif_id": "shooting-photo",
-      "description": "Une demi-journée sur le stand avant l'ouverture, 25 photos retouchées pour le lancement.",
+      "description": "Une demi-journée sur le stand avant l'ouverture : cornets, sauces, ruelles. 25 photos retouchées pour le lancement.",
       "quantite": 1,
       "unite": "forfait",
       "prix_unitaire": 800
@@ -113,5 +164,38 @@
     "Arthur Barret"
   ],
   "pdf_url": null,
-  "tva": 0.2
+  "tva": 0.2,
+  "meta_ads": {
+    "section_titre": "Une marque qui fait vendre",
+    "section_lead": "Une identité se juge aussi en caisse. Ces trois leviers sont intégrés au travail de marque, dans le prix.",
+    "axes": [
+      {
+        "titre": "Vendre au passage",
+        "detail": "Un menu lisible en cinq secondes, en français et en anglais. Le format et le prix visibles de loin. Une enseigne repérable depuis la Vieille Charité."
+      },
+      {
+        "titre": "Augmenter le panier",
+        "detail": "La Box Mix, les sauces en supplément et les boissons locales mises en avant sur le menu et au comptoir."
+      },
+      {
+        "titre": "Ouvrir l'événementiel",
+        "detail": "Des visuels du chariot et du stand prêts à montrer aux entreprises et aux organisateurs d'événements."
+      }
+    ]
+  },
+  "faq": [
+    {
+      "q": "Pourquoi passer par une agence pour un comptoir ?",
+      "reponse": "Nous construisons la marque à partir de votre modèle : vente de passage, événementiel, corporate. Le nom est vérifié avant d'être adopté. Le packaging est pensé avec son coût de fabrication. Le menu est conçu pour vendre. ARKT a travaillé sur La Meulerie et CiaoMisu!, deux marques food marseillaises."
+    },
+    {
+      "q": "Le packaging va-t-il coûter cher à fabriquer ?",
+      "reponse": "Nous partons d'emballages standards, personnalisés par un sticker ou un tampon. Le coût unitaire est vu avec vous avant le choix final. L'impression est refacturée au réel, sans marge."
+    },
+    {
+      "q": "Peut-on garder Oh Isse Panisse ?",
+      "reponse": "Le nom actuel est étudié au même titre que les nouvelles pistes. S'il passe les vérifications et tient en anglais, il reste candidat."
+    }
+  ],
+  "planning_note": "Décision attendue fin décembre. Démarrage en janvier, livraison fin février. Il reste deux mois avant l'ouverture de mai pour imprimer et installer."
 }

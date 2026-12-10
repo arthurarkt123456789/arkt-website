@@ -26,7 +26,10 @@ const GATE_SCRIPT = `<script>
   g.innerHTML='<div style="text-align:center;color:#F3F1EA;width:90%;max-width:340px;">'
     +'<img src="/arkt/logo-arkt.png" style="height:28px;margin-bottom:48px;display:block;margin-left:auto;margin-right:auto;" alt="ARKT"/>'
     +'<p style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(243,241,234,.45);margin-bottom:22px;">Accès restreint</p>'
-    +'<input id="_gi" type="password" inputmode="numeric" placeholder="· · · ·" autocomplete="one-time-code" style="width:100%;padding:16px;border-radius:14px;border:1px solid rgba(243,241,234,.15);background:rgba(243,241,234,.06);color:#F3F1EA;font-size:22px;text-align:center;letter-spacing:.4em;outline:none;font-family:inherit;transition:border-color .2s;" />'
+    +'<form id="_gf" novalidate>'
+    +'<input id="_gi" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" enterkeyhint="go" placeholder="· · · ·" autocomplete="one-time-code" style="-webkit-appearance:none;appearance:none;width:100%;padding:16px;border-radius:14px;border:1px solid rgba(243,241,234,.15);background:rgba(243,241,234,.06);color:#F3F1EA;font-size:22px;text-align:center;letter-spacing:.4em;outline:none;font-family:inherit;transition:border-color .2s;" />'
+    +'<button type="submit" style="-webkit-appearance:none;appearance:none;width:100%;margin-top:12px;padding:15px;border-radius:14px;border:0;background:#F2533F;color:#15140F;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;">Entrer</button>'
+    +'</form>'
     +'<p id="_ge" style="color:#F2533F;font-size:13px;margin-top:14px;min-height:18px;"></p>'
     +'</div>';
   d.body.appendChild(g);
@@ -34,10 +37,11 @@ const GATE_SCRIPT = `<script>
   setTimeout(function(){inp.focus();},60);
   inp.addEventListener('focus',function(){inp.style.borderColor='rgba(243,241,234,.4)';});
   inp.addEventListener('blur',function(){inp.style.borderColor='rgba(243,241,234,.15)';});
-  inp.addEventListener('keydown',function(e){
-    if(e.key!=='Enter')return;
+  var form=d.getElementById('_gf');
+  function check(){
     if(inp.value.trim()==='2026'){
       sessionStorage.setItem(K,'ok');
+      inp.blur();
       g.style.transition='opacity .3s';
       g.style.opacity='0';
       setTimeout(function(){g.remove();d.documentElement.style.overflow='';},300);
@@ -47,6 +51,11 @@ const GATE_SCRIPT = `<script>
       inp.style.borderColor='#F2533F';
       setTimeout(function(){inp.style.borderColor='rgba(243,241,234,.15)';err.textContent='';},2000);
     }
+  }
+  form.addEventListener('submit',function(e){e.preventDefault();check();});
+  inp.addEventListener('input',function(){
+    inp.value=inp.value.replace(/[^0-9]/g,'').slice(0,4);
+    if(inp.value.length===4)check();
   });
 })();
 </script>`;

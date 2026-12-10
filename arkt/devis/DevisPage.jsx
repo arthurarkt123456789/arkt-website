@@ -460,6 +460,7 @@ export default function DevisPage({ devis }) {
                 ))}
               </div>
 
+              {d.meta_ads.ciblages?.length > 0 && (
               <div className="dv-ads-block dv-reveal">
                 <div className="dv-ads-block-label">{d.meta_ads.ciblages_label || "Ciblages"}</div>
                 <ul className="dv-ads-list">
@@ -468,7 +469,9 @@ export default function DevisPage({ devis }) {
                   ))}
                 </ul>
               </div>
+              )}
 
+              {d.meta_ads.storyboards?.length > 0 && (
               <div className="dv-ads-block dv-reveal">
                 <div className="dv-ads-block-label">{d.meta_ads.storyboards_label || "Storyboards type"}</div>
                 <div className="dv-ads-boards">
@@ -480,6 +483,7 @@ export default function DevisPage({ devis }) {
                   ))}
                 </div>
               </div>
+              )}
             </div>
           </section>
         )}
