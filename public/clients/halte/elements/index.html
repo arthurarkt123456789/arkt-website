@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../img/logo-mask.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halte · Éléments de marque</title>
+<style>
+@font-face{font-family:'Sora';font-weight:200;font-style:normal;font-display:swap;src:url("../fonts/sora-200.woff2") format("woff2");}
+@font-face{font-family:'Sora';font-weight:300;font-style:normal;font-display:swap;src:url("../fonts/sora-300.woff2") format("woff2");}
+@font-face{font-family:'Sora';font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/sora-400.woff2") format("woff2");}
+@font-face{font-family:'Sora';font-weight:500;font-style:normal;font-display:swap;src:url("../fonts/sora-500.woff2") format("woff2");}
+@font-face{font-family:'Sora';font-weight:600;font-style:normal;font-display:swap;src:url("../fonts/sora-600.woff2") format("woff2");}
+@font-face{font-family:'Playfair Display';font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/playfair-400.woff2") format("woff2");}
+@font-face{font-family:'Playfair Display';font-weight:500;font-style:normal;font-display:swap;src:url("../fonts/playfair-500.woff2") format("woff2");}
+@font-face{font-family:'Playfair Display';font-weight:400;font-style:italic;font-display:swap;src:url("../fonts/playfair-400-italic.woff2") format("woff2");}
+</style>
+<style>
+:root{
+  /* Charte Halte. Page mono-thème, lecture en colonne, une section par élément : schéma à gauche, fiche à droite. */
+  color-scheme:light;
+  --terracotta:#AE3D14; --orange:#DD7C3E; --jaune:#FFED9F; --olive:#9F9459; --bleu:#D2E5E8; --beige:#EDD6B0;
+  --ocre:#E3B178; --creme:#FDF9F3; --creme2:#F7EFE4; --noir:#1B1917; --gris:#6B645C;
+  --sans:'Sora',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --logo:url("../img/logo-mask.png");
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--creme);color:var(--noir);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.68;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:1000px;margin:0 auto;padding:0 40px;}
+p{margin:0 0 14px;}
+strong{font-weight:600;}
+a{color:var(--terracotta);}
+h2,h3{text-wrap:balance;}
+.logo{display:block;aspect-ratio:6/1;background:currentColor;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Couverture */
+.cover{background:linear-gradient(150deg,#8F2F0D 0%,var(--terracotta) 22%,var(--orange) 52%,var(--ocre) 76%,var(--beige) 100%);color:#fff;padding:56px 40px 52px;display:flex;flex-direction:column;gap:72px;}
+.cover-top{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;opacity:.88;}
+.cover-mid{display:flex;flex-direction:column;align-items:center;gap:24px;}
+.cover-mid .logo{width:min(70%,620px);color:var(--jaune);}
+.cover-base{font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:400;text-align:center;}
+.cover-bot h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,5vw,50px);line-height:1.1;margin:0 0 14px;}
+.cover-bot p{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:400;opacity:.88;}
+
+/* Sections */
+section{padding:72px 0 8px;}
+.label{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--terracotta);font-weight:600;margin-bottom:10px;}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.4vw,42px);line-height:1.12;margin:0 0 10px;}
+h3{font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--terracotta);margin:26px 0 8px;}
+.lead{font-size:18px;color:var(--gris);max-width:640px;margin-bottom:30px;}
+.hr{height:1px;background:rgba(27,25,23,.12);margin:60px 0 0;}
+ul{margin:0 0 14px;padding-left:20px;}
+li{margin-bottom:7px;}
+.note{font-size:13px;color:var(--gris);}
+
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 20px;}
+th{text-align:left;font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--terracotta);padding:10px 14px 10px 0;border-bottom:2px solid rgba(174,61,20,.3);vertical-align:bottom;}
+td{padding:12px 14px 12px 0;border-bottom:1px solid rgba(27,25,23,.1);vertical-align:top;}
+td:first-child{font-weight:500;}
+td.n{font-family:var(--serif);font-size:22px;color:var(--ocre);line-height:1;padding-right:18px;width:1%;}
+.tbl{overflow-x:auto;}
+.tbl table{min-width:640px;}
+.nowrap{white-space:nowrap;}
+
+.copy{background:var(--creme2);border-left:3px solid var(--ocre);padding:18px 22px;margin:10px 0 18px;border-radius:0 3px 3px 0;}
+.copy .tag{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--terracotta);font-weight:600;display:block;margin-bottom:8px;}
+.copy p{font-family:var(--serif);font-size:18px;line-height:1.45;margin-bottom:10px;}
+.copy p:last-child{margin-bottom:0;}
+.copy p.plain{font-family:var(--sans);font-size:14.5px;line-height:1.6;}
+
+.need{background:var(--bleu);padding:18px 22px;border-radius:3px;margin-top:22px;}
+.need h3{margin-top:0;color:var(--noir);}
+.need ul{margin-bottom:0;}
+
+/* Fiche élément : schéma + contenu */
+.el{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:start;margin-top:26px;}
+.el > div{min-width:0;}
+.el h3:first-child{margin-top:0;}
+.mock{background:var(--creme2);border-radius:4px;padding:34px 22px 16px;display:flex;flex-direction:column;align-items:center;gap:20px;position:sticky;top:20px;}
+.mock-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:flex-end;}
+.mock figcaption,.mock .cap{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gris);text-align:center;}
+figure{margin:0;}
+.paper{box-shadow:0 10px 28px rgba(27,25,23,.16);display:flex;flex-direction:column;overflow:hidden;}
+.t-terra{background:var(--terracotta);color:var(--jaune);}
+.t-olive{background:var(--olive);color:var(--bleu);}
+.t-bleu{background:var(--bleu);color:var(--terracotta);}
+.t-jaune{background:var(--jaune);color:var(--terracotta);}
+.t-creme{background:#FFFDF8;color:var(--terracotta);}
+.t-grad{background:linear-gradient(160deg,#8F2F0D 0%,var(--terracotta) 28%,var(--orange) 62%,var(--ocre) 100%);color:var(--jaune);}
+.t-photo{background:linear-gradient(140deg,#C98A5A 0%,#E3B178 45%,#8C6A45 100%);color:#fff;}
+.micro{font-size:6.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;line-height:1.5;}
+.mserif{font-family:var(--serif);line-height:1.25;}
+
+/* A5 */
+.a5{width:150px;aspect-ratio:148/210;padding:14px 12px;justify-content:space-between;}
+.a5 .logo{width:74%;}
+.a5 .rows{display:flex;flex-direction:column;gap:7px;}
+.a5 .row{display:flex;justify-content:space-between;gap:6px;border-top:1px solid currentColor;padding-top:5px;font-size:7px;font-weight:500;line-height:1.3;}
+.a5 .row span:last-child{opacity:.7;white-space:nowrap;}
+/* Affiches */
+.poster{width:104px;aspect-ratio:5/7;padding:11px 10px;justify-content:space-between;}
+.poster .logo{width:60%;}
+.poster .mserif{font-size:10px;}
+.poster.sm{width:78px;}
+/* Grille RS */
+.grid9{display:grid;grid-template-columns:repeat(3,76px);gap:5px;}
+.tile{aspect-ratio:4/5;padding:7px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px;}
+.tile .logo{width:80%;}
+.tile .mserif{font-size:7.5px;}
+/* Cartes 85 x 55 */
+.card85{width:170px;aspect-ratio:85/55;padding:12px;justify-content:space-between;}
+.card85 .logo{width:52%;}
+.card85.center{justify-content:center;align-items:center;gap:8px;}
+.dots{display:flex;gap:6px;}
+.dots i{width:15px;height:15px;border:1px solid currentColor;border-radius:50%;display:block;}
+.dots i.on{background:currentColor;}
+/* Chemin de fer */
+.flat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%;}
+.pg{aspect-ratio:148/210;padding:5px 4px;font-size:5.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;line-height:1.3;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 12px rgba(27,25,23,.14);}
+.pg b{font-family:var(--serif);font-size:11px;font-weight:400;letter-spacing:0;}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 8px;}
+.step{background:#fff;border:1px solid rgba(174,61,20,.14);border-radius:4px;padding:18px;}
+.step b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;color:var(--terracotta);line-height:1.1;margin-bottom:8px;}
+.step span{font-size:13.5px;line-height:1.5;display:block;}
+
+footer{background:var(--noir);color:var(--creme);padding:48px 0 42px;margin-top:80px;}
+footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;flex-wrap:wrap;}
+footer .logo{width:150px;color:var(--creme);}
+footer p{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.6;}
+
+@media(max-width:820px){
+  .wrap{padding:0 22px;}
+  .cover{padding:40px 22px;gap:54px;}
+  .el{grid-template-columns:1fr;gap:26px;}
+  .mock{position:static;}
+  .steps{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:460px){.steps{grid-template-columns:1fr;}.grid9{grid-template-columns:repeat(3,64px);}}
+@media print{
+  body{background:#fff;}
+  .mock{position:static;}
+  section{break-inside:avoid-page;}
+  .el,.copy,.need,tr{break-inside:avoid;}
+}
+.back{position:fixed;top:16px;right:16px;z-index:20;background:rgba(27,25,23,.72);color:#FDF9F3;text-decoration:none;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:9px 14px 9px 12px;border-radius:999px;backdrop-filter:blur(6px);}
+.back::before{content:"\2190";margin-right:8px;}
+.back:hover{background:#AE3D14;}
+@media print{.back{display:none;}}
+</style>
+</head>
+<body>
+<a class="back" href="../">Espace Halte</a>
+
+<header class="cover">
+  <div class="cover-top">ARKT · Décembre 2026</div>
+  <div class="cover-mid">
+    <span class="logo" role="img" aria-label="HALTE"></span>
+    <div class="cover-base">Maison de soin solaire &amp; singulière</div>
+  </div>
+  <div class="cover-bot">
+    <h1>Les éléments de marque</h1>
+    <p>Les supports d'ouverture · 113 rue Paradis · Mi-février 2027</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section id="vue">
+  <div class="label">Vue d'ensemble</div>
+  <h2>Les six supports</h2>
+  <p class="lead">Voici ce qu'on produit pour l'ouverture de la boutique. Pour chaque support : à quoi il sert, son format, son contenu, et ce dont on a besoin de votre part.</p>
+  <div class="tbl">
+  <table>
+    <tr><th></th><th>Support</th><th>À quoi il sert</th><th>Format</th><th>Quantité proposée</th></tr>
+    <tr><td class="n">1</td><td><a href="#carte">Carte des soins</a></td><td>Les soins, leur durée, leur prix</td><td>A5 recto verso</td><td>500 ex.</td></tr>
+    <tr><td class="n">2</td><td><a href="#affiches">Affiches</a></td><td>Les textes de la marque dans la boutique, les prix en vitrine</td><td>50 × 70 cm, A3, A4</td><td>4 affiches + 1 affichage des prix</td></tr>
+    <tr><td class="n">3</td><td><a href="#rs">Premiers posts Instagram</a></td><td>Un compte déjà rempli avant l'annonce</td><td>1080 × 1350 px, 1080 × 1920 px</td><td>9 posts, 4 couvertures, 3 modèles de story</td></tr>
+    <tr><td class="n">4</td><td><a href="#fidelite">Carte de fidélité</a></td><td>Compter les visites, offrir une invitation pour deux</td><td>85 × 55 mm</td><td>300 ex.</td></tr>
+    <tr><td class="n">5</td><td><a href="#visite">Cartes de visite</a></td><td>Une pour chacune, une pour la boutique</td><td>85 × 55 mm</td><td>3 modèles, 250 ex. chacun</td></tr>
+    <tr><td class="n">6</td><td><a href="#brochure">Brochure</a></td><td>Présenter Halte aux partenaires et à la presse</td><td>A5, 12 pages</td><td>300 ex.</td></tr>
+  </table>
+  </div>
+  <p class="note">Les schémas montrent le principe de mise en page. Les maquettes finales arrivent le 11 janvier.</p>
+</section>
+
+<div class="hr"></div>
+
+<section id="carte">
+  <div class="label">Support 1</div>
+  <h2>La carte des soins</h2>
+  <p class="lead">On la remet à l'accueil et aux passants qui demandent les tarifs.</p>
+  <div class="el">
+    <figure class="mock">
+      <div class="mock-row">
+        <div class="paper a5 t-terra">
+          <span class="logo"></span>
+          <div class="mserif" style="font-size:9.5px;">Une maison marseillaise consacrée au visage.</div>
+          <div class="micro">Maison de soin<br>solaire &amp; singulière</div>
+        </div>
+        <div class="paper a5 t-creme">
+          <div class="micro">Les soins</div>
+          <div class="rows">
+            <div class="row"><span>HydraFacial</span><span>45 min · 00 €</span></div>
+            <div class="row"><span>Microneedling</span><span>60 min · 00 €</span></div>
+            <div class="row"><span>Soin oxygène</span><span>00 min · 00 €</span></div>
+          </div>
+          <div class="micro">113 rue Paradis<br>Sur rendez-vous</div>
+        </div>
+      </div>
+      <figcaption>Recto · Verso · A5</figcaption>
+    </figure>
+    <div>
+      <h3>Format</h3>
+      <p>A5 (148 × 210 mm), recto verso, papier texturé 350 g, sans pelliculage. Une version PDF pour le site et pour répondre aux messages.</p>
+      <h3>Recto</h3>
+      <p>Le logo, la baseline et une phrase de présentation.</p>
+      <div class="copy"><p>Une maison marseillaise consacrée au visage. Des soins de pointe, des mains expertes, la lumière du Sud. Une heure rien que pour vous.</p></div>
+      <h3>Verso</h3>
+      <div class="copy">
+        <span class="tag">En haut</span>
+        <p>Chaque soin commence par un diagnostic. On regarde votre peau, on vous écoute, et on choisit le protocole ensemble.</p>
+      </div>
+      <div class="copy">
+        <span class="tag">Les soins</span>
+        <p class="plain"><strong>HydraFacial</strong> · 45 min · prix<br>Nettoyage, exfoliation, extraction, hydratation. Éclat immédiat.</p>
+        <p class="plain"><strong>Microneedling</strong> · 60 min · prix<br>Stimulation du collagène. Fermeté, texture, éclat en profondeur.</p>
+        <p class="plain"><strong>Soin oxygène</strong> · durée · prix<br>Prévu dans le brief mais absent du site : à confirmer pour l'ouverture.</p>
+      </div>
+      <div class="copy">
+        <span class="tag">En bas</span>
+        <p class="plain">Sur rendez-vous · 113 rue Paradis, 13006 Marseille · téléphone · site<br>QR code vers la réservation en ligne.</p>
+      </div>
+      <div class="need">
+        <h3>On a besoin de</h3>
+        <ul>
+          <li>La liste des soins à l'ouverture, avec ou sans le soin oxygène.</li>
+          <li>Les durées et les prix, avec les cures et forfaits s'il y en a.</li>
+          <li>Le lien de réservation en ligne.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<section id="affiches">
+  <div class="label">Support 2</div>
+  <h2>Les affiches</h2>
+  <p class="lead">Quatre affiches dans la boutique, avec des textes déjà validés en septembre. Plus l'affichage des prix, obligatoire, lisible depuis la rue.</p>
+  <div class="el">
+    <figure class="mock">
+      <div class="mock-row">
+        <div class="paper poster t-grad"><span class="logo"></span><div class="mserif">Vous êtes arrivé.</div><div class="micro">Entrée</div></div>
+        <div class="paper poster t-olive"><span class="logo"></span><div class="mserif" style="font-size:7.5px;">Halte est une maison marseillaise consacrée au visage.</div><div class="micro">Manifeste</div></div>
+        <div class="paper poster t-terra"><span class="logo"></span><div class="mserif">Le temps de se retrouver.</div><div class="micro">Signature</div></div>
+        <div class="paper poster sm t-bleu"><span class="logo"></span><div class="mserif" style="font-size:7.5px;">Votre peau a travaillé aujourd'hui.</div><div class="micro">Cabine</div></div>
+      </div>
+      <figcaption>Trois affiches 50 × 70 cm · Une affiche A3</figcaption>
+    </figure>
+    <div>
+      <h3>Les quatre affiches</h3>
+      <div class="tbl">
+      <table style="min-width:520px;">
+        <tr><th>Affiche</th><th>Où</th><th>Format</th></tr>
+        <tr><td>Accueil</td><td>À l'entrée</td><td class="nowrap">50 × 70 cm</td></tr>
+        <tr><td>Manifeste</td><td>Coin attente</td><td class="nowrap">50 × 70 cm</td></tr>
+        <tr><td>Signature</td><td>Au comptoir, côté sortie</td><td class="nowrap">50 × 70 cm</td></tr>
+        <tr><td>Après le soin</td><td>Dans chaque cabine</td><td class="nowrap">A3</td></tr>
+      </table>
+      </div>
+      <h3>Les textes</h3>
+      <div class="copy"><span class="tag">Accueil</span><p>Vous êtes arrivé. Posez tout ce que vous portiez. On s'occupe du reste.</p></div>
+      <div class="copy"><span class="tag">Manifeste</span><p class="plain">Le texte complet, de « Halte est une maison marseillaise consacrée au visage » à « Halte. Le temps de se retrouver. »</p></div>
+      <div class="copy"><span class="tag">Signature</span><p>Le temps de se retrouver.</p></div>
+      <div class="copy"><span class="tag">Après le soin</span><p>Votre peau a travaillé aujourd'hui. Laissez-la tranquille encore quelques heures : beaucoup d'eau, peu de maquillage, et un peu de lumière dehors.</p></div>
+      <h3>L'affichage des prix</h3>
+      <p>Un institut doit afficher ses prix à l'accueil, et au moins une partie d'entre eux de façon lisible depuis l'extérieur (arrêté du 3 décembre 1987, rappelé par la DGCCRF). On propose la carte des soins en A4, encadrée à côté de la porte. Ce sera le seul prix visible en vitrine.</p>
+      <h3>La vitrine pendant les travaux</h3>
+      <p>En janvier, la vitrine est occultée avec le logo, « Maison de soin du visage », « Ouverture mi-février » et un QR code vers la page d'attente du site. Détails dans le plan de lancement.</p>
+      <div class="need">
+        <h3>On a besoin de</h3>
+        <ul>
+          <li>Le plan de la boutique et les dimensions de la vitrine.</li>
+          <li>Le nombre de cabines.</li>
+          <li>Les murs prévus pour les trois grandes affiches.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<section id="rs">
+  <div class="label">Support 3</div>
+  <h2>Les premiers posts Instagram</h2>
+  <p class="lead">Quand quelqu'un découvre un compte, il regarde d'abord la grille. On publie neuf posts avant d'annoncer l'ouverture, pour que le compte ne soit pas vide.</p>
+  <div class="el">
+    <figure class="mock">
+      <div class="grid9">
+        <div class="tile t-grad"><span class="logo"></span></div>
+        <div class="tile t-creme"><div class="mserif">Halte est une maison marseillaise consacrée au visage.</div></div>
+        <div class="tile t-photo"><div class="micro">Photo<br>Le lieu</div></div>
+        <div class="tile t-olive"><div class="mserif">113 rue Paradis</div><div class="micro">Marseille 6e</div></div>
+        <div class="tile t-photo"><div class="micro">Photo<br>Le geste</div></div>
+        <div class="tile t-jaune"><div class="mserif">Ouverture mi-février</div></div>
+        <div class="tile t-photo"><div class="micro">Portrait<br>Lisa &amp; Barbara</div></div>
+        <div class="tile t-bleu"><div class="mserif">Une heure rien que pour vous.</div></div>
+        <div class="tile t-terra"><div class="mserif">Le temps de se retrouver.</div></div>
+      </div>
+      <figcaption>La grille de départ · 1080 × 1350 px</figcaption>
+    </figure>
+    <div>
+      <h3>Les neuf posts</h3>
+      <div class="tbl">
+      <table style="min-width:520px;">
+        <tr><th></th><th>Post</th><th>Contenu</th></tr>
+        <tr><td class="n">1</td><td>Logo</td><td>HALTE sur le dégradé de la charte</td></tr>
+        <tr><td class="n">2</td><td>Manifeste</td><td>« Halte est une maison marseillaise consacrée au visage. »</td></tr>
+        <tr><td class="n">3</td><td>Le lieu</td><td>Photo d'une matière, lumière de fin d'après-midi</td></tr>
+        <tr><td class="n">4</td><td>L'adresse</td><td>113 rue Paradis · Marseille 6e</td></tr>
+        <tr><td class="n">5</td><td>Le geste</td><td>Photo d'une main sur une peau, en plan serré</td></tr>
+        <tr><td class="n">6</td><td>La date</td><td>Ouverture mi-février</td></tr>
+        <tr><td class="n">7</td><td>Les fondatrices</td><td>Portrait de Lisa et Barbara</td></tr>
+        <tr><td class="n">8</td><td>La promesse</td><td>« Une heure rien que pour vous. »</td></tr>
+        <tr><td class="n">9</td><td>La signature</td><td>« Le temps de se retrouver. »</td></tr>
+      </table>
+      </div>
+      <h3>Les stories</h3>
+      <ul>
+        <li>Quatre couvertures de stories à la une : Les soins, Le lieu, L'adresse, Les avis.</li>
+        <li>Trois modèles de story : les créneaux libres de la semaine, une question avec sa réponse, le repost d'une mention.</li>
+      </ul>
+      <p>Format 1080 × 1920 px. Toujours ni prix ni promo sur Instagram, comme décidé en septembre.</p>
+      <div class="need">
+        <h3>On a besoin de</h3>
+        <ul>
+          <li>Le nom du compte Instagram et un accès.</li>
+          <li>Un portrait de vous deux, ou une date pour le faire.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<section id="fidelite">
+  <div class="label">Support 4</div>
+  <h2>La carte de fidélité</h2>
+  <p class="lead">Une date notée à chaque visite. À la 3<sup>e</sup>, une invitation pour deux à offrir. À la 6<sup>e</sup>, un cadeau de la maison. Pas de remise.</p>
+  <div class="el">
+    <figure class="mock">
+      <div class="mock-row">
+        <div class="paper card85 center t-jaune"><span class="logo"></span><div class="micro">S'arrêter pour rayonner</div></div>
+        <div class="paper card85 t-creme">
+          <div class="micro">Prénom</div>
+          <div class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+          <div class="micro">3e visite · une invitation pour deux<br>6e visite · un cadeau de la maison</div>
+        </div>
+      </div>
+      <figcaption>Recto · Verso · 85 × 55 mm</figcaption>
+    </figure>
+    <div>
+      <h3>Format</h3>
+      <p>85 × 55 mm, papier 350 g. Au nom du client, la date est notée à la main à chaque visite.</p>
+      <h3>Recto</h3>
+      <p>Le logo et la baseline « S'arrêter pour rayonner ».</p>
+      <h3>Verso</h3>
+      <p>Le prénom, six cases à dater, et deux lignes :</p>
+      <div class="copy">
+        <p>À la troisième visite, une invitation pour deux.</p>
+        <p>À la sixième, un cadeau de la maison.</p>
+      </div>
+      <h3>Le fonctionnement</h3>
+      <ul>
+        <li><strong>3<sup>e</sup> visite :</strong> le carton pour deux, « Offrez une halte à quelqu'un », prévu dans le plan de septembre.</li>
+        <li><strong>6<sup>e</sup> visite :</strong> à vous de choisir. Un soin complémentaire ou la bougie Halte, par exemple.</li>
+      </ul>
+      <p>Les visites sont aussi comptées dans la fiche client de l'outil de réservation.</p>
+      <div class="need">
+        <h3>On a besoin de</h3>
+        <ul>
+          <li>Votre accord sur ce fonctionnement.</li>
+          <li>Le cadeau de la sixième visite.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<section id="visite">
+  <div class="label">Support 5</div>
+  <h2>Les cartes de visite</h2>
+  <p class="lead">Trois modèles : Lisa, Barbara, et une carte générique pour la boutique.</p>
+  <div class="el">
+    <figure class="mock">
+      <div class="mock-row">
+        <div class="paper card85 center t-terra"><span class="logo"></span></div>
+        <div class="paper card85 t-creme">
+          <div><div class="mserif" style="font-size:11px;color:var(--noir);">Prénom Nom</div><div class="micro">Fondatrice &amp; praticienne</div></div>
+          <div class="micro">Téléphone · Email<br>113 rue Paradis, 13006 Marseille<br>Site · Instagram</div>
+        </div>
+      </div>
+      <figcaption>Recto · Verso · 85 × 55 mm</figcaption>
+    </figure>
+    <div>
+      <h3>Format</h3>
+      <p>85 × 55 mm, papier 350 g minimum. Recto terracotta avec le logo en jaune pâle, verso crème.</p>
+      <h3>Les trois modèles</h3>
+      <div class="tbl">
+      <table style="min-width:520px;">
+        <tr><th>Modèle</th><th>Au verso</th><th>Pour qui</th></tr>
+        <tr><td>Lisa Kenifra</td><td>Nom, fonction, téléphone, email, adresse, site, Instagram</td><td>Clients, partenaires</td></tr>
+        <tr><td>Barbara Daher</td><td>Nom, fonction, téléphone, email, adresse, site, Instagram</td><td>Clients, partenaires</td></tr>
+        <tr><td>Boutique</td><td>Adresse, « Sur rendez-vous », QR code de réservation</td><td>Comptoir, voisins, hôtels</td></tr>
+      </table>
+      </div>
+      <div class="need">
+        <h3>On a besoin de</h3>
+        <ul>
+          <li>Vos téléphones et emails, et le téléphone de la boutique.</li>
+          <li>Le nom de domaine retenu pour le site et les emails.</li>
+          <li>L'intitulé que vous voulez. Le site indique « Fondatrice &amp; praticienne ».</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<section id="brochure">
+  <div class="label">Support 6</div>
+  <h2>La brochure</h2>
+  <p class="lead">Pour les partenaires : hôtels, commerces voisins, presse. Elle reprend la présentation du concept, mise à jour avec la boutique.</p>
+  <div class="el">
+    <figure class="mock">
+      <div class="flat">
+        <div class="pg t-grad"><span class="logo" style="width:90%;"></span><span>Couverture</span></div>
+        <div class="pg t-creme"><b>2</b><span>Halte</span></div>
+        <div class="pg t-creme"><b>3</b><span>Halte</span></div>
+        <div class="pg t-terra"><b>4</b><span>Nos engagements</span></div>
+        <div class="pg t-photo"><b>5</b><span>La boutique</span></div>
+        <div class="pg t-bleu"><b>6</b><span>Lisa &amp; Barbara</span></div>
+        <div class="pg t-creme"><b>7</b><span>Les soins</span></div>
+        <div class="pg t-jaune"><b>8</b><span>Une visite</span></div>
+        <div class="pg t-jaune"><b>9</b><span>Une visite</span></div>
+        <div class="pg t-olive"><b>10</b><span>Après le soin</span></div>
+        <div class="pg t-creme"><b>11</b><span>Tarifs</span></div>
+        <div class="pg t-terra"><b>12</b><span>Adresse</span></div>
+      </div>
+      <figcaption>Chemin de fer · A5 · 12 pages</figcaption>
+    </figure>
+    <div>
+      <h3>Format</h3>
+      <p>A5 portrait, 12 pages agrafées, couverture 300 g, intérieur 150 g. Une version PDF pour les envois par email.</p>
+      <h3>Le chemin de fer</h3>
+      <div class="tbl">
+      <table style="min-width:520px;">
+        <tr><th>Pages</th><th>Contenu</th></tr>
+        <tr><td class="nowrap">1</td><td>Couverture : logo sur le dégradé, baseline</td></tr>
+        <tr><td class="nowrap">2 et 3</td><td>Halte en quelques mots, l'adresse</td></tr>
+        <tr><td class="nowrap">4</td><td>Nos engagements : l'expertise, le lieu, le temps</td></tr>
+        <tr><td class="nowrap">5</td><td>La boutique</td></tr>
+        <tr><td class="nowrap">6</td><td>Lisa et Barbara</td></tr>
+        <tr><td class="nowrap">7</td><td>Les soins : HydraFacial, microneedling</td></tr>
+        <tr><td class="nowrap">8 et 9</td><td>Une visite, étape par étape</td></tr>
+        <tr><td class="nowrap">10</td><td>Après le soin</td></tr>
+        <tr><td class="nowrap">11</td><td>La carte des soins et les tarifs</td></tr>
+        <tr><td class="nowrap">12</td><td>Adresse, accès, réservation, QR code</td></tr>
+      </table>
+      </div>
+      <h3>Les textes à mettre à jour</h3>
+      <p>La présentation du concept parlait d'une adresse cachée. On réécrit les pages 2, 3 et 5 pour la boutique.</p>
+      <div class="copy">
+        <span class="tag">Pages 2 et 3</span>
+        <p>Halte ouvre au 113 rue Paradis, à Marseille. Une maison de soin du visage, avec sa vitrine sur la rue.</p>
+        <p>On y vient sur rendez-vous, pour une heure de soin avec Lisa ou Barbara.</p>
+      </div>
+      <div class="copy">
+        <span class="tag">Page 5</span>
+        <p>Une boutique rue Paradis, dans le 6<sup>e</sup>, à deux pas du métro Estrangin.</p>
+        <p>À l'intérieur, des couleurs de terre, des matières naturelles, de grandes plantes et une lumière dorée.</p>
+        <p>On reçoit sur rendez-vous, peu de monde à la fois.</p>
+      </div>
+      <h3>Deux versions</h3>
+      <p>Pour l'ouverture, la brochure utilise les visuels de la charte. On la réimprime avec les photos de la boutique une fois la séance photo faite.</p>
+      <div class="need">
+        <h3>On a besoin de</h3>
+        <ul>
+          <li>Votre validation des textes des pages 2, 3 et 5.</li>
+          <li>Quelques lignes sur votre parcours à chacune, pour la page 6.</li>
+          <li>La date de fin des travaux, pour caler la séance photo.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<section id="besoins">
+  <div class="label">Récapitulatif</div>
+  <h2>Ce qu'on attend de vous</h2>
+  <p class="lead">Neuf informations, à nous envoyer avant le vendredi 18 décembre.</p>
+  <div class="tbl">
+  <table>
+    <tr><th></th><th>Information</th><th>Pour</th></tr>
+    <tr><td class="n">1</td><td>Liste des soins, durées, prix</td><td>Carte des soins, affichage des prix, brochure, site</td></tr>
+    <tr><td class="n">2</td><td>Téléphones, emails, nom de domaine</td><td>Cartes de visite, carte des soins, brochure, site</td></tr>
+    <tr><td class="n">3</td><td>Nom du compte Instagram et accès</td><td>Posts Instagram, cartes de visite, brochure</td></tr>
+    <tr><td class="n">4</td><td>Lien de réservation en ligne</td><td>QR codes, site</td></tr>
+    <tr><td class="n">5</td><td>Horaires</td><td>Brochure, site, fiche Google</td></tr>
+    <tr><td class="n">6</td><td>Plan de la boutique, dimensions de la vitrine, nombre de cabines</td><td>Affiches, affichage des prix, vitrine de chantier</td></tr>
+    <tr><td class="n">7</td><td>Accord sur la carte de fidélité</td><td>Carte de fidélité</td></tr>
+    <tr><td class="n">8</td><td>Votre parcours, un portrait</td><td>Brochure, posts Instagram, site</td></tr>
+    <tr><td class="n">9</td><td>Date de fin des travaux</td><td>Séance photo, réimpression de la brochure</td></tr>
+  </table>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<section id="calendrier">
+  <div class="label">Calendrier</div>
+  <h2>Calendrier de production</h2>
+  <p class="lead">Les impressions arrivent une dizaine de jours avant l'ouverture. La vitrine de chantier part en premier.</p>
+  <div class="steps">
+    <div class="step"><b>18 déc.</b><span>Vous nous envoyez vos informations.</span></div>
+    <div class="step"><b>4 janv.</b><span>Commande de la vitrine de chantier.</span></div>
+    <div class="step"><b>11 janv.</b><span>On vous présente les maquettes.</span></div>
+    <div class="step"><b>15 janv.</b><span>Vos retours.</span></div>
+    <div class="step"><b>22 janv.</b><span>Bon à tirer.</span></div>
+    <div class="step"><b>25 janv.</b><span>Envoi chez l'imprimeur.</span></div>
+    <div class="step"><b>5 févr.</b><span>Livraison des impressions.</span></div>
+    <div class="step"><b>8 févr.</b><span>Installation en boutique.</span></div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <span class="logo" role="img" aria-label="HALTE"></span>
+    <p>ARKT · Éléments de marque Halte · Décembre 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>

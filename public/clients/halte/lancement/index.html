@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../img/logo-mask.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halte · Plan de lancement</title>
+<style>
+@font-face{font-family:'Sora';font-weight:200;font-style:normal;font-display:swap;src:url("../fonts/sora-200.woff2") format("woff2");}
+@font-face{font-family:'Sora';font-weight:300;font-style:normal;font-display:swap;src:url("../fonts/sora-300.woff2") format("woff2");}
+@font-face{font-family:'Sora';font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/sora-400.woff2") format("woff2");}
+@font-face{font-family:'Sora';font-weight:500;font-style:normal;font-display:swap;src:url("../fonts/sora-500.woff2") format("woff2");}
+@font-face{font-family:'Sora';font-weight:600;font-style:normal;font-display:swap;src:url("../fonts/sora-600.woff2") format("woff2");}
+@font-face{font-family:'Playfair Display';font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/playfair-400.woff2") format("woff2");}
+@font-face{font-family:'Playfair Display';font-weight:500;font-style:normal;font-display:swap;src:url("../fonts/playfair-500.woff2") format("woff2");}
+@font-face{font-family:'Playfair Display';font-weight:400;font-style:italic;font-display:swap;src:url("../fonts/playfair-400-italic.woff2") format("woff2");}
+</style>
+<style>
+:root{
+  /* Charte Halte. Page mono-thème, lecture en colonne : constat, dates, fil rouge, plan en cinq temps, rétroplanning. */
+  color-scheme:light;
+  --terracotta:#AE3D14; --orange:#DD7C3E; --jaune:#FFED9F; --olive:#9F9459; --bleu:#D2E5E8; --beige:#EDD6B0;
+  --ocre:#E3B178; --creme:#FDF9F3; --creme2:#F7EFE4; --noir:#1B1917; --gris:#6B645C;
+  --sans:'Sora',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --logo:url("../img/logo-mask.png");
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--creme);color:var(--noir);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.68;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:920px;margin:0 auto;padding:0 40px;}
+p{margin:0 0 14px;}
+strong{font-weight:600;}
+a{color:var(--terracotta);}
+h2,h3,h4{text-wrap:balance;}
+.logo{display:block;aspect-ratio:6/1;background:currentColor;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.cover{background:linear-gradient(150deg,#8F2F0D 0%,var(--terracotta) 22%,var(--orange) 52%,var(--ocre) 76%,var(--beige) 100%);color:#fff;padding:56px 40px 52px;display:flex;flex-direction:column;gap:72px;}
+.cover-top{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;opacity:.88;}
+.cover-mid{display:flex;flex-direction:column;align-items:center;gap:24px;}
+.cover-mid .logo{width:min(70%,620px);color:var(--jaune);}
+.cover-base{font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:400;text-align:center;}
+.cover-bot h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,5vw,50px);line-height:1.1;margin:0 0 14px;}
+.cover-bot p{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:400;opacity:.88;}
+
+.toc{background:var(--creme2);padding:54px 0;}
+.toc h2{font-family:var(--serif);font-size:28px;font-weight:400;margin:0 0 24px;}
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 44px;}
+.toc a{display:flex;gap:16px;align-items:baseline;text-decoration:none;color:var(--noir);padding:9px 0;border-bottom:1px solid rgba(174,61,20,.16);font-size:14.5px;}
+.toc a:hover{color:var(--terracotta);}
+.toc a span{color:var(--terracotta);font-weight:600;font-size:12px;min-width:22px;font-variant-numeric:tabular-nums;}
+
+section{padding:72px 0 8px;}
+.label{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--terracotta);font-weight:600;margin-bottom:10px;}
+h2.sec{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.4vw,42px);line-height:1.12;margin:0 0 10px;}
+h3{font-family:var(--sans);font-weight:600;font-size:19px;margin:40px 0 12px;letter-spacing:-.01em;}
+h4{font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px;color:var(--terracotta);}
+.lead{font-size:18px;color:var(--gris);max-width:660px;margin-bottom:30px;}
+ul,ol{margin:0 0 16px;padding-left:20px;}
+li{margin-bottom:8px;}
+.hr{height:1px;background:rgba(27,25,23,.12);margin:60px 0 0;}
+.note{font-size:13px;color:var(--gris);}
+
+.card{background:#fff;border:1px solid rgba(174,61,20,.14);border-radius:4px;padding:24px 26px;}
+.card p:last-child,.card ul:last-child{margin-bottom:0;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.tint-jaune{background:var(--jaune);border:none;}
+.tint-bleu{background:var(--bleu);border:none;}
+.tint-beige{background:var(--beige);border:none;}
+.tint-creme{background:var(--creme2);border:none;}
+.tint-olive{background:var(--olive);border:none;color:#fff;}
+.tint-olive h4{color:var(--jaune);}
+.num{font-family:var(--serif);font-size:36px;color:var(--ocre);line-height:1;display:block;margin-bottom:10px;}
+.pill{display:inline-block;background:var(--beige);color:var(--terracotta);font-size:12px;font-weight:500;padding:5px 12px;border-radius:20px;margin:0 6px 7px 0;}
+
+.key{background:linear-gradient(160deg,var(--terracotta) 0%,#C7551F 55%,var(--orange) 100%);color:#fff;padding:40px 44px;border-radius:4px;margin:26px 0 8px;}
+.key p{font-family:var(--serif);font-size:22px;line-height:1.45;margin:0 0 14px;}
+.key p:last-child{margin-bottom:0;}
+.key .accent{color:var(--jaune);}
+.key .small{font-family:var(--sans);font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.85;}
+
+.quote{border-left:3px solid var(--terracotta);padding:6px 0 6px 24px;margin:26px 0;font-family:var(--serif);font-size:30px;line-height:1.3;color:var(--terracotta);}
+
+.copy{background:var(--creme2);border-left:3px solid var(--ocre);padding:18px 22px;margin:10px 0 16px;border-radius:0 3px 3px 0;}
+.copy .tag{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--terracotta);font-weight:600;display:block;margin-bottom:8px;}
+.copy p{font-family:var(--serif);font-size:18px;line-height:1.45;margin-bottom:10px;}
+.copy p:last-child{margin-bottom:0;}
+
+table{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:14px;}
+th{text-align:left;font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--terracotta);padding:10px 14px 10px 0;border-bottom:2px solid rgba(174,61,20,.3);vertical-align:bottom;}
+td{padding:12px 14px 12px 0;border-bottom:1px solid rgba(27,25,23,.1);vertical-align:top;}
+td:first-child{font-weight:500;white-space:nowrap;padding-right:20px;font-variant-numeric:tabular-nums;}
+.tbl{overflow-x:auto;}
+.tbl table{min-width:640px;}
+tr.hi td{background:rgba(255,237,159,.45);}
+tr.hi td:first-child{padding-left:10px;}
+
+/* Les cinq temps */
+.phase{display:grid;grid-template-columns:190px minmax(0,1fr);gap:30px;padding:30px 0;border-top:1px solid rgba(27,25,23,.14);}
+.phase:last-of-type{border-bottom:1px solid rgba(27,25,23,.14);}
+.phase-h .n{font-family:var(--serif);font-size:44px;line-height:1;color:var(--ocre);display:block;margin-bottom:8px;}
+.phase-h b{display:block;font-weight:600;font-size:18px;line-height:1.25;margin-bottom:6px;}
+.phase-h span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--terracotta);font-weight:500;line-height:1.5;}
+.phase-b p.but{font-size:15px;color:var(--gris);margin-bottom:12px;}
+.phase-b ul{margin-bottom:0;}
+.phase-b li b{font-weight:600;}
+
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0 8px;}
+.kpi div{background:#fff;border:1px solid rgba(174,61,20,.14);border-radius:4px;padding:18px;}
+.kpi b{display:block;font-family:var(--serif);font-size:30px;color:var(--terracotta);font-weight:400;line-height:1;margin-bottom:8px;}
+.kpi span{font-size:12.5px;color:var(--gris);line-height:1.4;display:block;}
+
+footer{background:var(--noir);color:var(--creme);padding:48px 0 42px;margin-top:80px;}
+footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;flex-wrap:wrap;}
+footer .logo{width:150px;color:var(--creme);}
+footer p{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.6;}
+
+@media(max-width:760px){
+  .wrap{padding:0 22px;}
+  .cover{padding:40px 22px;gap:54px;}
+  .grid2,.grid3,.toc-grid{grid-template-columns:1fr;}
+  .kpi{grid-template-columns:1fr 1fr;}
+  .key{padding:30px 24px;}
+  .key p{font-size:19px;}
+  .phase{grid-template-columns:1fr;gap:12px;}
+  .quote{font-size:24px;}
+}
+@media print{
+  body{background:#fff;}
+  .card,.copy,.key,.phase,tr,.kpi{break-inside:avoid;}
+  h2.sec,h3{break-after:avoid;}
+}
+.back{position:fixed;top:16px;right:16px;z-index:20;background:rgba(27,25,23,.72);color:#FDF9F3;text-decoration:none;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:9px 14px 9px 12px;border-radius:999px;backdrop-filter:blur(6px);}
+.back::before{content:"\2190";margin-right:8px;}
+.back:hover{background:#AE3D14;}
+@media print{.back{display:none;}}
+</style>
+</head>
+<body>
+<a class="back" href="../">Espace Halte</a>
+
+<header class="cover">
+  <div class="cover-top">ARKT · Décembre 2026</div>
+  <div class="cover-mid">
+    <span class="logo" role="img" aria-label="HALTE"></span>
+    <div class="cover-base">Maison de soin solaire &amp; singulière</div>
+  </div>
+  <div class="cover-bot">
+    <h1>Plan de lancement</h1>
+    <p>113 rue Paradis · Travaux en janvier · Ouverture mi-février 2027</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sommaire">
+  <div class="wrap">
+    <h2>Sommaire</h2>
+    <div class="toc-grid">
+      <a href="#s1"><span>1</span> Ce qui change avec la boutique</a>
+      <a href="#s2"><span>2</span> Le calendrier</a>
+      <a href="#s3"><span>3</span> Le thème de campagne</a>
+      <a href="#s4"><span>4</span> Le plan mois par mois</a>
+      <a href="#s5"><span>5</span> La vitrine</a>
+      <a href="#s6"><span>6</span> Les gens qui entrent sans rendez-vous</a>
+      <a href="#s7"><span>7</span> Les voisins</a>
+      <a href="#s8"><span>8</span> Les comptes Instagram locaux</a>
+      <a href="#s9"><span>9</span> Le planning Instagram</a>
+      <a href="#s10"><span>10</span> La liste d'attente et les emails</a>
+      <a href="#s11"><span>11</span> Les objectifs</a>
+      <a href="#s12"><span>12</span> Le planning semaine par semaine</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<section id="s1">
+  <div class="label">01</div>
+  <h2 class="sec">Ce qui change avec la boutique</h2>
+  <p class="lead">Le plan de septembre partait d'un appartement, une adresse qu'on ne voit pas depuis la rue. Halte ouvre finalement en boutique, au 113 rue Paradis. Les travaux ont lieu en janvier et l'ouverture est prévue mi-février. On reprend le plan sur quatre points.</p>
+
+  <div class="grid2">
+    <div class="card"><span class="num">1</span><h4>La vitrine</h4><p>Halte a maintenant une vitrine sur une rue passante. C'est le support le plus vu du plan et il ne coûte presque rien. On l'habille dès le premier jour des travaux.</p></div>
+    <div class="card"><span class="num">2</span><h4>L'exclusivité</h4><p>Tout le monde voit l'adresse. L'exclusivité passe donc par le rendez-vous : deux praticiennes, peu de créneaux. On ouvre les réservations d'abord aux inscrits.</p></div>
+    <div class="card"><span class="num">3</span><h4>Les passants</h4><p>Des gens vont pousser la porte sans rendez-vous. On prépare l'accueil à l'avance : ce qu'on leur dit, ce qu'on leur remet, comment on réserve sur place.</p></div>
+    <div class="card"><span class="num">4</span><h4>Les voisins</h4><p>L'hôtel d'à côté, les restaurants et les boutiques de la rue conseillent des adresses à leurs clients. On va les voir en janvier, pendant les travaux.</p></div>
+  </div>
+
+  <h3>Ce qu'on garde du plan de septembre</h3>
+  <div>
+    <span class="pill">Objectif : 100 clients fidèles</span>
+    <span class="pill">Les trois cercles</span>
+    <span class="pill">Influenceurs invités, sans contrepartie</span>
+    <span class="pill">Le carton pour deux</span>
+    <span class="pill">Ni prix ni promo sur Instagram</span>
+    <span class="pill">Les prix sur le site</span>
+    <span class="pill">Les neuf emails automatiques</span>
+    <span class="pill">La soirée de lancement</span>
+  </div>
+  <p class="note" style="margin-top:10px;">Seul changement : le grand public voit Halte dès janvier, à travers la vitrine. La publicité payante attend toujours la fin des vacances d'hiver.</p>
+</section>
+
+<div class="hr"></div>
+
+<section id="s2">
+  <div class="label">02</div>
+  <h2 class="sec">Le calendrier</h2>
+  <p class="lead">On propose d'ouvrir le mardi 16 février 2027. Le reste du plan est calé sur cette date et sur les vacances scolaires de la zone B.</p>
+
+  <div class="tbl">
+  <table>
+    <tr><th>Date</th><th>Repère</th><th>Ce qu'on en fait</th></tr>
+    <tr><td>19 déc. au 4 janv.</td><td>Vacances de Noël</td><td>On a besoin de vos informations avant le 18 décembre.</td></tr>
+    <tr><td>Janvier</td><td>Travaux au 113 rue Paradis</td><td>Vitrine habillée, compte Instagram lancé.</td></tr>
+    <tr><td>Dim. 14 févr.</td><td>Saint-Valentin</td><td>Carte cadeau en vente en ligne dès le 1<sup>er</sup> février.</td></tr>
+    <tr class="hi"><td>Mar. 16 févr.</td><td>Ouverture</td><td>Date proposée.</td></tr>
+    <tr><td>20 févr. au 8 mars</td><td>Vacances d'hiver, zone B</td><td>Deux semaines plus calmes dans le quartier.</td></tr>
+    <tr class="hi"><td>Jeu. 11 mars</td><td>Soirée de lancement</td><td>Date proposée, trois jours après la rentrée.</td></tr>
+    <tr><td>Sam. 20 mars</td><td>Printemps</td><td>Post et email de saison.</td></tr>
+    <tr><td>Dim. 28 mars</td><td>Heure d'été, Pâques</td><td>Fin de la campagne de lancement.</td></tr>
+    <tr><td>Dim. 30 mai</td><td>Fête des mères</td><td>Deuxième temps fort pour la carte cadeau. On le prépare en avril.</td></tr>
+  </table>
+  </div>
+
+  <div class="key">
+    <p class="small">Les vacances d'hiver</p>
+    <p>Les vacances de la zone B commencent le 20 février, quatre jours après l'ouverture. <span class="accent">On propose d'ouvrir quand même le 16 et de faire la soirée de lancement le 11 mars.</span></p>
+    <p>Les premières semaines, on reçoit le premier cercle, les inscrits et le quartier. Pour la soirée, on aura trois semaines d'avis et de photos à montrer.</p>
+    <p class="small" style="margin-top:22px;">Si les travaux prennent du retard, on décale l'ouverture. La soirée du 11 mars ne bouge pas.</p>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<section id="s3">
+  <div class="label">03</div>
+  <h2 class="sec">Le thème de campagne</h2>
+  <p class="lead">Halte ouvre au moment où les jours rallongent. On en fait le thème de la campagne jusqu'à fin mars.</p>
+
+  <div class="quote">La lumière revient.</div>
+  <p>C'est l'accroche qu'on propose, de la vitrine de chantier jusqu'au 28 mars. Elle vient s'ajouter aux baselines de la charte et à la signature « Le temps de se retrouver ».</p>
+
+  <h3>Pourquoi ça colle aux soins</h3>
+  <div class="grid3">
+    <div class="card tint-jaune"><h4>HydraFacial</h4><p>Teint terne, mine fatiguée, peau qui tire : ce sont les motifs de visite listés sur le site. En fin d'hiver, beaucoup de gens se reconnaissent dedans.</p></div>
+    <div class="card tint-bleu"><h4>Microneedling</h4><p>On évite de le faire juste avant une forte exposition au soleil. Une cure qui démarre en février ou en mars est finie avant l'été. Point à valider avec Lisa et Barbara.</p></div>
+    <div class="card tint-beige"><h4>Le calendrier</h4><p>Trois dates nous donnent une raison de prendre la parole : la Saint-Valentin, le printemps le 20 mars, l'heure d'été le 28 mars.</p></div>
+  </div>
+
+  <h3>Le ton</h3>
+  <p>Celui de la charte : la lumière, l'éclat, le Sud sans en faire trop. On ne parle pas des « dégâts de l'hiver » sur la peau. Halte ne culpabilise pas ses clients.</p>
+
+  <h3>Les textes</h3>
+  <div class="copy"><span class="tag">Vitrine de chantier</span><p>La lumière revient.<br>Halte ouvre mi-février.</p></div>
+  <div class="copy"><span class="tag">Post d'ouverture, 16 février</span><p>Halte ouvre au 113 rue Paradis. Soin du visage, sur rendez-vous. La lumière revient.</p></div>
+  <div class="copy"><span class="tag">Carte cadeau, 1<sup>er</sup> février</span><p>Offrir une halte. Une heure de soin du visage à Marseille, à partir du 16 février.</p></div>
+  <div class="copy"><span class="tag">Post de printemps, 20 mars</span><p>Sortir de l'hiver. Ce que la peau demande en mars, et ce qu'on peut faire chez soi.</p></div>
+  <div class="copy"><span class="tag">Heure d'été, 28 mars</span><p>Ce soir, une heure de lumière en plus. Elle est pour vous.</p></div>
+</section>
+
+<div class="hr"></div>
+
+<section id="s4">
+  <div class="label">04</div>
+  <h2 class="sec">Le plan mois par mois</h2>
+  <p class="lead">Cinq étapes, de maintenant à la fin mars.</p>
+
+  <div class="phase">
+    <div class="phase-h"><span class="n">1</span><b>Décembre</b><span>7 au 18 décembre</span></div>
+    <div class="phase-b">
+      <p class="but">On prépare tout ce qui doit être prêt avant les travaux.</p>
+      <ul>
+        <li><b>Supports :</b> vous validez la liste des éléments de marque et vous nous envoyez les informations demandées avant le 18 décembre.</li>
+        <li><b>Site :</b> on met en ligne la page d'attente, avec l'adresse, la date et un champ « Me prévenir ».</li>
+        <li><b>Google :</b> on crée la fiche de la boutique au 113 rue Paradis, avec la date d'ouverture. Google l'affiche jusqu'à 90 jours avant l'ouverture.</li>
+        <li><b>Instagram :</b> on ouvre le compte et on prépare les neuf premiers posts.</li>
+        <li><b>Premier cercle :</b> vous listez les 60 personnes de votre entourage à prévenir en premier.</li>
+        <li><b>Vitrine :</b> on prend les mesures pour l'habillage de chantier.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-h"><span class="n">2</span><b>Janvier</b><span>4 au 31 janvier<br>Les travaux</span></div>
+    <div class="phase-b">
+      <p class="but">Les travaux se voient depuis la rue. On s'en sert pour annoncer l'ouverture.</p>
+      <ul>
+        <li><b>Vitrine :</b> l'habillage de chantier est posé le premier jour des travaux.</li>
+        <li><b>Instagram :</b> les neuf posts sont en ligne la première semaine. Ensuite, on montre le chantier en stories : les matières, la lumière, les artisans.</li>
+        <li><b>Premier cercle :</b> vous envoyez un message personnel aux 60 personnes avant le 15 janvier.</li>
+        <li><b>Voisins :</b> vous faites le tour des commerces de la rue. On se présente, on laisse une carte, on note les prénoms.</li>
+        <li><b>Influenceurs :</b> on établit la liste des 40 comptes et on envoie les six premières invitations.</li>
+        <li><b>Impression :</b> bon à tirer le 22 janvier, envoi chez l'imprimeur le 25.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-h"><span class="n">3</span><b>Février</b><span>1<sup>er</sup> au 20 février<br>L'ouverture</span></div>
+    <div class="phase-b">
+      <p class="but">Objectif : un agenda plein pour la première semaine avant même d'ouvrir.</p>
+      <ul>
+        <li><b>Lundi 1<sup>er</sup> février :</b> la carte cadeau est en vente sur le site, avec une story pour l'annoncer.</li>
+        <li><b>Vendredi 5 :</b> livraison des impressions.</li>
+        <li><b>Lundi 8 :</b> les inscrits de la page d'attente peuvent réserver. Tout le monde à partir du mercredi 10.</li>
+        <li><b>Jeudi 11, vendredi 12, samedi 13 :</b> avant-premières pour 25 personnes du premier cercle. On récolte les premiers avis Google et les premières photos, avec leur accord écrit.</li>
+        <li><b>Avant le 13 :</b> séance photo de la boutique, dès la fin des travaux.</li>
+        <li><b>Mardi 16 :</b> ouverture. On découvre la vitrine, on publie l'adresse, on écrit aux inscrits.</li>
+        <li><b>Dans la semaine :</b> envoi des invitations papier pour la soirée du 11 mars.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-h"><span class="n">4</span><b>Fin février</b><span>22 février au 7 mars<br>Les vacances</span></div>
+    <div class="phase-b">
+      <p class="but">Le quartier est plus calme. On en profite pour roder l'accueil et produire du contenu.</p>
+      <ul>
+        <li><b>Influenceurs :</b> six nouvelles invitations.</li>
+        <li><b>Contenu :</b> on filme les gestes, on fait les portraits, on photographie le lieu. De quoi publier pendant tout le mois de mars.</li>
+        <li><b>Emails :</b> on vérifie que les emails automatiques partent bien, dont la demande d'avis trois jours après la visite.</li>
+        <li><b>Partenaires :</b> premiers rendez-vous avec l'hôtel voisin et une conciergerie.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-h"><span class="n">5</span><b>Mars</b><span>8 au 28 mars<br>La relance</span></div>
+    <div class="phase-b">
+      <p class="but">Tout le monde est rentré. On relance avec trois semaines d'activité derrière nous.</p>
+      <ul>
+        <li><b>Jeudi 11 mars :</b> soirée de lancement, de 18h30 à 22h. Même format qu'en septembre : pas de discours, un photographe portrait, le carton pour deux en partant, un message personnel le lendemain.</li>
+        <li><b>À partir du 9 mars :</b> relance des clients de la semaine d'ouverture, au moment de leur prochain soin.</li>
+        <li><b>Jeudi 18 mars :</b> première newsletter.</li>
+        <li><b>Samedi 20 mars :</b> post et email de printemps.</li>
+        <li><b>Du 15 au 28 mars :</b> on sponsorise deux posts qui ont déjà bien marché, sur Marseille uniquement. Six nouvelles invitations d'influenceurs.</li>
+        <li><b>Dimanche 28 mars :</b> post de l'heure d'été. Fin de la campagne.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="note" style="margin-top:18px;"><strong>En avril :</strong> on signe deux partenariats, on regarde quels créneaux restent vides, on fait le bilan chiffré la semaine du 12 avril et on prépare la fête des mères.</p>
+</section>
+
+<div class="hr"></div>
+
+<section id="s5">
+  <div class="label">05</div>
+  <h2 class="sec">La vitrine</h2>
+  <p class="lead">Trois habillages, du chantier jusqu'à la vitrine définitive.</p>
+  <div class="grid3">
+    <div class="card tint-creme"><h4>Pendant les travaux</h4><p><strong>Janvier au 15 février.</strong></p><p>Vitrine occultée, aux couleurs de la charte. Le logo, « Maison de soin du visage », « La lumière revient. Halte ouvre mi-février » et un QR code vers la page d'attente.</p></div>
+    <div class="card tint-jaune"><h4>Au lancement</h4><p><strong>16 février au 28 mars.</strong></p><p>On découvre la boutique. Le logo, la baseline et une lumière allumée le soir. À côté de la porte : « Sur rendez-vous », le QR code de réservation et la carte des soins encadrée.</p></div>
+    <div class="card tint-beige"><h4>Ensuite</h4><p><strong>À partir du 28 mars.</strong></p><p>La même vitrine, sans l'accroche de campagne. Pas d'autocollants de plateformes, pas d'affiches promo.</p></div>
+  </div>
+  <h3>Les prix en vitrine</h3>
+  <p>En septembre, on avait exclu tout prix en vitrine. En boutique, la règle change : un institut doit afficher au moins une partie de ses prix de façon lisible depuis la rue (arrêté du 3 décembre 1987, rappelé par la DGCCRF). On encadre la carte des soins à côté de la porte. Ce sera le seul prix visible depuis la rue.</p>
+</section>
+
+<div class="hr"></div>
+
+<section id="s6">
+  <div class="label">06</div>
+  <h2 class="sec">Les gens qui entrent sans rendez-vous</h2>
+  <p class="lead">En boutique, des curieux vont entrer. On fait la même chose à chaque fois.</p>
+  <div class="grid2">
+    <div class="card"><span class="num">1</span><h4>On accueille</h4><p>On dit bonjour, on demande le prénom. On reçoit la personne comme quelqu'un qui avait rendez-vous.</p></div>
+    <div class="card"><span class="num">2</span><h4>On donne la carte des soins</h4><p>Elle dit quels soins, combien de temps et à quel prix.</p></div>
+    <div class="card"><span class="num">3</span><h4>On propose un créneau</h4><p>Chaque soin commence par un diagnostic, donc sur rendez-vous. On propose deux ou trois dates et on réserve tout de suite.</p></div>
+    <div class="card"><span class="num">4</span><h4>On garde le contact</h4><p>Si la personne est d'accord, on prend son email pour la newsletter. Elle repart avec la carte de visite de la boutique.</p></div>
+  </div>
+  <h3>Quand vous êtes toutes les deux en soin</h3>
+  <p>Une petite affiche sur la porte :</p>
+  <div class="copy"><span class="tag">Sur la porte</span><p>Halte reçoit sur rendez-vous. Si la porte est fermée, nous sommes en soin. Scannez pour réserver ou nous laisser un message, on vous répond dans la journée.</p></div>
+</section>
+
+<div class="hr"></div>
+
+<section id="s7">
+  <div class="label">07</div>
+  <h2 class="sec">Les voisins</h2>
+  <p class="lead">Les adresses autour du 113 que nous avons repérées. On va les voir en janvier, pendant les travaux.</p>
+  <div class="tbl">
+  <table>
+    <tr><th>N°</th><th>Adresse</th><th>Ce qu'on leur propose</th></tr>
+    <tr><td>115</td><td>Hôtel Maison Paradis, 3 étoiles</td><td>Le partenaire prioritaire. Un soin offert à l'équipe de la réception, des cartes de la boutique au comptoir.</td></tr>
+    <tr><td>114</td><td>Le Julien, restaurant</td><td>Un soin offert à l'équipe, des cartes pour leurs habitués.</td></tr>
+    <tr><td>108</td><td>By Marie et Gas Bijoux, créateurs marseillais</td><td>Un événement à deux, par exemple une soirée commune.</td></tr>
+    <tr><td>121</td><td>Paul &amp; Joe</td><td>Même clientèle. Un soin offert à l'équipe de vente.</td></tr>
+    <tr><td>99</td><td>Le Comptoir du Visage, soins express de 30 minutes</td><td>Concurrent dans la même rue. Rien à leur proposer.</td></tr>
+  </table>
+  </div>
+  <p class="note">Repérage fait en ligne le 6 décembre 2026, à vérifier sur place. Métro M1 Estrangin à une cinquantaine de mètres de l'hôtel du 115.</p>
+
+  <h3>Les concurrents de la rue</h3>
+  <p>Le Comptoir du Visage, au 99, fait des soins express en open space, à prix accessibles. Innerskin, notre concurrent le plus direct, est plus bas, au 16. Halte s'en distingue sur trois points visibles de la rue : on vient sur rendez-vous, le soin dure une heure, les cabines sont fermées.</p>
+
+  <h3>Comment on travaille avec eux</h3>
+  <p>Comme prévu en septembre : on offre un soin à l'équipe, ils remettent le carton pour deux à leurs meilleurs clients. Pas de commission. Objectif : cinq partenaires en avril, dont un hôtel et une salle de sport.</p>
+</section>
+
+<div class="hr"></div>
+
+<section id="s8">
+  <div class="label">08</div>
+  <h2 class="sec">Les comptes Instagram locaux</h2>
+  <p class="lead">Même règle qu'en septembre : on les invite, ils ne sont pas payés et ne doivent rien publier. Seul le calendrier change.</p>
+  <div class="tbl">
+  <table>
+    <tr><th>Vague</th><th>Dates</th><th>Pour qui</th></tr>
+    <tr><td>1</td><td>11 au 13 février</td><td>Six comptes, pendant les avant-premières. Ils voient la boutique avant tout le monde.</td></tr>
+    <tr><td>2</td><td>22 février au 6 mars</td><td>Six comptes, pendant les vacances. L'agenda est plus libre, on prend le temps.</td></tr>
+    <tr><td>3</td><td>Après le 11 mars</td><td>Six comptes rencontrés à la soirée de lancement.</td></tr>
+  </table>
+  </div>
+  <ul>
+    <li>Des comptes de 3 000 à 40 000 abonnés, avec plus de la moitié d'audience à Marseille.</li>
+    <li>Un soin offert, sans rien demander en échange.</li>
+    <li>En partant : la bougie et le carton pour deux.</li>
+    <li>Objectif : 12 visites et 8 publications spontanées.</li>
+  </ul>
+</section>
+
+<div class="hr"></div>
+
+<section id="s9">
+  <div class="label">09</div>
+  <h2 class="sec">Le planning Instagram</h2>
+  <p class="lead">Un sujet par semaine jusqu'à l'ouverture. Ensuite, le rythme prévu en septembre : quatre posts et cinq séries de stories par semaine.</p>
+  <div class="tbl">
+  <table>
+    <tr><th>Semaine</th><th>Sujet</th><th>Ce qu'on publie</th></tr>
+    <tr><td>4 au 10 janv.</td><td>Lancement du compte</td><td>Les neuf premiers posts. En story : la vitrine de chantier.</td></tr>
+    <tr><td>11 au 24 janv.</td><td>Les travaux</td><td>Un post et trois stories par semaine. Matières, lumière, artisans.</td></tr>
+    <tr><td>25 au 31 janv.</td><td>Lisa et Barbara</td><td>Leur portrait. Une vidéo face caméra : pourquoi elles ouvrent Halte.</td></tr>
+    <tr><td>1<sup>er</sup> au 7 févr.</td><td>La carte cadeau</td><td>La carte cadeau en story, avec le lien. Premiers aperçus de la boutique.</td></tr>
+    <tr><td>8 au 14 févr.</td><td>Les réservations</td><td>Ouverture des réservations. Premiers gestes filmés pendant les avant-premières.</td></tr>
+    <tr class="hi"><td>15 au 21 févr.</td><td>L'ouverture</td><td>« Halte ouvre au 113 rue Paradis. » Passage au rythme normal.</td></tr>
+    <tr><td>22 févr. au 7 mars</td><td>Les soins</td><td>Vidéos des gestes en plan serré, avec le son. La lumière de fin d'après-midi. Questions et réponses.</td></tr>
+    <tr><td>8 au 14 mars</td><td>La soirée</td><td>Deux photos de la soirée. Premiers visages, avec accord écrit.</td></tr>
+    <tr><td>15 au 21 mars</td><td>Le printemps</td><td>Post de printemps le 20. Premier post sponsorisé.</td></tr>
+    <tr><td>22 au 28 mars</td><td>L'heure d'été</td><td>Post de l'heure d'été le 28. Deuxième post sponsorisé.</td></tr>
+  </table>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<section id="s10">
+  <div class="label">10</div>
+  <h2 class="sec">La liste d'attente et les emails</h2>
+  <p class="lead">La page d'attente du site récupère des emails dès décembre. Le QR code de la vitrine renvoie vers elle.</p>
+  <div class="tbl">
+  <table>
+    <tr><th>Date</th><th>Email</th><th>Contenu</th></tr>
+    <tr><td>À l'inscription</td><td>Bienvenue</td><td>Le manifeste de Halte. Aucune offre.</td></tr>
+    <tr><td>Lun. 1<sup>er</sup> févr.</td><td>Offrir une halte</td><td>La carte cadeau, pour la Saint-Valentin.</td></tr>
+    <tr><td>Lun. 8 févr.</td><td>Les réservations sont ouvertes</td><td>Le lien de réservation, deux jours avant tout le monde.</td></tr>
+    <tr><td>Mar. 16 févr.</td><td>Halte est ouverte</td><td>L'adresse, les horaires, les créneaux libres de la semaine.</td></tr>
+    <tr><td>Jeu. 18 mars</td><td>Newsletter n° 1</td><td>Les quatre rubriques prévues en septembre.</td></tr>
+  </table>
+  </div>
+  <div class="copy">
+    <span class="tag">Email du 8 février</span>
+    <p>Halte ouvre le mardi 16 février au 113 rue Paradis.</p>
+    <p>Vous nous avez demandé de vous prévenir : vous pouvez réserver dès aujourd'hui, deux jours avant tout le monde.</p>
+    <p>À très vite,<br>Lisa et Barbara</p>
+  </div>
+  <p>Après la première visite, les neuf emails automatiques prévus en septembre prennent le relais.</p>
+</section>
+
+<div class="hr"></div>
+
+<section id="s11">
+  <div class="label">11</div>
+  <h2 class="sec">Les objectifs</h2>
+  <h3>Avant l'ouverture</h3>
+  <div class="kpi">
+    <div><b>150</b><span>inscrits sur la page d'attente au 14 février</span></div>
+    <div><b>40</b><span>rendez-vous réservés avant le 16 février</span></div>
+    <div><b>25</b><span>personnes reçues en avant-première</span></div>
+    <div><b>10</b><span>avis Google le jour de l'ouverture</span></div>
+  </div>
+  <h3>Après l'ouverture (objectifs de septembre)</h3>
+  <div class="kpi">
+    <div><b>60 %</b><span>des créneaux remplis la semaine du 12 avril</span></div>
+    <div><b>25</b><span>avis Google à trois mois</span></div>
+    <div><b>40 %</b><span>des clients reviennent dans les trois mois</span></div>
+    <div><b>1 sur 3</b><span>nouveaux clients venus sur recommandation</span></div>
+  </div>
+  <p class="note">Les objectifs d'avant ouverture sont des propositions. On les ajuste avec vous une fois le nombre de cabines et les horaires connus.</p>
+</section>
+
+<div class="hr"></div>
+
+<section id="s12">
+  <div class="label">12</div>
+  <h2 class="sec">Le planning semaine par semaine</h2>
+  <p class="lead">Semaine 0 : la semaine de l'ouverture, du 15 au 21 février.</p>
+  <div class="tbl">
+  <table>
+    <tr><th>Semaine</th><th>Dates</th><th>Priorité</th><th>À faire</th></tr>
+    <tr><td>S-10</td><td>7 au 13 déc.</td><td>Valider</td><td>Liste des éléments de marque validée. Page d'attente en ligne. Fiche Google créée.</td></tr>
+    <tr><td>S-9</td><td>14 au 20 déc.</td><td>Récupérer les infos</td><td>Vos informations avant le 18. Mesures de la vitrine. Liste des 60 personnes.</td></tr>
+    <tr><td>S-8, S-7</td><td>21 déc. au 3 janv.</td><td>Créer</td><td>On travaille les maquettes. Rien n'est envoyé pendant les fêtes.</td></tr>
+    <tr><td>S-6</td><td>4 au 10 janv.</td><td>Vitrine et Instagram</td><td>Habillage de chantier commandé le 4, posé au début des travaux. Neuf posts en ligne.</td></tr>
+    <tr><td>S-5</td><td>11 au 17 janv.</td><td>Premier cercle</td><td>Vos 60 messages. Maquettes des supports le 11, vos retours le 15.</td></tr>
+    <tr><td>S-4</td><td>18 au 24 janv.</td><td>Voisins</td><td>Tour des commerces de la rue. Bon à tirer le 22. Les travaux en stories.</td></tr>
+    <tr><td>S-3</td><td>25 au 31 janv.</td><td>Influenceurs</td><td>Impression lancée le 25. Six premières invitations. Portrait de Lisa et Barbara.</td></tr>
+    <tr><td>S-2</td><td>1<sup>er</sup> au 7 févr.</td><td>Carte cadeau</td><td>Carte cadeau en vente le 1<sup>er</sup>. Impressions livrées le 5. Emails automatiques paramétrés.</td></tr>
+    <tr><td>S-1</td><td>8 au 14 févr.</td><td>Avant-premières</td><td>Réservations ouvertes aux inscrits le 8, à tous le 10. Avant-premières les 11, 12 et 13. Photos de la boutique. Affiches posées.</td></tr>
+    <tr class="hi"><td>S0</td><td>15 au 21 févr.</td><td>Ouverture</td><td>Ouverture le mardi 16. Vitrine découverte. Invitations pour le 11 mars envoyées.</td></tr>
+    <tr><td>S+1</td><td>22 au 28 févr.</td><td>Roder</td><td>Six nouvelles invitations. Vérification des emails automatiques. Réponse à chaque avis Google.</td></tr>
+    <tr><td>S+2</td><td>1<sup>er</sup> au 7 mars</td><td>Produire</td><td>Tournage du contenu de mars. Rendez-vous avec l'hôtel voisin.</td></tr>
+    <tr class="hi"><td>S+3</td><td>8 au 14 mars</td><td>Soirée</td><td>Soirée de lancement le jeudi 11. Messages personnels le 12. Relance des premiers clients.</td></tr>
+    <tr><td>S+4</td><td>15 au 21 mars</td><td>Élargir</td><td>Newsletter n° 1 le 18. Post de printemps le 20. Premier post sponsorisé.</td></tr>
+    <tr><td>S+5</td><td>22 au 28 mars</td><td>Accélérer</td><td>Deuxième post sponsorisé. Six nouvelles invitations. Post de l'heure d'été le 28.</td></tr>
+    <tr><td>S+6, S+7</td><td>29 mars au 11 avril</td><td>Fidéliser</td><td>Deux partenariats signés. Analyse des créneaux vides.</td></tr>
+    <tr><td>S+8</td><td>12 au 18 avril</td><td>Faire le bilan</td><td>Bilan chiffré. Préparation de la fête des mères du 30 mai.</td></tr>
+  </table>
+  </div>
+  <p class="note"><strong>Sources.</strong> Calendrier scolaire 2026-2027, zone B. Aide Google Business Profile sur la date d'ouverture. FAQ DGCCRF sur les soins esthétiques. Office de tourisme de Marseille et annuaires en ligne pour les adresses de la rue Paradis.</p>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <span class="logo" role="img" aria-label="HALTE"></span>
+    <p>ARKT · Plan de lancement Halte · Décembre 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
