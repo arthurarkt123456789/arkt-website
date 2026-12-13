@@ -34,11 +34,11 @@ Exclus de la grille : refacturations (mobilier, électroménager, comptoirs, lic
 | Prestation | Pratiqué 2026 | Clients | 2027 |
 |---|---|---|---|
 | Site vitrine avec prise de rendez-vous | 3 500 | Halte | 3 850 |
-| Site sur mesure : DA et conception UX/UI | 2 500 | Palauma | 2 750 |
-| Site sur mesure : développement et intégration CMS | 3 800 | Palauma | 4 200 |
-| Site sur mesure : mise en ligne et transition | 1 600 | Palauma | 1 750 |
+| Site sur mesure : DA et conception UX/UI | 2 500 | Palauma Global Group | 2 750 |
+| Site sur mesure : développement et intégration CMS | 3 800 | Palauma Global Group | 4 200 |
+| Site sur mesure : mise en ligne et transition | 1 600 | Palauma Global Group | 1 750 |
 | Hébergement et maintenance essentiel | 50 / mois | Halte | 60 / mois |
-| Hébergement, maintenance et mises à jour premium | 350 / mois | Palauma | 390 / mois |
+| Hébergement, maintenance et mises à jour premium | 350 / mois | Palauma Global Group | 390 / mois |
 | Mise en place outil newsletter | 200 | La Demeure | 250 |
 
 ## Vidéo, photo, contenu
@@ -85,6 +85,6 @@ Exclus de la grille : refacturations (mobilier, électroménager, comptoirs, lic
 
 ## Conditions observées
 
-- Acompte 50 % / solde 50 % : Terres Rouges, Palauma (site), Peach Pilates.
+- Acompte 50 % / solde 50 % : Terres Rouges, Palauma Global Group (site), Peach Pilates.
 - Acompte 30 % : Halte.
 - Prestations hors brief facturées en supplément : Terres Rouges (2 500).

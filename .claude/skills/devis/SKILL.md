@@ -46,7 +46,7 @@ Une information manquante et bloquante fait l'objet d'une seule question courte.
 | ciaomisu | CiaoMisu! | food, retail, lancement, naming, communauté |
 | airbnb | Airbnb | vidéo, contenu, grands comptes |
 | nb1 | NB1 | Meta Ads, vidéo publicitaire, performance |
-| palauma | Palauma | immobilier, corporate, LinkedIn dirigeants, ligne éditoriale |
+| palauma | Palauma Global Group | immobilier, corporate, LinkedIn dirigeants, ligne éditoriale |
 | racine | Racine² | santé, clinique, accompagnement mensuel |
 | chezcharlot | Chez Charlot | restaurant, bar, plateforme de marque |
 | crousty | Crousty Crew (Taster) | street food, marque digitale |

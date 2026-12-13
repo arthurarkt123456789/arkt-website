@@ -418,11 +418,11 @@ export const i18n = {
           ],
         },
         palauma: {
-          claim: "Positioning Palauma as a player that thinks about real estate **before building it**.",
+          claim: "Positioning Palauma Global Group as a player that thinks about real estate **before building it**.",
           tag: "Outsider in standardised real estate",
           panels: [
             null, null, null,
-            { head: "Context", body: ["In a standardised real estate market where all developers say the same thing, Palauma needed to exist as a different kind of player.", "A rare dual expertise (development + project management), industrial shareholders, 15 cities, 18 operations, €220M managed — but a voice yet to be structured to establish this difference in the sector's mind."] },
+            { head: "Context", body: ["In a standardised real estate market where all developers say the same thing, Palauma Global Group needed to exist as a different kind of player.", "A rare dual expertise (development + project management), industrial shareholders, 15 cities, 18 operations, €220M managed — but a voice yet to be structured to establish this difference in the sector's mind."] },
             null, null,
             { head: "What we did", body: ["Brand territory construction and full editorial deployment.", "Manifesto, lexicon, narrative architecture of flagship projects, then a continuous LinkedIn and Instagram presence with a video content line designed to embody the executives' posture and bring projects to life from the inside."] },
             null,
