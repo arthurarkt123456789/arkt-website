@@ -34,40 +34,42 @@
       ],
       "quantite": 1,
       "unite": "forfait",
-      "prix_unitaire": 4400
+      "prix_unitaire": 2900
     },
     {
-      "titre": "Contenu et community management Instagram et TikTok",
+      "titre": "Contenu Instagram et TikTok, prise de parole de la fondatrice et de l'équipe",
       "tarif_id": "accompagnement-com",
-      "description": "ARKT produit et publie le contenu du studio chaque mois sur Instagram et TikTok. Une demi-journée de tournage par mois au studio pour capter l'ambiance CSL : lumière, son, gestes techniques sur Reformer et Tower, coachs. Les formats TikTok servent la découverte. Les formats Instagram servent la conversion et la fidélisation. ARKT coordonne aussi les créateurs et l'attaché de presse partenaire.",
+      "description": "ARKT produit et publie le contenu du studio chaque mois sur Instagram et TikTok. Une demi-journée de tournage par mois au studio pour capter l'ambiance CSL : lumière, son, gestes techniques sur Reformer et Tower. La fondatrice prend la parole sur ses propres comptes : sa vision du mouvement, les coulisses du studio, l'ambition de plusieurs centres. Les coachs interviennent face caméra sur leur méthode et leurs conseils. ARKT écrit, filme et monte. La fondatrice et l'équipe valident et publient en quelques minutes.",
       "livrables": [
         "Calendrier éditorial mensuel validé avant le 25 du mois précédent",
-        "8 publications Instagram par mois (posts et carrousels)",
+        "8 publications Instagram par mois sur le compte du studio (posts et carrousels)",
         "6 vidéos courtes par mois, déclinées Reels et TikTok",
         "Stories hebdomadaires (planning, coachs, nouveautés)",
+        "Prise de parole de la fondatrice : 4 contenus par mois sur ses comptes personnels (Instagram et LinkedIn), écrits ou tournés par ARKT",
+        "Interventions de l'équipe : 2 formats coachs par mois (conseil, technique, portrait)",
         "1 demi-journée de tournage photo et vidéo par mois au studio",
         "Modération et réponses aux commentaires et messages",
         "Reporting mensuel et point de 45 minutes"
       ],
       "quantite": 6,
       "unite": "mois",
-      "prix_unitaire": 2600,
+      "prix_unitaire": 1900,
       "mensuel": true
     },
     {
-      "titre": "Programme KOL",
-      "tarif_id": "suivi-leger",
-      "description": "Un cercle restreint de créateurs et de personnalités marseillaises qui pratiquent au studio sur la durée. On sélectionne des profils cohérents avec une clientèle premium : sport, bien-être, mode, lifestyle. Chaque KOL suit un cycle de séances, avec un contenu par mois et un code de parrainage traçable vers une offre en direct. Le code permet de mesurer ce que chaque créateur rapporte en abonnements.",
+      "titre": "Activation locale hebdomadaire et influence",
+      "tarif_id": "activation",
+      "description": "Une activation par semaine, choisie chaque mois avec vous dans une liste de formats que l'équipe ARKT sait conduire. Certaines sont légères, d'autres plus ambitieuses. Toutes alimentent le contenu, font venir de nouveaux visages au studio et se terminent par une offre en direct. Le programme s'appuie sur des KOL (Key Opinion Leaders) : des créateurs de contenu et des personnalités marseillaises dont la parole compte auprès de votre clientèle (sport, bien-être, mode, lifestyle). Ils pratiquent au studio sur la durée et disposent d'un code de parrainage. Le code mesure ce que chacun rapporte en abonnements.",
       "livrables": [
-        "Sélection de 4 à 6 KOL avec fiche profil (audience, engagement, cohérence de marque)",
-        "Prise de contact, négociation et contractualisation",
-        "Brief créatif par KOL et validation des contenus",
-        "Codes de parrainage et suivi des conversions par créateur",
-        "Bilan mensuel du programme"
+        "4 activations par mois, conçues, organisées et coordonnées par ARKT",
+        "Formats possibles : soirée influence autour de la Tower, session privée KOL, partenariat avec un hôtel, un concept store ou une marque de sport premium, ligne de merch CSL Club (design et suivi de fabrication), brunch ou collab au Wellness Bar, guest coach, open class entreprise, jeu concours croisé avec un partenaire",
+        "Cercle de 4 à 6 KOL : sélection, négociation, brief, suivi des contenus",
+        "Codes de parrainage et suivi des conversions par KOL",
+        "Bilan mensuel : participants, contenus générés, abonnements vendus"
       ],
       "quantite": 6,
       "unite": "mois",
-      "prix_unitaire": 900,
+      "prix_unitaire": 1400,
       "mensuel": true
     },
     {
@@ -83,24 +85,8 @@
       ],
       "quantite": 3,
       "unite": "mois",
-      "prix_unitaire": 1350,
+      "prix_unitaire": 900,
       "mensuel": true
-    },
-    {
-      "titre": "Activation locale : lancement de la Tower",
-      "tarif_id": "activation",
-      "description": "Un temps fort au studio pour installer la Tower comme signature de CSL Club. KOL, presse et prospects réunis, avec une offre en direct limitée dans le temps.",
-      "livrables": [
-        "Concept et scénario de l'activation",
-        "Recherche et négociation d'un partenaire",
-        "Liste d'invités : KOL, presse, prospects",
-        "Supports de communication (invitation, visuels réseaux, signalétique)",
-        "Coordination sur place",
-        "Bilan : présence, contenus générés, abonnements vendus"
-      ],
-      "quantite": 1,
-      "unite": "forfait",
-      "prix_unitaire": 3500
     },
     {
       "titre": "Maintenance du site WordPress",
@@ -111,28 +97,20 @@
         "Sauvegarde hebdomadaire et surveillance de disponibilité",
         "Jusqu'à 2h de modifications de contenu par mois"
       ],
-      "quantite": 12,
+      "quantite": 6,
       "unite": "mois",
-      "prix_unitaire": 390,
+      "prix_unitaire": 250,
       "mensuel": true
     }
   ],
   "options": [
-    {
-      "titre": "Seconde activation locale au printemps",
-      "tarif_id": "activation",
-      "description": "Un temps fort hors les murs avec un partenaire du quartier (hôtel, concept store, marque de sport premium), réunissant KOL, presse et prospects.",
-      "quantite": 1,
-      "unite": "forfait",
-      "prix_unitaire": 3500
-    },
     {
       "titre": "Film de marque CSL Club",
       "tarif_id": "teaser-50s",
       "description": "Un film d'environ 50 secondes tourné au studio. Script, direction artistique, tournage et montage. Il sert de pièce maîtresse pour le site, les réseaux, la presse et la présentation du concept aux futurs centres.",
       "quantite": 1,
       "unite": "forfait",
-      "prix_unitaire": 8250
+      "prix_unitaire": 3990
     },
     {
       "titre": "Livret de déploiement multi-centres",
@@ -140,7 +118,7 @@
       "description": "Les règles de marque et d'expérience CSL Club réunies dans un livret pour ouvrir un deuxième et un troisième centre : identité, ton, ambiance, standards d'accueil, exemples par support.",
       "quantite": 1,
       "unite": "forfait",
-      "prix_unitaire": 1900
+      "prix_unitaire": 1500
     }
   ],
   "refacturations": [
@@ -150,6 +128,10 @@
     },
     {
       "label": "Frais des activations (lieu, traiteur, matériel, impression)",
+      "estimation": null
+    },
+    {
+      "label": "Production de la ligne de merch",
       "estimation": null
     },
     {
@@ -164,11 +146,11 @@
       "duree": "3 semaines à partir de février 2027"
     },
     {
-      "etape": "Lancement du contenu Instagram et TikTok et du programme KOL",
+      "etape": "Lancement du contenu, de la prise de parole de la fondatrice et des activations hebdomadaires",
       "duree": "Février 2027"
     },
     {
-      "etape": "Relations presse et activation de lancement de la Tower",
+      "etape": "Relations presse autour de la Tower",
       "duree": "Mars à mai 2027"
     },
     {
@@ -177,7 +159,7 @@
     }
   ],
   "conditions": {
-    "paiement": "Roadmap et activation : 30 % à la commande, solde à la livraison. Prestations mensuelles : facturées en début de mois.",
+    "paiement": "Roadmap : 50 % à la commande, 50 % à la livraison. Prestations mensuelles : facturées en début de mois.",
     "hors_brief": "Toute demande hors du périmètre décrit fait l'objet d'un avenant chiffré."
   },
   "projets_refs": [
