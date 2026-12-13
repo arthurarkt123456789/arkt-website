@@ -57,7 +57,7 @@
         "Offert : séquence de conversion des clients ClassPass (email et SMS via bsport)",
         "Offert : suivi mensuel du coût par réservation et des conversions en pack ou abonnement"
       ],
-      "quantite": 6,
+      "quantite": 3,
       "unite": "mois",
       "prix_unitaire": 2200,
       "mensuel": true
@@ -73,7 +73,7 @@
         "Codes de parrainage et suivi des conversions par KOL",
         "Bilan mensuel : participants, contenus générés, abonnements vendus"
       ],
-      "quantite": 6,
+      "quantite": 3,
       "unite": "mois",
       "prix_unitaire": 1400,
       "mensuel": true
@@ -103,7 +103,7 @@
         "Sauvegarde hebdomadaire et surveillance de disponibilité",
         "Jusqu'à 2h de modifications de contenu par mois"
       ],
-      "quantite": 6,
+      "quantite": 3,
       "unite": "mois",
       "prix_unitaire": 250,
       "mensuel": true
@@ -157,11 +157,11 @@
     },
     {
       "etape": "Relations presse autour de la Tower",
-      "duree": "Mars à mai 2027"
+      "duree": "Février à avril 2027"
     },
     {
-      "etape": "Bilan semestriel et roadmap du second semestre",
-      "duree": "Juillet 2027"
+      "etape": "Bilan trimestriel et reconduction",
+      "duree": "Fin avril 2027"
     }
   ],
   "conditions": {
