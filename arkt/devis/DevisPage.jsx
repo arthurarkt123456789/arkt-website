@@ -296,7 +296,7 @@ export default function DevisPage({ devis }) {
                     <h3 className="dv-lot-title">{l.titre}</h3>
                     {l.description && <p>{l.description}</p>}
                     {l.livrables?.length > 0 && (
-                      <ul className="dv-chips">{l.livrables.map((x, j) => <li key={j}>{x}</li>)}</ul>
+                      <ul className="dv-chips">{l.livrables.map((x, j) => <li key={j} className={/^Offert\s*:/.test(x) ? "dv-chip-offert" : undefined}>{x}</li>)}</ul>
                     )}
                     {l.etapes?.length > 0 && (
                       <div className="dv-lot-etapes">

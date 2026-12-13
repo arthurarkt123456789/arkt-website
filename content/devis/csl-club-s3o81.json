@@ -59,7 +59,7 @@
       ],
       "quantite": 3,
       "unite": "mois",
-      "prix_unitaire": 2200,
+      "prix_unitaire": 2400,
       "mensuel": true
     },
     {
@@ -75,7 +75,7 @@
       ],
       "quantite": 3,
       "unite": "mois",
-      "prix_unitaire": 1400,
+      "prix_unitaire": 900,
       "mensuel": true
     },
     {

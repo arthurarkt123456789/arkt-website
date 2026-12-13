@@ -367,3 +367,5 @@ html.js .dv-reveal.in { opacity: 1; transform: none; }
 .dv-remise-recap-t strong { font-size: clamp(24px, 2.6vw, 32px); }
 @media (max-width: 720px) { .dv-remise-banner { border-radius: 18px; } }
 .dv-tot-remise th, .dv-tot-remise td { color: var(--accent) !important; font-weight: 600; }
+
+.dv-chips li.dv-chip-offert { background: #F2533F; border-color: #F2533F; color: #15140F; font-weight: 500; }
