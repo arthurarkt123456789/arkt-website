@@ -57,11 +57,11 @@
       "mensuel": true
     },
     {
-      "titre": "Activation locale hebdomadaire et influence",
+      "titre": "Activation locale mensuelle et influence",
       "tarif_id": "activation",
-      "description": "Une activation par semaine, choisie chaque mois avec vous dans une liste de formats que l'équipe ARKT sait conduire. Certaines sont légères, d'autres plus ambitieuses. Toutes alimentent le contenu, font venir de nouveaux visages au studio et se terminent par une offre en direct. Le programme s'appuie sur des KOL (Key Opinion Leaders) : des créateurs de contenu et des personnalités marseillaises dont la parole compte auprès de votre clientèle (sport, bien-être, mode, lifestyle). Ils pratiquent au studio sur la durée et disposent d'un code de parrainage. Le code mesure ce que chacun rapporte en abonnements.",
+      "description": "Une activation par mois, choisie avec vous dans une liste de formats que l'équipe ARKT sait conduire. Toutes alimentent le contenu, font venir de nouveaux visages au studio et se terminent par une offre en direct. Le programme s'appuie sur des KOL (Key Opinion Leaders) : des créateurs de contenu et des personnalités marseillaises dont la parole compte auprès de votre clientèle (sport, bien-être, mode, lifestyle). Ils pratiquent au studio sur la durée et disposent d'un code de parrainage. Le code mesure ce que chacun rapporte en abonnements.",
       "livrables": [
-        "4 activations par mois, conçues, organisées et coordonnées par ARKT",
+        "1 activation par mois, conçue, organisée et coordonnée par ARKT",
         "Formats possibles : soirée influence autour de la Tower, session privée KOL, partenariat avec un hôtel, un concept store ou une marque de sport premium, ligne de merch CSL Club (design et suivi de fabrication), brunch ou collab au Wellness Bar, guest coach, open class entreprise, jeu concours croisé avec un partenaire",
         "Cercle de 4 à 6 KOL : sélection, négociation, brief, suivi des contenus",
         "Codes de parrainage et suivi des conversions par KOL",
@@ -146,7 +146,7 @@
       "duree": "3 semaines à partir de février 2027"
     },
     {
-      "etape": "Lancement du contenu, de la prise de parole de la fondatrice et des activations hebdomadaires",
+      "etape": "Lancement du contenu, de la prise de parole de la fondatrice et des activations mensuelles",
       "duree": "Février 2027"
     },
     {
