@@ -11,7 +11,7 @@
     "email": ""
   },
   "accroche": "Faire de CSL Club la référence premium du Reformer à Marseille et remplir le studio avec des membres en direct.",
-  "contexte": "CSL Club, c'est 17 rue Jules Moulet dans le 6e arrondissement de Marseille. Pilates Reformer, Tower et méthode Lagree, sur machines dédiées, avec un Wellness Bar. Une ambiance travaillée : lumière tamisée, son enveloppant, coachs qui suivent chaque membre. Le studio réserve via bsport et est aussi distribué sur ClassPass. L'offre Reformer se densifie à Marseille, avec l'arrivée de réseaux nationaux. La Tower est un avantage que peu de studios proposent. L'ambition est de passer à 2 ou 3 centres dans le wellness. Le démarrage est prévu en février 2027.",
+  "contexte": "CSL Club, c'est 17 rue Jules Moulet dans le 6e arrondissement de Marseille. Pilates Reformer, Tower et méthode Lagree, sur machines dédiées, avec un Wellness Bar. Une ambiance travaillée : lumière tamisée, son enveloppant, coachs qui suivent chaque membre. Le studio réserve via bsport et est aussi distribué sur ClassPass. L'offre Reformer se densifie à Marseille, avec l'arrivée de réseaux nationaux. La Tower est un avantage que peu de studios proposent. L'ambition est de passer à 2 ou 3 centres dans le wellness. Le démarrage est prévu en février 2027. ARKT propose d'en prendre la direction marketing externalisée : une équipe qui pense, produit et pilote, avec un seul interlocuteur.",
   "enjeux": [
     "Gagner en visibilité auprès d'une clientèle premium à Marseille.",
     "Sortir de ClassPass : convertir les réservations agrégateur en abonnements et packs vendus en direct.",
@@ -39,9 +39,9 @@
       "prix_unitaire": 3500
     },
     {
-      "titre": "Contenu Instagram et TikTok, prise de parole de la fondatrice et de l'équipe",
+      "titre": "Direction marketing externalisée : contenu, prise de parole et acquisition",
       "tarif_id": "accompagnement-com",
-      "description": "ARKT produit et publie le contenu du studio chaque mois sur Instagram et TikTok. Une demi-journée de tournage par mois au studio pour capter l'ambiance CSL : lumière, son, gestes techniques sur Reformer et Tower. La fondatrice prend la parole sur ses propres comptes : sa vision du mouvement, les coulisses du studio, l'ambition de plusieurs centres. Les coachs interviennent face caméra sur leur méthode et leurs conseils. ARKT écrit, filme et monte. La fondatrice et l'équipe valident et publient en quelques minutes.",
+      "description": "ARKT produit et publie le contenu du studio chaque mois sur Instagram et TikTok. Une demi-journée de tournage par mois au studio pour capter l'ambiance CSL : lumière, son, gestes techniques sur Reformer et Tower. La fondatrice prend la parole sur ses propres comptes : sa vision du mouvement, les coulisses du studio, l'ambition de plusieurs centres. Les coachs interviennent face caméra sur leur méthode et leurs conseils. ARKT écrit, filme et monte. La fondatrice et l'équipe valident et publient en quelques minutes. ARKT pilote aussi l'acquisition en direct, offerte dans ce lot (valeur 650 € HT par mois) : des campagnes Meta locales vers une offre d'entrée réservable sur bsport, et une séquence de messages qui amène chaque client venu par ClassPass vers un pack ou un abonnement.",
       "livrables": [
         "Calendrier éditorial mensuel validé avant le 25 du mois précédent",
         "8 publications Instagram par mois sur le compte du studio (posts et carrousels)",
@@ -51,7 +51,11 @@
         "Interventions de l'équipe : 2 formats coachs par mois (conseil, technique, portrait)",
         "1 demi-journée de tournage photo et vidéo par mois au studio",
         "Modération et réponses aux commentaires et messages",
-        "Reporting mensuel et point de 45 minutes"
+        "Reporting mensuel et point de 45 minutes",
+        "Offert : création et pilotage des campagnes Meta locales (ciblage, visuels, textes, optimisation)",
+        "Offert : offre d'entrée en direct et page de réservation dédiée",
+        "Offert : séquence de conversion des clients ClassPass (email et SMS via bsport)",
+        "Offert : suivi mensuel du coût par réservation et des conversions en pack ou abonnement"
       ],
       "quantite": 6,
       "unite": "mois",
@@ -72,21 +76,6 @@
       "quantite": 6,
       "unite": "mois",
       "prix_unitaire": 1400,
-      "mensuel": true
-    },
-    {
-      "titre": "Acquisition directe et conversion des clients ClassPass",
-      "tarif_id": "suivi-leger",
-      "description": "Le levier qui remplace ClassPass. ARKT pilote des campagnes Meta locales qui envoient vers une offre d'entrée réservable en direct sur bsport. En parallèle, chaque client venu par ClassPass reçoit une séquence de messages qui l'amène vers un pack ou un abonnement. Les résultats sont suivis chaque mois dans le tableau de bord de la roadmap.",
-      "livrables": [
-        "Création et pilotage des campagnes Meta locales (ciblage, visuels, textes, optimisation)",
-        "Offre d'entrée en direct et page de réservation dédiée",
-        "Séquence de conversion des clients ClassPass (email et SMS via bsport)",
-        "Suivi mensuel : coût par réservation, conversions en pack ou abonnement"
-      ],
-      "quantite": 6,
-      "unite": "mois",
-      "prix_unitaire": 650,
       "mensuel": true
     },
     {
