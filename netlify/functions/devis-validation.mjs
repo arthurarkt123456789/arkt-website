@@ -50,7 +50,7 @@ export const handler = async (event) => {
   }
 
   const lignes = [
-    ...(devis.lots || []).map((l) => [l.titre, eur(lineTotal(l))]),
+    ...(devis.lots || []).map((l) => [l.mensuel ? `${l.titre} (${l.quantite} mois)` : l.titre, l.mensuel ? `${eur(l.prix_unitaire)} / mois` : eur(lineTotal(l))]),
     ...options.map((i) => [`Option : ${devis.options[i].titre}`, eur(lineTotal(devis.options[i]))]),
   ];
   if (t.remise > 0) lignes.push([devis.remise?.label || "Remise", `− ${eur(t.remise)}`]);
@@ -58,9 +58,10 @@ export const handler = async (event) => {
   const table = `
 <table style="width:100%;border-collapse:collapse;font-size:14px">
   ${lignes.map(([a, b]) => `<tr><td style="padding:8px 0;border-bottom:1px solid #eee">${esc(a)}</td><td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right;white-space:nowrap">${esc(b)} HT</td></tr>`).join("")}
-  <tr><td style="padding:10px 0"><strong>Total HT</strong></td><td style="padding:10px 0;text-align:right"><strong>${eur(t.ht)}</strong></td></tr>
+  <tr><td style="padding:10px 0"><strong>${t.mensuel > 0 ? "Total partie fixe HT" : "Total HT"}</strong></td><td style="padding:10px 0;text-align:right"><strong>${eur(t.ht)}</strong></td></tr>
   <tr><td style="padding:4px 0;color:#666">TVA ${Math.round(t.taux * 100)} %</td><td style="padding:4px 0;text-align:right;color:#666">${eur(t.tva)}</td></tr>
   <tr><td style="padding:4px 0"><strong>Total TTC</strong></td><td style="padding:4px 0;text-align:right"><strong>${eur(t.ttc)}</strong></td></tr>
+  ${t.mensuel > 0 ? `<tr><td style="padding:10px 0"><strong>Mensuel HT</strong></td><td style="padding:10px 0;text-align:right"><strong>${eur(t.mensuel)} / mois</strong></td></tr>` : ""}
 </table>`;
 
   const lien = `${SITE}/devis/${slug}/`;

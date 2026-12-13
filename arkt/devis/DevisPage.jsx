@@ -184,7 +184,7 @@ export default function DevisPage({ devis }) {
               )}
               <div><dt>Émise le</dt><dd>{fmtDate(d.date)}</dd></div>
               <div><dt>Valable jusqu'au</dt><dd>{fmtDate(exp)}</dd></div>
-              <div><dt>Investissement</dt><dd>{base.remise > 0 && <s className="dv-strike">{eur(base.brut)}</s>}{eur(base.ht)} HT</dd></div>
+              <div><dt>Investissement</dt><dd>{base.remise > 0 && <s className="dv-strike">{eur(base.brut)}</s>}{eur(base.ht)} HT{base.mensuel > 0 && <> + {eur(base.mensuel)} HT / mois</>}</dd></div>
               {d.version_precedente && (
                 <div><dt>Révision</dt><dd>V2 · <a href={d.version_precedente} className="dv-hero-v-link">Voir la V1</a></dd></div>
               )}
@@ -366,8 +366,17 @@ export default function DevisPage({ devis }) {
                     )}
                   </div>
                   <div className="dv-lot-price">
-                    <strong>{eur(lineTotal(l))} <small>HT</small></strong>
-                    {unitLabel(l) && <span>{unitLabel(l)}</span>}
+                    {l.mensuel ? (
+                      <>
+                        <strong>{eur(l.prix_unitaire)} <small>HT / mois</small></strong>
+                        <span>Engagement {l.quantite} mois</span>
+                      </>
+                    ) : (
+                      <>
+                        <strong>{eur(lineTotal(l))} <small>HT</small></strong>
+                        {unitLabel(l) && <span>{unitLabel(l)}</span>}
+                      </>
+                    )}
                   </div>
                 </article>
               ))}
@@ -612,6 +621,7 @@ export default function DevisPage({ devis }) {
             <div className="dv-reveal">
               <Eyebrow>Investissement</Eyebrow>
               <h2 className="dv-display dv-h2">{totals.remise > 0 && <s className="dv-strike">{eur(totals.brut)}</s>}{eur(totals.ht)} HT</h2>
+              {totals.mensuel > 0 && <p style={{ fontSize: "22px", fontWeight: 500, margin: "8px 0 0" }}>puis {eur(totals.mensuel)} HT / mois</p>}
               {totals.remise > 0 && (
                 <div className="dv-remise-banner dv-remise-banner-light">
                   <span className="dv-remise-tag">{remiseLabel}</span>
@@ -620,7 +630,7 @@ export default function DevisPage({ devis }) {
               )}
               <table className="dv-totals">
                 <tbody>
-                  {(d.lots || []).map((l, i) => (
+                  {(d.lots || []).map((l, i) => l.mensuel ? null : (
                     <tr key={i} className="dv-tot-lot">
                       <th>{String(i + 1).padStart(2, "0")} · {l.titre}</th>
                       <td>{eur(lineTotal(l))}</td>
@@ -628,7 +638,7 @@ export default function DevisPage({ devis }) {
                   ))}
                   {totals.opts > 0 && <tr><th>Options retenues</th><td>{eur(totals.opts)}</td></tr>}
                   {totals.remise > 0 && <tr className="dv-tot-remise"><th>{d.remise?.label || "Remise"}</th><td>− {eur(totals.remise)}</td></tr>}
-                  <tr className="dv-tot-ht"><th>Total Phase 1 HT</th><td>{eur(totals.ht)}</td></tr>
+                  <tr className="dv-tot-ht"><th>{totals.mensuel > 0 ? "Total partie fixe HT" : "Total Phase 1 HT"}</th><td>{eur(totals.ht)}</td></tr>
                   <tr><th>TVA {Math.round(totals.taux * 100)} %</th><td>{eur(totals.tva)}</td></tr>
                   <tr className="dv-tot-ttc"><th>Total TTC</th><td>{eur(totals.ttc)}</td></tr>
                 </tbody>
@@ -639,10 +649,13 @@ export default function DevisPage({ devis }) {
                   <span>{eur(d.entry_point.prix)} HT</span>
                 </div>
               )}
-              {selected.some((i) => d.options?.[i]?.mensuel) && (
+              {totals.mensuel > 0 && (
                 <div className="dv-refact">
-                  <div className="dv-sub-s">Engagement mensuel, hors total</div>
+                  <div className="dv-sub-s">Accompagnement mensuel, hors total</div>
                   <ul>
+                    {(d.lots || []).filter((l) => l.mensuel).map((l, i) => (
+                      <li key={`l${i}`}><span>{l.titre} · {l.quantite} mois</span><span>{eur(l.prix_unitaire)} HT / mois</span></li>
+                    ))}
                     {selected.filter((i) => d.options?.[i]?.mensuel).map((i) => {
                       const o = d.options[i];
                       return <li key={i}><span>{o.titre}</span><span>{eur(o.prix_unitaire)} HT / mois</span></li>;
@@ -699,7 +712,7 @@ export default function DevisPage({ devis }) {
                     <input type="checkbox" checked={form.accepte} onChange={set("accepte")} />
                     <span>
                       Je valide la proposition{d.numero ? ` ${d.numero}` : ""} de {d.client?.societe ? `${d.client.societe} ` : ""}pour un montant de{" "}
-                      <strong>{eur(totals.ht)} HT</strong> ({eur(totals.ttc)} TTC) et j'en accepte les conditions.
+                      <strong>{eur(totals.ht)} HT</strong> ({eur(totals.ttc)} TTC){totals.mensuel > 0 && <>, puis <strong>{eur(totals.mensuel)} HT par mois</strong> selon les durées indiquées,</>} et j'en accepte les conditions.
                     </span>
                   </label>
                   {error && <p className="dv-error" role="alert">{error}</p>}

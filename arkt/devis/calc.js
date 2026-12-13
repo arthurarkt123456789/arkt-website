@@ -7,7 +7,9 @@ export function lineTotal(l) {
 }
 
 export function computeTotals(devis, selected = []) {
-  const lots = (devis.lots || []).reduce((s, l) => s + lineTotal(l), 0);
+  const lots = (devis.lots || []).reduce((s, l) => (l.mensuel ? s : s + lineTotal(l)), 0);
+  const mensuel = (devis.lots || []).reduce((s, l) => (l.mensuel ? s + Number(l.prix_unitaire || 0) : s), 0)
+    + (devis.options || []).reduce((s, o, i) => (o.mensuel && selected.includes(i) ? s + Number(o.prix_unitaire || 0) : s), 0);
   const opts = (devis.options || []).reduce((s, o, i) => (!o.mensuel && selected.includes(i) ? s + lineTotal(o) : s), 0);
   const brut = lots + opts;
   let remise = 0;
@@ -18,7 +20,7 @@ export function computeTotals(devis, selected = []) {
   const ht = Math.round((brut - remise) * 100) / 100;
   const taux = devis.tva ?? 0.2;
   const tva = Math.round(ht * taux * 100) / 100;
-  return { lots, opts, brut, remise, ht, taux, tva, ttc: Math.round((ht + tva) * 100) / 100 };
+  return { lots, opts, mensuel, brut, remise, ht, taux, tva, ttc: Math.round((ht + tva) * 100) / 100 };
 }
 
 export function expiry(devis) {
