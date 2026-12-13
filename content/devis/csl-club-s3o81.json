@@ -34,7 +34,7 @@
       ],
       "quantite": 1,
       "unite": "forfait",
-      "prix_unitaire": 2900
+      "prix_unitaire": 3500
     },
     {
       "titre": "Contenu Instagram et TikTok, prise de parole de la fondatrice et de l'équipe",
@@ -53,7 +53,7 @@
       ],
       "quantite": 6,
       "unite": "mois",
-      "prix_unitaire": 1900,
+      "prix_unitaire": 2200,
       "mensuel": true
     },
     {
