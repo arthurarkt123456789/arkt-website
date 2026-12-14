@@ -5,7 +5,15 @@
    ===================================================================== */
 
 /* ---------- Base ---------- */
-html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+html { -webkit-font-smoothing: antialiased; }
+/* Défilement doux natif uniquement quand Lenis n'est pas actif. Avec Lenis, un
+   scroll-behavior « smooth » fausse les mesures de ScrollTrigger à chaque
+   recalcul (redimensionnement de fenêtre, fin de chargement) : les sections
+   épinglées se déclenchent alors au mauvais endroit. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) { scroll-behavior: smooth; }
+}
+html.lenis, html.lenis body { scroll-behavior: auto !important; }
 body {
   margin: 0;
   background: #FAF6F0;
