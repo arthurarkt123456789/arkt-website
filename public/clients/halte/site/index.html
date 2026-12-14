@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HALTE · Maison de soin du visage · 113 rue Paradis, Marseille</title>
+  <meta name="description" content="Halte, maison de soin du visage à Marseille. HydraFacial et microneedling, sur rendez-vous, au 113 rue Paradis (6e)." />
+  <meta name="theme-color" content="#AE3D14" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="Halte" />
+  <meta property="og:title" content="HALTE · Maison de soin du visage" />
+  <meta property="og:description" content="Une maison marseillaise consacrée au visage. 113 rue Paradis, Marseille 6e. Sur rendez-vous." />
+  <!-- Référencement local : la boutique a pignon sur rue, l'adresse doit être lisible par Google.
+       À compléter à l'ouverture : telephone, url, openingHoursSpecification, geo. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "Halte",
+    "slogan": "Maison de soin solaire & singulière",
+    "description": "Maison de soin du visage à Marseille : HydraFacial et microneedling, sur rendez-vous.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "113 rue Paradis",
+      "postalCode": "13006",
+      "addressLocality": "Marseille",
+      "addressCountry": "FR"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    /* Pose la classe .anim avant le premier rendu (évite tout clignotement).
+       Filet de sécurité : si le JS principal ne s'exécute pas, on retire .anim
+       au chargement pour tout afficher en état final (rien ne reste invisible). */
+    (function () {
+      var d = document.documentElement;
+      try {
+        if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        d.classList.add("anim");
+        window.addEventListener("load", function () {
+          setTimeout(function () {
+            if (!d.classList.contains("anim-ready")) d.classList.remove("anim");
+          }, 300);
+        });
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+<script>
+/* Aperçu dans l'espace client ARKT : le site complet s'ouvre directement.
+   ?attente affiche la page d'attente publique. Le formulaire est simulé. */
+(function(){
+  try{
+    if(/[?&]attente/.test(location.search)) sessionStorage.removeItem("halte_access_ok");
+    else sessionStorage.setItem("halte_access_ok","1");
+  }catch(e){}
+  var f=window.fetch;
+  window.fetch=function(u,o){
+    if(u==="/"&&o&&o.method==="POST") return Promise.resolve(new Response("",{status:200}));
+    return f.apply(this,arguments);
+  };
+})();
+</script>
+
+
+  <!-- ===================== PAGE D'ATTENTE (avant ouverture) =====================
+       Visible par tous tant que le site complet n'est pas ouvert : adresse, date
+       d'ouverture, inscription pour être prévenu. Le code d'accès reste disponible
+       sous « Accès équipe » pour consulter le site complet.
+       Formulaire : Netlify Forms (nom « ouverture »). À activer une fois dans
+       Netlify > Forms > Enable form detection. -->
+  <div class="gate" id="gate" aria-label="Halte, ouverture prochaine">
+    <div class="gate__panel">
+      <span class="gate__mark">HALTE</span>
+      <p class="gate__hint">Maison de soin solaire &amp; singulière</p>
+      <div class="gate__open">
+        <p class="gate__date">Ouverture mi-février 2027</p>
+        <p class="gate__addr">113 rue Paradis · Marseille 6<sup>e</sup></p>
+      </div>
+      <form class="gate__form" name="ouverture" method="POST" data-netlify="true" netlify-honeypot="site" data-notify>
+        <input type="hidden" name="form-name" value="ouverture" />
+        <p hidden><label>Ne pas remplir <input name="site" tabindex="-1" autocomplete="off" /></label></p>
+        <input class="gate__input" type="email" name="email" required autocomplete="email"
+               placeholder="Votre adresse email" aria-label="Votre adresse email" />
+        <button class="gate__btn" type="submit">Me prévenir</button>
+        <p class="gate__msg" role="status" data-notify-msg hidden></p>
+      </form>
+      <p class="gate__legal">Votre adresse sert uniquement à vous annoncer l’ouverture des rendez-vous.</p>
+
+      <details class="gate__access">
+        <summary>Accès équipe</summary>
+        <form class="gate__form" id="gate-form" autocomplete="off">
+          <input class="gate__input" id="gate-input" type="password" inputmode="text"
+                 placeholder="Code d’accès" aria-label="Code d’accès" />
+          <button class="gate__btn gate__btn--ghost" type="submit">Entrer</button>
+        </form>
+        <p class="gate__error" id="gate-error" hidden>Code incorrect</p>
+      </details>
+    </div>
+  </div>
+
+  <a class="book-fab" href="#reserver">Prendre rendez-vous <span class="book-fab__arrow">→</span></a>
+
+  <div class="page">
+
+    <!-- ===================== HERO ===================== -->
+    <header class="hero">
+      <div class="hero__bg-wrap">
+        <video class="hero__video" autoplay muted playsinline preload="auto" poster="assets/gradient.png">
+          <source src="assets/hero-1.mp4" type="video/mp4">
+        </video>
+        <video class="hero__video" muted playsinline preload="none">
+          <source src="assets/face-1.mp4" type="video/mp4">
+        </video>
+        <video class="hero__video" muted playsinline preload="none">
+          <source src="assets/hero-2.mp4" type="video/mp4">
+        </video>
+        <video class="hero__video" muted playsinline preload="none">
+          <source src="assets/face-2.mp4" type="video/mp4">
+        </video>
+        <video class="hero__video" muted playsinline preload="none">
+          <source src="assets/hero-3.mp4" type="video/mp4">
+        </video>
+        <video class="hero__video" muted playsinline preload="none">
+          <source src="assets/face-3.mp4" type="video/mp4">
+        </video>
+        <video class="hero__video" muted playsinline preload="none">
+          <source src="assets/prov-3.mp4" type="video/mp4">
+        </video>
+        <video class="hero__video" muted playsinline preload="none">
+          <source src="assets/hero-5.mp4" type="video/mp4">
+        </video>
+        <video class="hero__video" muted playsinline preload="none">
+          <source src="assets/prov-4.mp4" type="video/mp4">
+        </video>
+        <video class="hero__video" muted playsinline preload="none">
+          <source src="assets/hero-6.mp4" type="video/mp4">
+        </video>
+        <div class="hero__overlay"></div>
+      </div>
+
+      <div class="hero__top">
+        <div class="hero__menu">
+          <button type="button" class="hero__nav-toggle" aria-expanded="false" aria-controls="hero-nav">Menu</button>
+          <nav class="hero__nav" id="hero-nav" aria-label="Sections">
+            <a href="#prestations">Prestations</a>
+            <a href="#reserver">Réservation</a>
+            <a href="#le-lieu">Le lieu</a>
+            <a href="#adresse">Adresse</a>
+            <a href="#temoignages">Témoignages</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+        <div class="hero__lang">
+          <span class="is-active">FR</span>
+          <span class="is-inactive">EN</span>
+        </div>
+      </div>
+
+      <div class="hero__center">
+        <h1 class="hero__mark" data-hero-mark><img class="hero__logo" src="assets/logo-halte.png" alt="HALTE" /></h1>
+        <p class="hero__open"><span>Ouverture mi-février 2027</span><a href="#adresse">113 rue Paradis · Marseille 6<sup>e</sup></a></p>
+      </div>
+
+      <div class="hero__bottom">
+        <p class="hero__intro">Une maison marseillaise consacrée au visage. On y confie sa peau à des mains expertes et à des protocoles parmi les plus avancés, dans un lieu qui a la chaleur et la lumière du Sud. On en repart la peau apaisée, l’éclat ravivé, avec le désir d’y revenir.</p>
+        <div class="hero__discover">
+          <span>Découvrir</span>
+          <span class="hero__line"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================== TITRE ===================== -->
+    <section class="s-title" data-screen-label="Titre">
+      <div class="s-title__grid">
+        <div>
+          <h2 class="s-title__h s-title__h--single" data-anim><span class="title-line title-line--1"><span class="title-line__inner">Le temps de se retrouver.</span></span></h2>
+        </div>
+        <div class="s-title__col" data-reveal>
+          <p class="s-title__lead">Le nom porte une intention simple : s’arrêter, le temps d’un soin, pour se retrouver.</p>
+          <p class="s-title__lead">Une équipe restreinte, quelques cabines, des protocoles choisis un par un pour ce qu’ils font à la peau. Quelqu’un vous appelle par votre prénom, regarde votre peau longuement, et choisit le soin avec vous. La technologie travaille, la main décide.</p>
+          <p class="s-title__lead">L’éclat se voit dès le lendemain. La fermeté vient vers la troisième semaine. Le reste vous appartient.</p>
+          <p class="s-title__sig">Halte.</p>
+          <a class="cta--link" href="#reserver">Prendre rendez-vous <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PRÉOCCUPATIONS ===================== -->
+    <section class="s-concerns" data-screen-label="Préoccupations">
+      <div class="s-concerns__head" data-reveal>
+        <p class="eyebrow">Ce qui vous amène</p>
+      </div>
+      <div class="s-concerns__track-wrap" id="concerns-track-wrap">
+        <div class="s-concerns__track">
+          <div class="concern">
+            <span class="concern__num">01</span>
+            <h3 class="concern__title">Le teint terne</h3>
+            <p class="concern__text">La peau ne rayonne plus. L'éclat s'est effacé sans qu'on sache exactement quand. Un HydraFacial le ramène en une séance.</p>
+            <span class="concern__tag">HydraFacial</span>
+          </div>
+          <div class="concern">
+            <span class="concern__num">02</span>
+            <h3 class="concern__title">L'air fatigué</h3>
+            <p class="concern__text">Le visage accuse ce que le corps ressent. Cernes, grisaille, traits tirés. Le soin remet la circulation en route et redonne du relief.</p>
+            <span class="concern__tag">HydraFacial</span>
+          </div>
+          <div class="concern">
+            <span class="concern__num">03</span>
+            <h3 class="concern__title">Les premiers signes</h3>
+            <p class="concern__text">Une ride d'expression qui reste, une légère perte de contour. Le Microneedling réactive la production de collagène là où elle ralentit.</p>
+            <span class="concern__tag">Microneedling</span>
+          </div>
+          <div class="concern">
+            <span class="concern__num">04</span>
+            <h3 class="concern__title">La peau qui tire</h3>
+            <p class="concern__text">Inconfort, tiraillements, déshydratation. L'HydraFacial restaure le film hydrolipidique et rétablit le confort en profondeur.</p>
+            <span class="concern__tag">HydraFacial</span>
+          </div>
+          <div class="concern">
+            <span class="concern__num">05</span>
+            <h3 class="concern__title">Les pores dilatés</h3>
+            <p class="concern__text">Les pores s'accumulent et s'élargissent avec le temps. L'extraction douce de l'HydraFacial libère les impuretés sans agresser.</p>
+            <span class="concern__tag">HydraFacial</span>
+          </div>
+          <div class="concern">
+            <span class="concern__num">06</span>
+            <h3 class="concern__title">La perte de fermeté</h3>
+            <p class="concern__text">Le visage s'affaisse légèrement, l'ovale se relâche. Le Microneedling relance la synthèse de collagène et raffermit sur la durée.</p>
+            <span class="concern__tag">Microneedling</span>
+          </div>
+          <div class="concern">
+            <span class="concern__num">07</span>
+            <h3 class="concern__title">Les taches</h3>
+            <p class="concern__text">Taches solaires, post-inflammatoires, irrégularités du teint. Le Microneedling travaille en profondeur pour homogénéiser le grain.</p>
+            <span class="concern__tag">Microneedling</span>
+          </div>
+        </div>
+      </div>
+      <div class="s-concerns__cta" data-reveal>
+        <a class="cta--link" href="#reserver">Vous vous reconnaissez ? Prenez rendez-vous <span>→</span></a>
+      </div>
+    </section>
+
+    <!-- ===================== HALTE / PRESTATIONS ===================== -->
+    <section class="s-presta" id="prestations" data-screen-label="Halte / Prestations">
+      <div class="presta-stage">
+        <figure class="presta-photo">
+          <img src="assets/skin.png" alt="Portrait, peau lumineuse" />
+        </figure>
+
+        <div class="presta-intro">
+          <p class="eyebrow eyebrow--muted">Ce qu’est Halte</p>
+          <h3 class="s-presta__h">Une maison consacrée au soin du visage.</h3>
+          <p class="s-presta__p">Nous avons choisi nos protocoles pour ce qu’ils font à la peau, pas pour ce qu’ils permettent de raconter. Nous avons choisi de recevoir peu de monde, pour recevoir bien.</p>
+        </div>
+
+        <div class="presta-list">
+          <p class="eyebrow eyebrow--muted-mb">Les prestations</p>
+
+          <a class="presta" href="#reserver">
+            <span class="presta__num">01</span>
+            <span class="presta__body">
+              <span class="presta__name">HydraFacial</span>
+              <span class="presta__note">Nettoyage, exfoliation, extraction, hydratation · éclat immédiat</span>
+            </span>
+            <span class="presta__dur">45 min</span>
+          </a>
+          <a class="presta" href="#reserver">
+            <span class="presta__num">02</span>
+            <span class="presta__body">
+              <span class="presta__name">Microneedling</span>
+              <span class="presta__note">Stimulation du collagène · fermeté, texture, éclat en profondeur</span>
+            </span>
+            <span class="presta__dur">60 min</span>
+          </a>
+
+          <p class="presta__foot">Tarifs sur demande · Autres protocoles à venir</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DIAGNOSTIC ===================== -->
+    <section class="s-diag" data-screen-label="Diagnostic">
+      <div class="s-diag__inner" data-reveal>
+        <p class="eyebrow eyebrow--muted">Avant tout soin</p>
+        <h3 class="s-diag__h">Chaque séance commence<br>par un diagnostic.</h3>
+        <p class="s-diag__p">On observe votre peau, on vous écoute, on choisit ensemble le protocole adapté. Pas de formule standard, pas de menu à cocher. Un regard expert sur ce que votre peau dit ce jour-là.</p>
+        <a class="cta" href="#reserver">
+          <span>Prendre rendez-vous</span>
+          <span class="cta__arrow">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================== RÉSERVATION ===================== -->
+    <section class="s-book" id="reserver" data-screen-label="Réservation">
+      <div class="s-book__bg" data-parallax=".12"></div>
+      <div class="overlay"></div>
+      <div class="s-book__content" data-reveal>
+        <p class="eyebrow eyebrow--cream">Sur rendez-vous</p>
+        <h3 class="s-book__h">Offrez-vous<br /><em>une parenthèse</em></h3>
+        <p class="s-book__p">Un temps réservé, une praticienne, un protocole choisi pour votre peau.</p>
+        <!-- Avant ouverture : inscription pour être prévenu (Netlify Forms, nom « ouverture »).
+             À l'ouverture des rendez-vous : remplacer ce formulaire par le bouton
+             de réservation Planity (<a class="cta" href="LIEN_PLANITY">). -->
+        <form class="notify" name="ouverture" method="POST" data-netlify="true" netlify-honeypot="site" data-notify>
+          <input type="hidden" name="form-name" value="ouverture" />
+          <p hidden><label>Ne pas remplir <input name="site" tabindex="-1" autocomplete="off" /></label></p>
+          <input class="notify__input" type="email" name="email" required autocomplete="email"
+                 placeholder="Votre adresse email" aria-label="Votre adresse email" />
+          <button class="cta notify__btn" type="submit">
+            <span>Me prévenir</span>
+            <span class="cta__arrow">→</span>
+          </button>
+          <p class="notify__msg" role="status" data-notify-msg hidden></p>
+        </form>
+        <span class="book-note">Ouverture mi-février 2027 · Les rendez-vous ouvrent d’abord aux inscrits</span>
+      </div>
+    </section>
+
+    <!-- ===================== LE LIEU ===================== -->
+    <section class="s-place" id="le-lieu" data-screen-label="Le lieu">
+      <div class="s-place__intro">
+        <div class="s-place__text" data-reveal>
+          <p class="eyebrow eyebrow--light">Le lieu</p>
+        </div>
+        <h3 class="s-place__title" data-reveal>113 rue Paradis</h3>
+        <p class="s-place__lead" data-reveal>Halte a pignon sur rue, au cœur du 6<sup>e</sup> arrondissement. Une vitrine sur la rue Paradis, une porte que l’on pousse depuis le trottoir. Passé le seuil, la rue s’éloigne et le soin commence.</p>
+        <div class="place-infos" id="adresse" data-reveal>
+          <div class="place-info">
+            <p class="sense__label">Adresse</p>
+            <p class="place-info__text">113 rue Paradis<br />13006 Marseille</p>
+            <a class="cta--link cta--link-dark" href="https://www.google.com/maps/search/?api=1&amp;query=113+rue+Paradis+13006+Marseille" target="_blank" rel="noopener">Itinéraire <span>→</span></a>
+          </div>
+          <div class="place-info">
+            <p class="sense__label">Accès</p>
+            <p class="place-info__text">Métro M1<br />Station Estrangin, à deux pas</p>
+          </div>
+          <div class="place-info">
+            <p class="sense__label">Ouverture</p>
+            <p class="place-info__text">Mi-février 2027<br />Sur rendez-vous, du mardi au samedi</p>
+          </div>
+        </div>
+        <p class="s-place__closing" data-reveal>Halte est née d’une conviction simple : un soin du visage devrait être aussi précis qu’une consultation et aussi agréable qu’un déjeuner de vacances. Ces deux exigences se rencontrent rarement. C’est de là qu’on est parties.</p>
+        <div class="senses" data-reveal>
+          <div class="sense">
+            <p class="sense__label">Sonore</p>
+            <p class="sense__text">Une identité sonore pensée comme un souffle. À l’entrée, la rumeur du dehors s’efface au profit d’une musique lente et de textures chaudes qui accompagnent le relâchement. Le son signe le passage du monde à la parenthèse, et installe d’emblée l’état de pause.</p>
+          </div>
+          <div class="sense">
+            <p class="sense__label">Olfactive</p>
+            <p class="sense__text">Un parfum de lieu, reconnaissable dès le seuil. Des notes solaires et sensorielles, à la fois franches et enveloppantes, qui deviennent la mémoire de Halte. On les retrouve dans l’air et dans une bougie que l’on emporte, pour prolonger la parenthèse chez soi.</p>
+          </div>
+          <div class="sense">
+            <p class="sense__label">Visuelle</p>
+            <p class="sense__text">Une signature solaire et épurée. Lumière dorée, matières naturelles, teintes de terre et beaucoup d’espace, une élégance qui respire. Le logotype, le geste graphique et les lieux racontent la même chose : le calme, la qualité, le soin porté à chaque détail.</p>
+          </div>
+        </div>
+      </div>
+      <div class="s-place__moodboard">
+        <figure class="s-place__mb" data-reveal>
+          <img src="assets/lavender-hand.jpg" alt="Main effleurant un champ de lavande" />
+        </figure>
+        <figure class="s-place__mb" data-reveal>
+          <img src="assets/olive-wall.jpg" alt="Ombres de branches d’olivier sur un mur chaud" />
+        </figure>
+        <figure class="s-place__mb" data-reveal>
+          <img src="assets/sun-face.jpg" alt="Visage au soleil, ombres de feuillage sur la peau" />
+        </figure>
+        <figure class="s-place__mb" data-reveal>
+          <img src="assets/linen-water.png" alt="Silhouette en lin au bord de l’eau, lumière dorée" />
+        </figure>
+        <figure class="s-place__mb s-hide-mobile" data-reveal>
+          <img src="assets/silhouette-sunset.png" alt="Silhouette face à la mer au coucher du soleil" />
+        </figure>
+      </div>
+      <div class="s-place__cta" data-reveal>
+        <a class="cta" href="#reserver">
+          <span>Réserver une séance</span>
+          <span class="cta__arrow">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================== FONDATRICES ===================== -->
+    <section class="s-team" id="fondatrices" data-screen-label="Fondatrices">
+      <div class="s-team__inner">
+        <div class="s-team__head" data-reveal>
+          <p class="eyebrow eyebrow--muted">Les fondatrices</p>
+          <h2 class="s-team__title">Deux praticiennes, une même exigence.</h2>
+        </div>
+        <div class="s-team__grid">
+          <article class="member" data-reveal>
+            <figure class="member__photo"><img src="assets/skin.png" alt="Portrait d’une fondatrice, photo à remplacer" /></figure>
+            <p class="member__name">Prénom Nom</p>
+            <p class="member__role">Fondatrice &amp; praticienne</p>
+            <p class="member__bio">Formée aux protocoles les plus avancés du soin du visage, elle a fait de la précision du geste sa signature. Pour elle, chaque soin commence par l’écoute.</p>
+          </article>
+          <article class="member" data-reveal>
+            <figure class="member__photo"><img src="assets/sun-face.jpg" alt="Portrait d’une fondatrice, photo à remplacer" /></figure>
+            <p class="member__name">Prénom Nom</p>
+            <p class="member__role">Fondatrice &amp; praticienne</p>
+            <p class="member__bio">Passionnée par l’éclat de la peau et le temps qu’on lui accorde, elle imagine des protocoles sur-mesure. Sa marque de fabrique : la douceur, jamais la hâte.</p>
+          </article>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================== TÉMOIGNAGES ===================== -->
+    <section class="s-quotes" id="temoignages" data-screen-label="Témoignages">
+      <div class="s-quotes__bg" data-parallax=".08"></div>
+      <div class="overlay"></div>
+      <div class="values-wrap" data-reveal>
+          <h3 class="values__title">Ce qui nous anime</h3>
+          <div class="values">
+          <article class="value">
+            <p class="eyebrow eyebrow--cream2">Le travail bien fait</p>
+            <h3 class="value__h">L’exigence du geste</h3>
+            <p class="value__p">Une expertise réelle, des protocoles maîtrisés, un résultat qui se voit sur la peau. L’excellence se prouve dans la justesse, sans esbroufe.</p>
+          </article>
+          <article class="value">
+            <p class="eyebrow eyebrow--cream2">La passion</p>
+            <h3 class="value__h">L’amour du métier</h3>
+            <p class="value__p">On choisit ce métier par goût de la peau et du beau. Cette ferveur se transmet et se ressent dans chaque attention.</p>
+          </article>
+          <article class="value">
+            <p class="eyebrow eyebrow--cream2">La bonne humeur</p>
+            <h3 class="value__h">La lumière en partage</h3>
+            <p class="value__p">Les ondes positives du Sud. Un lieu qui réchauffe, où l’on sourit, où le soin rime avec légèreté.</p>
+          </article>
+          <article class="value">
+            <p class="eyebrow eyebrow--cream2">Le partage et la convivialité</p>
+            <h3 class="value__h">L’hospitalité méridionale</h3>
+            <p class="value__p">Recevoir comme on reçoit chez soi, dans le Sud : avec générosité, attention et le sens du bon moment.</p>
+          </article>
+          <article class="value">
+            <p class="eyebrow eyebrow--cream2">Le fil conducteur</p>
+            <h3 class="value__h">Le Sud sans le folklore.</h3>
+            <p class="value__p">On croit qu’un soin peut être exigeant et léger à la fois. Qu’on peut parler d’éclat en laissant la perfection dehors. Que dans le Sud, recevoir est un métier.</p>
+          </article>
+        </div>
+      </div>
+      <div class="s-quotes__inner">
+        <h3 class="values__title" data-reveal>On y revient</h3>
+        <div class="s-quotes__grid" data-anim>
+          <blockquote class="quote">
+            <p class="quote__text">On y entre pressée, on en ressort au ralenti. La peau, elle aussi, s’est reposée.</p>
+            <footer class="quote__who">Témoignage à valider</footer>
+          </blockquote>
+          <blockquote class="quote">
+            <p class="quote__text">Le geste est précis, jamais brusque. C’est ce que je cherchais depuis longtemps.</p>
+            <footer class="quote__who">Témoignage à valider</footer>
+          </blockquote>
+          <blockquote class="quote">
+            <p class="quote__text">Une adresse qu’on garde pour soi, et qu’on finit par offrir.</p>
+            <footer class="quote__who">Témoignage à valider</footer>
+          </blockquote>
+        </div>
+        <p class="quotes-note" data-reveal>Témoignages à collecter · textes provisoires</p>
+        <div class="s-quotes__cta" data-reveal>
+          <a class="cta--link cta--link-dark" href="#reserver">Prendre rendez-vous <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== INFOS PRATIQUES ===================== -->
+    <footer class="footer" id="contact" data-screen-label="Infos pratiques">
+      <div class="footer__inner">
+        <div class="footer__grid">
+          <div class="footer__col">
+            <p class="eyebrow eyebrow--olive">Adresse</p>
+            <p class="footer__p"><a href="https://www.google.com/maps/search/?api=1&amp;query=113+rue+Paradis+13006+Marseille" target="_blank" rel="noopener">113 rue Paradis<br />13006 Marseille</a></p>
+          </div>
+          <div class="footer__col">
+            <p class="eyebrow eyebrow--olive">Horaires</p>
+            <p class="footer__p">Mardi au samedi<br />10h à 19h<br />Ouverture mi-février 2027</p>
+          </div>
+          <div class="footer__col">
+            <p class="eyebrow eyebrow--olive">Contact</p>
+            <p class="footer__p"><a href="tel:+33000000000">+33 (0)0 00 00 00 00</a><br /><a href="mailto:bonjour@halte.fr">bonjour@halte.fr</a></p>
+          </div>
+          <div class="footer__col">
+            <p class="eyebrow eyebrow--olive">Suivre</p>
+            <p class="footer__p"><a href="#">Instagram</a><br /><a href="#reserver">Réserver</a></p>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <span class="footer__mark">HALTE</span>
+          <span class="footer__copy">© 2027 · Mentions légales</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

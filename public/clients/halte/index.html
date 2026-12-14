@@ -47,6 +47,9 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,38px);margi
 .doc p{font-size:14.5px;line-height:1.6;color:var(--gris);}
 .go{margin-top:auto;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--terracotta);}
 .go::after{content:"  \2192";}
+.doc.site{margin-bottom:10px;background:linear-gradient(135deg,#FFF8E6 0%,#fff 60%);}
+.alt{font-size:13px;margin:0 0 26px 4px;}
+.alt a{color:var(--terracotta);}
 .foot{margin-top:48px;padding-top:20px;border-top:1px solid rgba(27,25,23,.12);font-size:12px;color:var(--gris);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;}
 @media(max-width:700px){.docs{grid-template-columns:1fr;}.mid{padding:56px 0 44px;}}
 </style>
@@ -62,16 +65,23 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,38px);margi
 </header>
 <main>
   <h1>Bonjour Lisa, bonjour Barbara</h1>
-  <p class="intro">Voici les deux documents pour l'ouverture de la boutique. Le plan de lancement couvre la période de décembre à fin mars. Les éléments de marque listent les supports à produire et les informations dont on a besoin avant le 18 décembre.</p>
+  <p class="intro">Voici le site et les deux documents pour l'ouverture de la boutique. Le plan de lancement couvre la période de décembre à fin mars. Les éléments de marque listent les supports à produire et les informations dont on a besoin avant le 18 décembre.</p>
+  <a class="doc site" href="site/">
+    <span class="k">Aperçu</span>
+    <h2>Le site</h2>
+    <p>Le site mis à jour pour la boutique du 113 rue Paradis : adresse, accès, ouverture mi-février, inscription pour être prévenu. La version que verront les visiteurs avant l'ouverture est la page d'attente.</p>
+    <span class="go">Voir le site</span>
+  </a>
+  <p class="alt"><a href="site/?attente">Voir la page d'attente</a></p>
   <div class="docs">
     <a class="doc" href="lancement/">
-      <span class="k">Document 1</span>
+      <span class="k">Document</span>
       <h2>Plan de lancement</h2>
       <p>Le calendrier, le thème de campagne, la vitrine, les voisins, Instagram, les emails, les objectifs et le planning semaine par semaine.</p>
       <span class="go">Lire</span>
     </a>
     <a class="doc" href="elements/">
-      <span class="k">Document 2</span>
+      <span class="k">Document</span>
       <h2>Éléments de marque</h2>
       <p>Carte des soins, affiches, premiers posts Instagram, carte de fidélité, cartes de visite, brochure. Avec la liste de ce qu'on attend de vous.</p>
       <span class="go">Lire</span>
