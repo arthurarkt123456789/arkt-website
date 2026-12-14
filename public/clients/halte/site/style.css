@@ -937,3 +937,4 @@ body, .page { color: #3A2A20; }
 .s-concerns__track { padding-left: var(--gouttiere); padding-right: var(--gouttiere); }
 .s-team__inner, .s-quotes__inner, .footer__inner { max-width: none; }
 .s-place__closing { max-width: 30em; font-weight: 300; color: #3A2A20; }
+.hero__bottom { padding-left: var(--gouttiere); padding-right: var(--gouttiere); }
