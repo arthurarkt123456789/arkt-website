@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Halte · Brochure</title>
+<link rel="icon" href="../img/logo-mask.png">
+<style>
+@font-face{font-family:'Sora';font-weight:200;font-display:swap;src:url("../fonts/sora-200.woff2") format("woff2");}
+@font-face{font-family:'Sora';font-weight:300;font-display:swap;src:url("../fonts/sora-300.woff2") format("woff2");}
+@font-face{font-family:'Sora';font-weight:400;font-display:swap;src:url("../fonts/sora-400.woff2") format("woff2");}
+@font-face{font-family:'Sora';font-weight:500;font-display:swap;src:url("../fonts/sora-500.woff2") format("woff2");}
+@font-face{font-family:'Sora';font-weight:600;font-display:swap;src:url("../fonts/sora-600.woff2") format("woff2");}
+:root{
+  /* Brochure A5, 12 pages, charte Halte : Sora seule, palette terracotta, orange, olive, bleu, beige, jaune pâle. */
+  color-scheme:light;
+  --terracotta:#AE3D14; --orange:#DD7C3E; --jaune:#FFED9F; --olive:#9F9459; --bleu:#D2E5E8; --beige:#EDD6B0;
+  --creme:#FBF5EC; --brun:#3A2A20; --brun2:#6B5545;
+  --sora:'Sora',Helvetica,Arial,sans-serif;
+}
+@page{size:148mm 210mm;margin:0;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#E9E1D6;font-family:var(--sora);font-weight:300;color:var(--brun);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.logo{display:block;aspect-ratio:6/1;background:currentColor;-webkit-mask:url("../img/logo-mask.png") center/contain no-repeat;mask:url("../img/logo-mask.png") center/contain no-repeat;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.book{display:flex;flex-direction:column;align-items:center;gap:28px;padding:80px 16px 60px;}
+.page{width:148mm;height:210mm;position:relative;overflow:hidden;background:var(--creme);box-shadow:0 12px 34px rgba(58,42,32,.18);display:flex;flex-direction:column;page-break-after:always;break-after:page;}
+.pad{padding:16mm 14mm 14mm;}
+.folio{position:absolute;bottom:8mm;left:14mm;right:14mm;display:flex;justify-content:space-between;font-size:6.5pt;letter-spacing:.24em;text-transform:uppercase;opacity:.6;}
+.ey{font-size:6.8pt;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--terracotta);margin-bottom:5mm;}
+h2{font-weight:300;font-size:22pt;line-height:1.12;letter-spacing:-.01em;margin-bottom:6mm;text-wrap:balance;}
+h3{font-weight:500;font-size:9pt;letter-spacing:.02em;margin-bottom:1.5mm;}
+p{font-size:8.6pt;line-height:1.62;margin-bottom:3.2mm;}
+p b{font-weight:500;}
+.lead{font-size:11pt;line-height:1.5;font-weight:300;}
+.img{position:relative;overflow:hidden;}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.cap{position:absolute;left:14mm;bottom:12mm;font-size:6.8pt;letter-spacing:.26em;text-transform:uppercase;font-weight:500;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.35);}
+
+/* 1 couverture */
+.p-cover{background:linear-gradient(162deg,#8F2F0D 0%,var(--terracotta) 24%,var(--orange) 55%,#E9B37A 78%,var(--beige) 100%);color:var(--jaune);justify-content:space-between;padding:14mm;}
+.p-cover .top{font-size:6.8pt;letter-spacing:.3em;text-transform:uppercase;color:#FBE7D4;font-weight:400;}
+.p-cover .mid{display:flex;flex-direction:column;align-items:center;gap:6mm;}
+.p-cover .mid .logo{width:92mm;}
+.p-cover .base{font-size:7.4pt;letter-spacing:.32em;text-transform:uppercase;color:#FFF6E0;font-weight:400;}
+.p-cover .bot{display:flex;justify-content:space-between;font-size:6.8pt;letter-spacing:.22em;text-transform:uppercase;color:#5A2410;font-weight:500;}
+
+/* 2 manifeste */
+.p-mani{background:var(--creme);}
+.p-mani .lead{color:var(--terracotta);margin-bottom:7mm;}
+.p-mani .sig{margin-top:6mm;font-weight:500;color:var(--terracotta);font-size:9pt;}
+
+/* 3 façade */
+.p-full .img{flex:1;}
+.p-full .strip{background:var(--bleu);padding:7mm 14mm 9mm;display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;}
+.p-full .strip p{margin:0;font-size:8.2pt;}
+.p-full .strip .addr{font-weight:500;color:var(--terracotta);font-size:11pt;line-height:1.3;}
+
+/* 4 engagements */
+.p-eng{background:var(--terracotta);color:#FFF3E2;}
+.p-eng .ey{color:var(--jaune);}
+.p-eng h2{color:var(--jaune);}
+.eng{display:flex;flex-direction:column;gap:6mm;margin-top:2mm;}
+.eng div{border-top:.3mm solid rgba(255,237,159,.45);padding-top:4mm;}
+.eng span{display:block;font-size:6.6pt;letter-spacing:.26em;text-transform:uppercase;color:var(--jaune);font-weight:500;margin-bottom:2mm;}
+.eng p{color:#FBE3CF;margin:0;}
+
+/* 5 boutique */
+.p-shop .img.a{height:92mm;}
+.p-shop .pad{padding-top:9mm;}
+.p-shop .duo{display:grid;grid-template-columns:1fr 40mm;gap:6mm;align-items:start;}
+.p-shop .img.b{height:28mm;border-radius:1.5mm;}
+
+/* 6 fondatrices */
+.p-team{background:var(--bleu);}
+.p-team .img{height:78mm;}
+.p-team h2{color:var(--terracotta);}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin:2mm 0 5mm;}
+.names div{border-top:.3mm solid rgba(174,61,20,.35);padding-top:3mm;}
+.names b{display:block;font-weight:500;font-size:10pt;color:var(--terracotta);}
+.names span{font-size:7pt;letter-spacing:.12em;text-transform:uppercase;}
+
+/* 7 soins */
+.p-care{background:var(--creme);}
+.soin{border-top:.3mm solid rgba(58,42,32,.2);padding:5mm 0 4mm;}
+.soin .row{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;}
+.soin h3{font-size:13pt;font-weight:300;color:var(--terracotta);margin:0;}
+.soin .dur{font-size:7pt;letter-spacing:.2em;text-transform:uppercase;font-weight:500;}
+.soin .note{font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:var(--brun2);margin:1.5mm 0 2.5mm;}
+.p-care .img{height:44mm;margin-top:auto;border-radius:1.5mm;}
+
+/* 8-9 visite */
+.p-visit{background:var(--jaune);}
+.p-visit .img{height:86mm;}
+.step{display:grid;grid-template-columns:12mm 1fr;gap:3mm;border-top:.3mm solid rgba(174,61,20,.3);padding:4.5mm 0 1mm;}
+.step .n{font-size:16pt;font-weight:200;color:var(--terracotta);line-height:1;}
+.step .t{font-size:6.6pt;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--terracotta);margin-bottom:1.5mm;}
+.step p{margin:0 0 2mm;}
+
+/* 10 après */
+.p-after{background:var(--olive);color:#FFF8E9;}
+.p-after .img{height:100mm;}
+.p-after .ey{color:var(--jaune);}
+.p-after .lead{color:#FFF8E9;margin-bottom:5mm;}
+.p-after p{color:#F6EFD9;}
+
+/* 11 tarifs */
+.p-price{background:var(--creme);}
+.price{display:flex;justify-content:space-between;gap:4mm;border-top:.3mm solid rgba(58,42,32,.2);padding:4.2mm 0;}
+.price b{font-weight:500;font-size:10pt;display:block;}
+.price span{font-size:7.4pt;color:var(--brun2);}
+.price .v{font-size:9pt;font-weight:500;color:var(--terracotta);white-space:nowrap;text-align:right;}
+.p-price .box{margin-top:auto;background:var(--beige);border-radius:1.5mm;padding:5mm;}
+.p-price .box p{margin:0;font-size:8pt;}
+
+/* 12 dos */
+.p-back{background:var(--terracotta);color:#FFF3E2;justify-content:space-between;padding:16mm 14mm 14mm;}
+.p-back .logo{width:56mm;color:var(--jaune);}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:6mm 8mm;}
+.info span{display:block;font-size:6.6pt;letter-spacing:.26em;text-transform:uppercase;color:var(--jaune);font-weight:500;margin-bottom:2mm;}
+.info p{margin:0;color:#FFF3E2;font-size:8.4pt;}
+.qr{display:flex;gap:6mm;align-items:center;}
+.qr i{width:24mm;height:24mm;border:.4mm dashed rgba(255,237,159,.7);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:6pt;letter-spacing:.18em;text-transform:uppercase;color:var(--jaune);text-align:center;padding:2mm;}
+.qr p{margin:0;font-size:9pt;color:#FFF3E2;}
+.sig2{font-size:7.4pt;letter-spacing:.3em;text-transform:uppercase;color:#FBE3CF;}
+
+.bar{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(251,245,236,.92);backdrop-filter:blur(6px);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;}
+.bar a{color:var(--terracotta);text-decoration:none;}
+@media screen and (max-width:620px){.book{zoom:.62;}}
+@media print{body{background:none;}.bar{display:none;}.book{display:block;padding:0;}.page{box-shadow:none;}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="../">&larr; Espace Halte</a><span>Brochure · A5 · 12 pages</span><a href="Halte-brochure.pdf">PDF</a></div>
+<main class="book">
+
+<!-- 1 -->
+<section class="page p-cover" aria-label="Couverture">
+  <div class="top">Marseille</div>
+  <div class="mid"><span class="logo" role="img" aria-label="HALTE"></span><div class="base">Maison de soin solaire &amp; singulière</div></div>
+  <div class="bot"><span>113 rue Paradis</span><span>Marseille 6<sup>e</sup></span></div>
+</section>
+
+<!-- 2 -->
+<section class="page p-mani pad" aria-label="Halte">
+  <div class="ey">Halte</div>
+  <p class="lead">Halte est une maison consacrée au soin du visage, au 113 rue Paradis à Marseille.</p>
+  <p>Le nom porte une intention simple : ménager, dans le cours des jours, un moment où l'on s'arrête pour se ressourcer.</p>
+  <p>On y confie sa peau à des mains expertes et à des protocoles parmi les plus avancés, choisis pour entretenir l'éclat du visage et accompagner la peau, année après année, dans une vitalité tenue à chaque âge.</p>
+  <p>Chaque soin conjugue la précision du geste et le plaisir de l'instant, dans une lumière que l'on emporte avec soi.</p>
+  <p>On quitte Halte la peau apaisée et l'éclat ravivé, avec le désir d'y revenir.</p>
+  <p class="sig">Halte. Le temps de se retrouver.</p>
+  <div class="folio"><span>Halte</span><span>02</span></div>
+</section>
+
+<!-- 3 -->
+<section class="page p-full" aria-label="La façade">
+  <div class="img"><img style="object-position:74% 50%" src="../img/br/facade.jpg" alt="Façade de Halte, 113 rue Paradis"></div>
+  <div class="strip">
+    <div><p class="addr">113 rue Paradis<br>13006 Marseille</p></div>
+    <p>Une vitrine sur la rue.<br>On y vient sur rendez-vous.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="page p-eng pad" aria-label="Nos engagements">
+  <div class="ey">Nos engagements</div>
+  <h2>Exigeant sur le résultat, doux dans la manière.</h2>
+  <div class="eng">
+    <div><span>L'expertise</span><p>Deux praticiennes formées aux protocoles esthétiques les plus avancés. Un diagnostic de peau avant chaque soin. Le protocole se décide ensuite, avec vous.</p></div>
+    <div><span>Le lieu</span><p>Une boutique sur la rue Paradis, des matières naturelles, des teintes de terre, une lumière dorée. Peu de monde à la fois.</p></div>
+    <div><span>Le temps</span><p>Rien n'est pressé. Le soin dure ce qu'il doit durer. On vous laisse arriver, puis repartir doucement.</p></div>
+  </div>
+  <div class="folio"><span>Halte</span><span>04</span></div>
+</section>
+
+<!-- 5 -->
+<section class="page p-shop" aria-label="La boutique">
+  <div class="img a"><img src="../img/br/salon.jpg" alt="Le salon d'attente"><span class="cap">Le salon</span></div>
+  <div class="pad">
+    <div class="ey">La boutique</div>
+    <div class="duo">
+      <div>
+        <p class="lead" style="margin-bottom:4mm;">Une boutique rue Paradis, dans le 6<sup>e</sup>, à deux pas du métro Estrangin.</p>
+        <p>À l'intérieur, des couleurs de terre, des matières naturelles, de grandes plantes et une lumière dorée. Un comptoir carrelé, un salon pour se poser, des rideaux de lin devant la zone de soins.</p>
+        <p>On reçoit sur rendez-vous, peu de monde à la fois.</p>
+      </div>
+      <div class="img b"><img src="../img/br/accueil.jpg" alt="L'accueil"></div>
+    </div>
+  </div>
+  <div class="folio"><span>Halte</span><span>05</span></div>
+</section>
+
+<!-- 6 -->
+<section class="page p-team" aria-label="Lisa et Barbara">
+  <div class="img"><img src="../img/br/lavender-hand.jpg" alt=""></div>
+  <div class="pad" style="padding-top:9mm;">
+    <div class="ey">Les fondatrices</div>
+    <h2>Deux praticiennes, une même exigence.</h2>
+    <div class="names">
+      <div><b>Lisa Kenifra</b><span>Fondatrice &amp; praticienne</span></div>
+      <div><b>Barbara Daher</b><span>Fondatrice &amp; praticienne</span></div>
+    </div>
+    <p>Infirmières de formation, Lisa et Barbara ont mis la rigueur du soin au service du visage. Chaque rendez-vous est mené par l'une d'elles, du diagnostic au dernier geste.</p>
+  </div>
+  <div class="folio"><span>Halte</span><span>06</span></div>
+</section>
+
+<!-- 7 -->
+<section class="page p-care pad" aria-label="Les soins">
+  <div class="ey">Les soins</div>
+  <h2>Deux protocoles, choisis pour ce qu'ils font à la peau.</h2>
+  <div class="soin">
+    <div class="row"><h3>HydraFacial</h3><span class="dur">45 min</span></div>
+    <div class="note">Nettoyage · exfoliation · extraction · hydratation</div>
+    <p>Un soin en plusieurs temps qui nettoie la peau en profondeur et l'hydrate. Le grain s'affine, le teint s'éclaircit, l'éclat se voit dès la sortie.</p>
+  </div>
+  <div class="soin">
+    <div class="row"><h3>Microneedling</h3><span class="dur">60 min</span></div>
+    <div class="note">Stimulation du collagène</div>
+    <p>Des micro-stimulations qui relancent la production de collagène. Fermeté, texture, éclat en profondeur. Les résultats s'installent au fil des séances.</p>
+  </div>
+  <div class="img"><img src="../img/br/sun-face.jpg" alt=""></div>
+  <div class="folio" style="position:static;margin-top:4mm;"><span>Halte</span><span>07</span></div>
+</section>
+
+<!-- 8 -->
+<section class="page p-visit" aria-label="Une visite">
+  <div class="img"><img src="../img/br/soins.jpg" alt="La zone de soins"><span class="cap">La zone de soins</span></div>
+  <div class="pad" style="padding-top:9mm;">
+    <div class="ey">Une visite</div>
+    <div class="step"><span class="n">01</span><div><div class="t">L'arrivée</div><p>On vous accueille par votre prénom. On vous propose de quoi boire et on vous laisse le temps d'arriver.</p></div></div>
+    <div class="step"><span class="n">02</span><div><div class="t">Le diagnostic</div><p>Lisa ou Barbara regarde votre peau, vous écoute et vous explique. Le protocole du jour se choisit ensemble.</p></div></div>
+  </div>
+  <div class="folio"><span>Halte</span><span>08</span></div>
+</section>
+
+<!-- 9 -->
+<section class="page p-visit pad" aria-label="Une visite, suite">
+  <div class="ey">Une visite</div>
+  <div class="step"><span class="n">03</span><div><div class="t">Le soin</div><p>La lumière baisse, la musique ralentit. Vous n'avez plus rien à faire. Les gestes s'enchaînent avec précision.</p></div></div>
+  <div class="step"><span class="n">04</span><div><div class="t">Le retour</div><p>On vous laisse revenir doucement. Quelques conseils pour prolonger le soin chez vous, le prochain rendez-vous si vous le souhaitez.</p></div></div>
+  <div class="img" style="height:86mm;margin-top:auto;border-radius:1.5mm;"><img src="../img/br/silhouette-sunset.jpg" alt=""></div>
+  <div class="folio" style="position:static;margin-top:4mm;"><span>Halte</span><span>09</span></div>
+</section>
+
+<!-- 10 -->
+<section class="page p-after" aria-label="Après le soin">
+  <div class="img"><img src="../img/br/linen-water.jpg" alt=""></div>
+  <div class="pad" style="padding-top:9mm;">
+    <div class="ey">Après le soin</div>
+    <p class="lead">Votre peau a travaillé aujourd'hui. Laissez-la tranquille encore quelques heures.</p>
+    <p>Beaucoup d'eau, peu de maquillage, et un peu de lumière dehors. Halte vous recontacte au bon moment pour le soin suivant.</p>
+  </div>
+  <div class="folio"><span>Halte</span><span>10</span></div>
+</section>
+
+<!-- 11 -->
+<section class="page p-price pad" aria-label="La carte des soins">
+  <div class="ey">La carte des soins</div>
+  <h2>Tarifs</h2>
+  <div class="price"><div><b>Diagnostic de peau</b><span>Avant chaque premier soin</span></div><div class="v">00 €</div></div>
+  <div class="price"><div><b>HydraFacial</b><span>45 min</span></div><div class="v">00 €</div></div>
+  <div class="price"><div><b>Microneedling</b><span>60 min</span></div><div class="v">00 €</div></div>
+  <div class="price"><div><b>Cure microneedling</b><span>3 séances</span></div><div class="v">00 €</div></div>
+  <div class="price"><div><b>Carte cadeau</b><span>Valable sur tous les soins</span></div><div class="v">00 €</div></div>
+  <div class="box"><p>Chaque soin commence par un diagnostic. Les prix comprennent le soin, les produits et les conseils pour la suite.</p></div>
+  <div class="folio" style="position:static;margin-top:4mm;"><span>Halte</span><span>11</span></div>
+</section>
+
+<!-- 12 -->
+<section class="page p-back" aria-label="Dos">
+  <span class="logo" role="img" aria-label="HALTE"></span>
+  <div class="info">
+    <div><span>Adresse</span><p>113 rue Paradis<br>13006 Marseille</p></div>
+    <div><span>Accès</span><p>Métro M1<br>Station Estrangin</p></div>
+    <div><span>Horaires</span><p>Du mardi au samedi<br>Sur rendez-vous</p></div>
+    <div><span>Contact</span><p>Téléphone<br>Email · Instagram</p></div>
+  </div>
+  <div class="qr"><i>QR code réservation</i><p>Réservez en ligne<br>ou au comptoir.</p></div>
+  <div class="sig2">Le temps de se retrouver</div>
+</section>
+
+</main>
+</body>
+</html>

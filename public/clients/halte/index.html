@@ -38,7 +38,7 @@ body{background:var(--creme);color:var(--noir);font-family:var(--sans);font-weig
 main{max-width:980px;margin:0 auto;padding:56px clamp(20px,5vw,40px) 80px;}
 h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,38px);margin-bottom:8px;}
 .intro{color:var(--gris);font-size:16px;line-height:1.6;max-width:600px;margin-bottom:32px;}
-.docs{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
 .doc{display:flex;flex-direction:column;gap:14px;background:#fff;border:1px solid rgba(174,61,20,.16);border-radius:6px;padding:28px 26px 24px;text-decoration:none;color:inherit;transition:border-color .25s ease,transform .25s ease;}
 .doc:hover{border-color:var(--terracotta);transform:translateY(-2px);}
 .doc:focus-visible{outline:2px solid var(--terracotta);outline-offset:3px;}
@@ -65,7 +65,7 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,38px);margi
 </header>
 <main>
   <h1>Bonjour Lisa, bonjour Barbara</h1>
-  <p class="intro">Voici le site et les deux documents pour l'ouverture de la boutique. Le plan de lancement couvre la période de décembre à fin mars. Les éléments de marque listent les supports à produire et les informations dont on a besoin avant le 18 décembre.</p>
+  <p class="intro">Voici le site, la brochure et les documents pour l'ouverture de la boutique. Le plan de lancement couvre la période de décembre à fin mars. Les éléments de marque listent les supports à produire et les informations dont on a besoin avant le 18 décembre.</p>
   <a class="doc site" href="site/">
     <span class="k">Aperçu</span>
     <h2>Le site</h2>
@@ -84,6 +84,12 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,38px);margi
       <span class="k">Document</span>
       <h2>Éléments de marque</h2>
       <p>Carte des soins, affiches, premiers posts Instagram, carte de fidélité, cartes de visite, brochure. Avec la liste de ce qu'on attend de vous.</p>
+      <span class="go">Lire</span>
+    </a>
+    <a class="doc" href="brochure/">
+      <span class="k">Document</span>
+      <h2>Brochure</h2>
+      <p>La brochure A5 de 12 pages pour les partenaires, avec les rendus de la boutique. Lisible en ligne et en PDF prêt à imprimer.</p>
       <span class="go">Lire</span>
     </a>
   </div>
