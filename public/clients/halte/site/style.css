@@ -871,22 +871,22 @@ html.anim.loaded .hero__open {
 
 /* =====================================================================
    RÉCHAUFFEMENT (décembre 2026)
-   Aligne le site sur les documents de marque : titres en Playfair Display,
+   Aligne le site sur la charte : titres en Sora Light,
    fonds crème, sable et pêche à la place des bleus et du gris, noirs bruns,
    angles arrondis, vidéos teintées de lumière chaude.
    ===================================================================== */
-:root { --serif-titre: 'Playfair Display', Georgia, 'Times New Roman', serif; }
+:root { --serif-titre: Sora, Helvetica, sans-serif; }
 
 /* Encre : brun chaud à la place du noir */
 body, .page { color: #3A2A20; }
 
-/* Titres : Playfair Display, graisse légère */
+/* Titres : Sora Light, la typo de la charte */
 .s-title__h, .concern__title, .s-presta__h, .s-diag__h, .s-book__h,
 .s-place__title, .s-team__title, .values__title, .value__h,
 .member__name, .presta__name {
   font-family: var(--serif-titre) !important;
-  font-weight: 400 !important;
-  letter-spacing: -.005em;
+  font-weight: 300 !important;
+  letter-spacing: -.015em;
 }
 .s-book__h em, .s-title__h em { font-style: italic; }
 .s-diag__h { color: #3A2A20; }
@@ -924,3 +924,16 @@ body, .page { color: #3A2A20; }
 
 /* Pied de page : terracotta en dégradé, comme les couvertures */
 .footer { background: linear-gradient(160deg, #A33A13 0%, #AE3D14 35%, #C25A26 100%); }
+
+/* =====================================================================
+   MARGES LATÉRALES
+   Le texte ne dépasse plus une colonne de 1240 px sur grand écran.
+   Les galeries photo restent pleine largeur.
+   ===================================================================== */
+:root { --gouttiere: max(clamp(24px,5vw,72px), calc((100vw - 1240px) / 2)); }
+.s-title, .s-presta, .s-team, .s-quotes, .footer,
+.s-diag, .s-book { padding-left: var(--gouttiere); padding-right: var(--gouttiere); }
+.s-concerns__head, .s-place__intro, .s-place__cta { padding-left: var(--gouttiere); padding-right: var(--gouttiere); }
+.s-concerns__track { padding-left: var(--gouttiere); padding-right: var(--gouttiere); }
+.s-team__inner, .s-quotes__inner, .footer__inner { max-width: none; }
+.s-place__closing { max-width: 30em; font-weight: 300; color: #3A2A20; }
