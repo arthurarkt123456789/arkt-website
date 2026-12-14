@@ -868,3 +868,59 @@ html.anim.loaded .hero__open {
 /* ---------- Pied de page : liens (adresse cliquable) ---------- */
 .footer__p a { transition: color .3s ease; }
 .footer__p a:hover { color: #FFED9F; }
+
+/* =====================================================================
+   RÉCHAUFFEMENT (décembre 2026)
+   Aligne le site sur les documents de marque : titres en Playfair Display,
+   fonds crème, sable et pêche à la place des bleus et du gris, noirs bruns,
+   angles arrondis, vidéos teintées de lumière chaude.
+   ===================================================================== */
+:root { --serif-titre: 'Playfair Display', Georgia, 'Times New Roman', serif; }
+
+/* Encre : brun chaud à la place du noir */
+body, .page { color: #3A2A20; }
+
+/* Titres : Playfair Display, graisse légère */
+.s-title__h, .concern__title, .s-presta__h, .s-diag__h, .s-book__h,
+.s-place__title, .s-team__title, .values__title, .value__h,
+.member__name, .presta__name {
+  font-family: var(--serif-titre) !important;
+  font-weight: 400 !important;
+  letter-spacing: -.005em;
+}
+.s-book__h em, .s-title__h em { font-style: italic; }
+.s-diag__h { color: #3A2A20; }
+
+/* Textes courants : moins épais */
+.quote__text { font-weight: 400; }
+.s-place__lead { font-weight: 400; color: #4A372A; }
+.place-info__text { font-weight: 500; }
+
+/* Fonds : fini le noir, le gris et les bleus */
+.hero, .gate { background-color: #2B1A10; }
+.gate { background-image: linear-gradient(180deg, rgba(60,30,14,.45), rgba(43,26,16,.82)), url('assets/gradient.png'); }
+.hero__overlay {
+  background:
+    linear-gradient(180deg, rgba(120,50,15,.22) 0%, rgba(120,50,15,0) 38%, rgba(70,32,12,.42) 100%),
+    linear-gradient(135deg, rgba(221,124,62,.16), rgba(255,237,159,.06));
+}
+.s-title { background: #9F9459; }
+.s-title__h, .s-title__h em, .s-title__lead, .s-title__sig, .s-title .cta--link { color: #FFF8E9; }
+.s-presta { background: #F7EBDC; color: #3A2A20; }
+.s-team { background: linear-gradient(180deg, #F6E3CC 0%, #F1D6B8 100%); color: #3A2A20; }
+.member__photo { background: #E7C9A6; }
+
+/* Cartes « Vous vous reconnaissez » : dégradé chaud, coins arrondis */
+.concern {
+  background: linear-gradient(160deg, #B5461A 0%, #C9622B 60%, #D9824A 100%);
+  border-radius: 14px;
+}
+.concern__title { color: #FFF3DA; }
+
+/* Angles arrondis */
+.cta, .gate__btn, .gate__input, .notify__input { border-radius: 100px; }
+.presta-photo, .member__photo, .mb-item, .s-place__mb, .s-place figure { border-radius: 12px; overflow: hidden; }
+.s-book__bg { filter: saturate(1.08) sepia(.12); }
+
+/* Pied de page : terracotta en dégradé, comme les couvertures */
+.footer { background: linear-gradient(160deg, #A33A13 0%, #AE3D14 35%, #C25A26 100%); }
