@@ -128,6 +128,11 @@ figure{margin:0;}
 .step b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;color:var(--terracotta);line-height:1.1;margin-bottom:8px;}
 .step span{font-size:13.5px;line-height:1.5;display:block;}
 
+.tile-img{padding:0;overflow:hidden;}
+.tile-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.pg-img{position:relative;padding:0;color:#fff;}
+.pg-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.pg-img b,.pg-img span{position:relative;padding:5px 4px;text-shadow:0 1px 4px rgba(0,0,0,.5);}
 footer{background:var(--noir);color:var(--creme);padding:48px 0 42px;margin-top:80px;}
 footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;flex-wrap:wrap;}
 footer .logo{width:150px;color:var(--creme);}
@@ -186,6 +191,33 @@ footer p{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;op
   </table>
   </div>
   <p class="note">Les schémas montrent le principe de mise en page. Les maquettes finales arrivent le 11 janvier.</p>
+</section>
+
+<div class="hr"></div>
+
+<section id="boutique">
+  <style>
+    .rd{display:grid;grid-template-columns:1fr;gap:12px;margin-top:8px;}
+    .rd > figure img{aspect-ratio:1800/1432;height:auto;}
+    .rd-col{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+    .rd-col img{aspect-ratio:16/10;height:auto;}
+    .rd figure{margin:0;border-radius:6px;overflow:hidden;background:var(--creme2);position:relative;}
+    .rd img{display:block;width:100%;height:100%;object-fit:cover;}
+    .rd figcaption{position:absolute;left:10px;bottom:10px;background:rgba(253,249,243,.92);color:var(--noir);font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;padding:6px 10px;border-radius:999px;}
+    @media(max-width:700px){.rd-col{grid-template-columns:1fr;}}
+  </style>
+  <div class="label">La boutique</div>
+  <h2>Les rendus du 113 rue Paradis</h2>
+  <p class="lead">Rendus 3D de la façade et de l'intérieur. On s'en sert pour les premiers posts Instagram et la brochure d'ouverture. Les photos de la boutique les remplacent après la séance photo de février.</p>
+  <div class="rd">
+    <figure><img src="../img/facade.jpg" alt="Rendu 3D de la façade Halte, devanture bleu ciel, enseigne terracotta"><figcaption>La façade</figcaption></figure>
+    <div class="rd-col">
+      <figure><img src="../img/accueil.jpg" alt="Rendu 3D de l'accueil, comptoir carrelé terracotta et plantes"><figcaption>L'accueil</figcaption></figure>
+      <figure><img src="../img/salon.jpg" alt="Rendu 3D du salon d'attente, fauteuils terracotta et gris"><figcaption>Le salon</figcaption></figure>
+      <figure><img src="../img/cabines.jpg" alt="Rendu 3D de l'accès aux cabines, rideaux de lin"><figcaption>Les cabines</figcaption></figure>
+    </div>
+  </div>
+  <p class="note" style="margin-top:12px;">Ce que les rendus fixent pour les supports : devanture bleu ciel, enseigne HALTE en terracotta, logo vertical en vitrine, comptoir carrelé terracotta, murs enduits rosés, rideaux de lin. Les affiches et l'habillage de vitrine s'accordent avec ces couleurs.</p>
 </section>
 
 <div class="hr"></div>
@@ -306,11 +338,11 @@ footer p{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;op
       <div class="grid9">
         <div class="tile t-grad"><span class="logo"></span></div>
         <div class="tile t-creme"><div class="mserif">Halte est une maison marseillaise consacrée au visage.</div></div>
-        <div class="tile t-photo"><div class="micro">Photo<br>Le lieu</div></div>
+        <div class="tile tile-img"><img src="../img/facade_45.jpg" alt=""></div>
         <div class="tile t-olive"><div class="mserif">113 rue Paradis</div><div class="micro">Marseille 6e</div></div>
-        <div class="tile t-photo"><div class="micro">Photo<br>Le geste</div></div>
+        <div class="tile tile-img"><img src="../img/accueil_45.jpg" alt=""></div>
         <div class="tile t-jaune"><div class="mserif">Ouverture mi-février</div></div>
-        <div class="tile t-photo"><div class="micro">Portrait<br>Lisa &amp; Barbara</div></div>
+        <div class="tile tile-img"><img src="../img/salon_45.jpg" alt=""></div>
         <div class="tile t-bleu"><div class="mserif">Une heure rien que pour vous.</div></div>
         <div class="tile t-terra"><div class="mserif">Le temps de se retrouver.</div></div>
       </div>
@@ -323,11 +355,11 @@ footer p{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;op
         <tr><th></th><th>Post</th><th>Contenu</th></tr>
         <tr><td class="n">1</td><td>Logo</td><td>HALTE sur le dégradé de la charte</td></tr>
         <tr><td class="n">2</td><td>Manifeste</td><td>« Halte est une maison marseillaise consacrée au visage. »</td></tr>
-        <tr><td class="n">3</td><td>Le lieu</td><td>Photo d'une matière, lumière de fin d'après-midi</td></tr>
+        <tr><td class="n">3</td><td>La façade</td><td>Rendu 3D de la devanture, en attendant les photos</td></tr>
         <tr><td class="n">4</td><td>L'adresse</td><td>113 rue Paradis · Marseille 6e</td></tr>
-        <tr><td class="n">5</td><td>Le geste</td><td>Photo d'une main sur une peau, en plan serré</td></tr>
+        <tr><td class="n">5</td><td>L'accueil</td><td>Rendu 3D du comptoir, en attendant les photos</td></tr>
         <tr><td class="n">6</td><td>La date</td><td>Ouverture mi-février</td></tr>
-        <tr><td class="n">7</td><td>Les fondatrices</td><td>Portrait de Lisa et Barbara</td></tr>
+        <tr><td class="n">7</td><td>Le salon</td><td>Rendu 3D du salon d'attente. Le portrait de Lisa et Barbara le remplace dès qu'il est fait</td></tr>
         <tr><td class="n">8</td><td>La promesse</td><td>« Une heure rien que pour vous. »</td></tr>
         <tr><td class="n">9</td><td>La signature</td><td>« Le temps de se retrouver. »</td></tr>
       </table>
@@ -337,7 +369,7 @@ footer p{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;op
         <li>Quatre couvertures de stories à la une : Les soins, Le lieu, L'adresse, Les avis.</li>
         <li>Trois modèles de story : les créneaux libres de la semaine, une question avec sa réponse, le repost d'une mention.</li>
       </ul>
-      <p>Format 1080 × 1920 px. Toujours ni prix ni promo sur Instagram, comme décidé en septembre.</p>
+      <p>Format 1080 × 1920 px. Toujours ni prix ni promo sur Instagram, comme décidé en septembre. Les rendus 3D sont remplacés par les photos de la boutique dès qu'on les a.</p>
       <div class="need">
         <h3>On a besoin de</h3>
         <ul>
@@ -449,7 +481,7 @@ footer p{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;op
         <div class="pg t-creme"><b>2</b><span>Halte</span></div>
         <div class="pg t-creme"><b>3</b><span>Halte</span></div>
         <div class="pg t-terra"><b>4</b><span>Nos engagements</span></div>
-        <div class="pg t-photo"><b>5</b><span>La boutique</span></div>
+        <div class="pg pg-img"><img src="../img/salon_45.jpg" alt=""><b>5</b><span>La boutique</span></div>
         <div class="pg t-bleu"><b>6</b><span>Lisa &amp; Barbara</span></div>
         <div class="pg t-creme"><b>7</b><span>Les soins</span></div>
         <div class="pg t-jaune"><b>8</b><span>Une visite</span></div>
@@ -493,7 +525,7 @@ footer p{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;op
         <p>On reçoit sur rendez-vous, peu de monde à la fois.</p>
       </div>
       <h3>Deux versions</h3>
-      <p>Pour l'ouverture, la brochure utilise les visuels de la charte. On la réimprime avec les photos de la boutique une fois la séance photo faite.</p>
+      <p>Pour l'ouverture, la brochure utilise les rendus 3D de la boutique et les visuels de la charte. On la réimprime avec les vraies photos une fois la séance photo faite.</p>
       <div class="need">
         <h3>On a besoin de</h3>
         <ul>
