@@ -946,3 +946,26 @@ body, .page { color: #3A2A20; }
 .s-team__inner, .s-quotes__inner, .footer__inner { max-width: none; }
 .s-place__closing { max-width: 30em; font-weight: 300; color: #3A2A20; }
 .hero__bottom { padding-left: var(--gouttiere); padding-right: var(--gouttiere); }
+
+/* =====================================================================
+   CARTE DES SOINS (décembre 2026, retours des fondatrices)
+   Soins classés par besoin de la peau, plusieurs soins par carte,
+   liste compacte pour tenir huit soins dans la séquence épinglée.
+   ===================================================================== */
+.concern__tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.concern__tags .concern__tag { align-self: auto; }
+.presta__group {
+  margin: clamp(14px,1.6vw,22px) 0 4px;
+  font-family: Sora, Helvetica, sans-serif; font-weight: 500; font-size: 10px;
+  letter-spacing: .2em; text-transform: uppercase; color: #9F9459;
+}
+.presta-list .presta__group:first-of-type { margin-top: 0; }
+.presta-list .presta { padding: clamp(8px,1vh,13px) 0; align-items: center; }
+.presta-list .presta__name { font-size: clamp(17px,1.5vw,22px); }
+.presta-list .presta__dur { text-transform: uppercase; white-space: nowrap; color: #AE3D14; opacity: .7; }
+.presta-list .presta__foot { margin-top: clamp(14px,1.6vw,22px); padding-top: clamp(14px,1.6vw,22px); line-height: 1.7; }
+.s-well { background: #EDD6B0; }
+.s-well .s-diag__p { color: #4A372A; }
+.s-well .s-diag__p + .s-diag__p { margin-top: calc(-1 * clamp(8px,1.4vw,20px)); }
+.s-well .eyebrow { color: #AE3D14; opacity: .8; }
+.s-well .s-diag__p { max-width: 52ch; }
