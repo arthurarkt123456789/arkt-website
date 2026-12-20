@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Muse · Restitution finale · ARKT</title>
+<link rel="icon" href="kit/muse-mu-bordeaux.svg">
+<link rel="stylesheet" href="f.css">
+<style>
+.hero{min-height:100svh;padding:0;display:grid;align-items:end;color:var(--beige);overflow:hidden;background:var(--nuit)}
+.hero .ph{position:absolute;inset:0;background:url(../img/muse-chic-02-salle-3.jpg) center 55%/cover;animation:zoom 22s ease-out both}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,20,.5),rgba(20,20,20,0) 30%,rgba(20,20,20,.2) 55%,rgba(20,20,20,.94))}
+.hero .in{position:relative;width:var(--w);margin:0 auto;padding:130px 0 8vh}
+.hero .logo{width:min(560px,78vw);aspect-ratio:1100/584;background:url(kit/muse-bloc-marque-beige.svg) left bottom/contain no-repeat}
+.hero .row{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-top:56px;padding-top:26px;border-top:1px solid rgba(246,245,238,.22)}
+.hero .row p{font:300 italic clamp(20px,2vw,27px)/1.4 var(--texte);color:#F3E6D4;max-width:30ch}
+.hero dl{display:flex;gap:44px;flex-wrap:wrap}
+.hero dt{font:800 9.5px/1.6 var(--titre);letter-spacing:.24em;text-transform:uppercase;color:rgba(246,245,238,.55)}
+.hero dd{font:800 10.5px/1.6 var(--titre);letter-spacing:.22em;text-transform:uppercase;color:var(--beige)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.steps>div{padding:34px 30px 40px 0;border-right:1px solid var(--line)}
+.steps>div+div{padding-left:30px}.steps>div:last-child{border-right:0}
+.steps .d{font:800 10px/1 var(--titre);letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+.steps h4{margin-top:18px}.steps p{margin-top:12px;font-size:15.5px}
+.steps a{display:inline-block;margin-top:18px;font:800 10px/1 var(--titre);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:5px}
+.steps .now{background:var(--nuit);color:var(--n-txt);padding-left:30px!important}
+.steps .now h4{color:var(--beige)}.steps .now .d{color:var(--flamme)}
+.steps .now li{font-size:15px;padding:7px 0;border-top:1px solid var(--n-line)}
+@media(max-width:860px){.steps{grid-template-columns:1fr}.steps>div{border-right:0;border-bottom:1px solid var(--line);padding-left:0!important}.steps .now{padding-left:24px!important}}
+
+.mark{display:grid;grid-template-columns:.9fr 1.1fr;gap:6vw;align-items:start}
+.mark .sig{font:800 clamp(13px,1.3vw,17px)/1 var(--titre);letter-spacing:.46em;text-transform:uppercase;color:var(--bordeaux)}
+.mark .prom{font:300 clamp(30px,3.4vw,50px)/1.15 var(--texte);color:var(--nuit);letter-spacing:-.015em;margin-top:26px}
+.mark dl>div{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+.mark dt{font:800 10px/1.6 var(--titre);letter-spacing:.24em;text-transform:uppercase;color:var(--bordeaux)}
+.rings{position:relative;width:min(360px,80vw);aspect-ratio:1.25;margin-top:50px}
+.rings span{position:absolute;width:56%;aspect-ratio:1;border:1px solid var(--bordeaux);border-radius:50%;display:grid;place-items:center;font:800 10px/1 var(--titre);letter-spacing:.24em;text-transform:uppercase;color:var(--bordeaux);animation:br 6s ease-in-out infinite alternate}
+.rings span:nth-child(1){left:0;top:0}.rings span:nth-child(2){right:0;top:0;animation-delay:-2s}.rings span:nth-child(3){left:22%;bottom:0;animation-delay:-4s}
+.rings span:nth-child(1){padding:0 22% 22% 0}.rings span:nth-child(2){padding:0 0 22% 22%}.rings span:nth-child(3){padding:30% 0 0}
+@keyframes br{to{transform:scale(1.04)}}
+@media(max-width:860px){.mark{grid-template-columns:1fr}.mark dl>div{grid-template-columns:1fr;gap:6px}}
+
+.ba{border-top:1px solid var(--n-line)}
+.ba>div{display:grid;grid-template-columns:200px 1fr 1fr;gap:30px;padding:24px 0;border-bottom:1px solid var(--n-line);align-items:baseline}
+.ba .hd{font:800 10px/1.6 var(--titre);letter-spacing:.24em;text-transform:uppercase;color:var(--n-dim);padding:14px 0}
+.ba .l{font:800 10px/1.6 var(--titre);letter-spacing:.22em;text-transform:uppercase;color:var(--flamme)}
+.ba .a{color:var(--n-dim);font-size:16px}.ba .b{color:var(--beige);font-size:16px}
+@media(max-width:760px){.ba>div{grid-template-columns:1fr;gap:4px}.ba .hd{display:none}.ba .a::before{content:"2025 · ";font:800 9px var(--titre);letter-spacing:.2em}.ba .b::before{content:"2026 · ";font:800 9px var(--titre);letter-spacing:.2em;color:var(--flamme)}}
+.tb{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:70px}
+.tb a{position:relative;display:block;text-decoration:none;padding:44px 40px 40px;min-height:300px;overflow:hidden}
+.tb a:first-child{background:#F6F5EE;color:var(--nuit)}
+.tb a:last-child{background:var(--bordeaux);color:var(--beige)}
+.tb .k{color:inherit;opacity:.7}
+.tb h4{color:inherit;margin-top:18px;font-size:clamp(28px,2.6vw,38px)}
+.tb p{margin-top:12px;font-size:15.5px;max-width:36ch;opacity:.85}
+.tb .go{position:absolute;left:40px;bottom:36px;font:800 10px/1 var(--titre);letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:5px}
+.tb .sw{position:absolute;right:36px;top:40px;display:flex;gap:6px}.tb .sw i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.1)}
+@media(max-width:760px){.tb{grid-template-columns:1fr}}
+
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.rules>div{padding:30px 28px 34px 0;border-bottom:1px solid var(--line)}
+.rules>div:nth-child(3n+2),.rules>div:nth-child(3n+3){padding-left:28px;border-left:1px solid var(--line)}
+.rules p{margin-top:12px;font-size:15.5px}
+@media(max-width:860px){.rules{grid-template-columns:1fr}.rules>div{padding-left:0!important;border-left:0!important}}
+.fam{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.fam figure .arch,.fam figure .sq{aspect-ratio:4/5;overflow:hidden}
+.fam figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.fam figure:hover img{transform:scale(1.04)}
+.fam figcaption{margin-top:14px}
+.fam figcaption b{display:block;font:800 10px/1.5 var(--titre);letter-spacing:.22em;text-transform:uppercase;color:var(--nuit)}
+.fam figcaption span{font-size:14.5px;color:var(--dim)}
+@media(max-width:860px){.fam{grid-template-columns:1fr 1fr}}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.grade>div{padding:22px 20px 22px 0;border-bottom:1px solid var(--line)}
+.grade dt{font:800 9.5px/1.5 var(--titre);letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.grade dd{font:300 22px/1.3 var(--texte);color:var(--nuit);margin-top:8px}
+@media(max-width:860px){.grade{grid-template-columns:1fr 1fr}}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.yn li{padding:13px 0;border-top:1px solid var(--line);font-size:16px}
+.yn h3{margin-bottom:14px}
+@media(max-width:760px){.yn{grid-template-columns:1fr}}
+
+.how{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--n-line)}
+.how>div{padding:28px 24px 30px 0;border-right:1px solid var(--n-line)}
+.how>div+div{padding-left:24px}.how>div:last-child{border-right:0}
+.how p{margin-top:10px;font-size:15px;color:var(--n-txt)}
+@media(max-width:860px){.how{grid-template-columns:1fr 1fr}.how>div{border-right:0;padding-left:0!important;border-bottom:1px solid var(--n-line)}}
+.stylebox{margin-top:60px;border:1px solid var(--n-line);padding:34px 36px}
+.stylebox p{font:300 15px/1.7 var(--texte);color:var(--n-txt);margin-top:16px;max-height:9.5em;overflow:hidden;transition:max-height .6s var(--ease)}
+.stylebox.open p{max-height:60em}
+.stylebox .acts{display:flex;gap:18px;margin-top:22px;flex-wrap:wrap}
+.lnk{font:800 10px/1 var(--titre);letter-spacing:.22em;text-transform:uppercase;color:var(--flamme);border-bottom:1px solid currentColor;padding-bottom:5px;text-decoration:none}
+.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:2px}
+.pr article{background:var(--nuit2);padding:30px 28px 28px;display:flex;flex-direction:column}
+.pr .top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.pr .ar{font:800 9.5px/1 var(--titre);letter-spacing:.2em;color:var(--flamme);border:1px solid rgba(242,182,106,.45);padding:7px 8px 6px;white-space:nowrap}
+.pr h4{font-size:24px;margin-top:6px}
+.pr .u{font:800 9.5px/1.5 var(--titre);letter-spacing:.2em;text-transform:uppercase;color:var(--n-dim);margin-top:10px}
+.pr p{font:300 14.5px/1.6 var(--texte);color:var(--n-txt);margin-top:16px;flex:1}
+.pr .acts{display:flex;gap:18px;margin-top:22px;padding-top:18px;border-top:1px solid var(--n-line)}
+.pr .ref{width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:22px;opacity:.9}
+@media(max-width:1000px){.pr{grid-template-columns:1fr 1fr}}@media(max-width:640px){.pr{grid-template-columns:1fr}}
+.ed{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:2px}
+.ed article{background:#231C19}
+@media(max-width:760px){.ed{grid-template-columns:1fr}}
+
+.feed{display:grid;grid-template-columns:1.25fr 1fr;gap:6vw;align-items:start}
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--beige)}
+.grid9 a{display:block;aspect-ratio:4/5;overflow:hidden}
+.grid9 img,.st img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.grid9 a:hover img,.st a:hover img{transform:scale(1.03)}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.st a{display:block;aspect-ratio:9/16;overflow:hidden;border-radius:14px}
+.caps li{padding:18px 0;border-top:1px solid var(--line)}
+.caps b{display:block;font:800 9.5px/1.5 var(--titre);letter-spacing:.22em;text-transform:uppercase;color:var(--bordeaux)}
+.caps p{font-size:15.5px;margin-top:6px}
+@media(max-width:900px){.feed{grid-template-columns:1fr}}
+
+.site{display:grid;grid-template-columns:1.4fr 1fr;gap:5vw;align-items:center}
+.browser{background:#1C1614;border-radius:10px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.browser .b{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px}.browser .b i{width:9px;height:9px;border-radius:50%;background:#3a302c}
+.browser .b span{margin-left:14px;font:800 9px/1 var(--titre);letter-spacing:.18em;color:#9A9085}
+.browser img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.site li{padding:14px 0;border-top:1px solid var(--n-line);font-size:16px}
+@media(max-width:900px){.site{grid-template-columns:1fr}}
+
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.road>div{padding:34px 30px 40px 0;border-right:1px solid var(--line)}
+.road>div+div{padding-left:30px}.road>div:last-child{border-right:0}
+.road li{padding:12px 0;border-top:1px solid var(--line);font-size:15.5px}
+.road li:first-child{border-top:0}
+.road h4{margin:16px 0 18px}
+@media(max-width:860px){.road{grid-template-columns:1fr}.road>div{border-right:0;padding-left:0!important;border-bottom:1px solid var(--line)}}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:2px}
+.kpi>div{background:var(--cire);padding:26px 24px}
+.kpi b{display:block;font:300 22px/1.25 var(--texte);color:var(--nuit)}
+.kpi span{display:block;margin-top:10px;font-size:14px;color:var(--dim)}
+@media(max-width:860px){.kpi{grid-template-columns:1fr 1fr}}
+
+.files{border-top:1px solid var(--line)}
+.files a{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .4s var(--ease)}
+.files a:hover{padding-left:14px}
+.files b{font:300 clamp(22px,2.2vw,30px)/1.2 var(--texte);color:var(--nuit)}
+.files span{display:block;font-size:14.5px;color:var(--dim);margin-top:6px}
+.files i{font:800 10px/1 var(--titre);font-style:normal;letter-spacing:.22em;text-transform:uppercase;color:var(--bordeaux);white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="#top" class="lg" aria-label="Muse"></a>
+  <nav>
+    <a href="#parcours">Parcours</a><a href="#marque">La marque</a><a href="#charte">Avant, après</a><a href="#photo">Charte photo</a><a href="#prompts">Prompts</a><a href="#reseaux">Réseaux</a><a href="#site">Site</a><a href="#suite">Feuille de route</a><a href="#fichiers">Fichiers</a>
+  </nav>
+  <span class="arkt">ARKT Conseil</span>
+</header>
+
+<section class="hero" id="top">
+  <div class="ph"></div>
+  <div class="in">
+    <span class="k" style="color:var(--flamme)">Restitution finale</span>
+    <div class="logo" style="margin-top:28px" role="img" aria-label="Muse, Pilates à la bougie"></div>
+    <div class="row">
+      <p>La marque, ses outils et ses premières images. Tout ce qu’il faut pour ouvrir l’année dans la nouvelle lumière.</p>
+      <dl><div><dt>Date</dt><dd>21 décembre 2026</dd></div><div><dt>Pour</dt><dd>Marie, Muse Camas</dd></div><div><dt>Par</dt><dd>ARKT Conseil</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<section id="parcours">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="k" data-r>Le parcours</span><h2 data-r style="--i:1">Trois rendez-vous, <em>une marque prête</em></h2></div>
+      <p class="intro" data-r style="--i:2">Le 1<sup>er</sup> décembre posait le diagnostic. Le 11 intégrait vos six retours. Cette version livre les outils pour produire chaque jour à la charte.</p>
+    </div>
+    <div class="steps mt" data-r>
+      <div><span class="d">1<sup>er</sup> décembre · Version 1</span><h4>Audit et plateforme</h4><p>Audits de marque, de notoriété, du site et des réseaux. Plateforme, rituel, voix, première charte.</p><a href="../">Ouvrir la version 1</a></div>
+      <div><span class="d">11 décembre · Version 2</span><h4>Vos six retours</h4><p>Noms de cours lisibles, créneaux Femmes, salle dans le noir dès l’entrée, charte déco, boutique, Comptoir.</p><a href="../v2/">Ouvrir la version 2</a></div>
+      <div class="now"><span class="d">21 décembre · Finale</span><h4>Les outils</h4>
+        <ul style="margin-top:16px"><li>Deux toolbox : la charte 2025 remise au propre, la charte 2026 complète</li><li>Charte photo et 17 prompts d’images</li><li>Neuf posts et trois stories prêts à publier</li><li>La maquette du nouveau site</li><li>La feuille de route du premier trimestre</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="cire" id="marque">
+  <div class="wrap mark">
+    <div>
+      <span class="k" data-r>La marque en une page</span>
+      <p class="sig" data-r style="--i:1;margin-top:34px">Pilates à la bougie</p>
+      <p class="prom" data-r style="--i:2">Cinquante minutes à la bougie pour un corps plus fort et un esprit apaisé.</p>
+      <div class="rings" data-r style="--i:3" aria-label="Corps, esprit, lieu"><span>Corps</span><span>Esprit</span><span>Lieu</span></div>
+    </div>
+    <dl data-r style="--i:2">
+      <div><dt>Raison d’être</dt><dd>Offrir à celles et ceux qui vivent en ville un temps où le corps se renforce et où l’esprit ralentit.</dd></div>
+      <div><dt>Positionnement</dt><dd>Le studio de Reformer qui fait de chaque cours un rituel à la bougie, en huit places, avec un lieu de vie autour.</dd></div>
+      <div><dt>Le rituel</dt><dd>L’arrivée, le seuil, la salle déjà dans le noir, le souffle, le mouvement, le retour au Comptoir.</dd></div>
+      <div><dt>Les cours</dt><dd>Un nom descriptif, une à trois flammes, un badge Mixte ou Femmes, le signe Débutants bienvenus.</dd></div>
+      <div><dt>Le lieu</dt><dd>Trois intensités de lumière : le Comptoir, le seuil, la salle. Faïence bordeaux, chaux, chêne clair.</dd></div>
+      <div><dt>La voix</dt><dd>Phrases courtes, vouvoiement, mots du corps et de la lumière. Aucun mot de régime.</dd></div>
+      <div><dt>Vision</dt><dd>La référence du Pilates en pleine conscience dans le Sud, avec trois à quatre lieux d’ici 2029.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="dk" id="charte">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="k" data-r>Avant, après</span><h2 data-r style="--i:1">La charte 2025 <em>gardée et complétée</em></h2></div>
+      <p class="intro" data-r style="--i:2;color:var(--n-txt)">Le logotype, le bordeaux et les deux typographies restent. Tout ce qui manquait pour tenir une marque sur plusieurs lieux est ajouté.</p>
+    </div>
+    <div class="ba mt" data-r>
+      <div class="hd"><span></span><span>Charte 2025</span><span>Charte 2026</span></div>
+      <div><span class="l">Signature</span><span class="a">Studio &amp; Café</span><span class="b">Pilates à la bougie, en bloc-marque dessiné</span></div>
+      <div><span class="l">Logotype</span><span class="a">Fichiers image, version bordeaux</span><span class="b">Vectoriel SVG, quatre couleurs, version courte MU, bloc-marque</span></div>
+      <div><span class="l">Couleurs</span><span class="a">Quatre tons, en HEX</span><span class="b">Dix tons en HEX, RVB et CMJN, avec un rôle pour chacun</span></div>
+      <div><span class="l">Typographie</span><span class="a">Almarai et Aleo</span><span class="b">Les mêmes, avec une hiérarchie fixe : Aleo pour la voix, Almarai pour les capitales</span></div>
+      <div><span class="l">Signes</span><span class="a">Aucun</span><span class="b">L’arche, la ligne de bougies, la flamme d’intensité, huit pictogrammes</span></div>
+      <div><span class="l">Images</span><span class="a">Aucune règle</span><span class="b">Charte photo, réglages de retouche, 17 prompts</span></div>
+      <div><span class="l">Cours</span><span class="a">Dix intitulés en anglais</span><span class="b">Douze formats descriptifs, flammes, badges Mixte et Femmes</span></div>
+      <div><span class="l">Supports</span><span class="a">Aucun gabarit</span><span class="b">Gabarits Instagram, cartes, signalétique, boutique, site</span></div>
+    </div>
+    <div class="tb" data-r>
+      <a href="toolbox-2025/"><span class="k">Toolbox · charte actuelle</span><h4>Muse 2025</h4><p>Ce qui existe, remis au propre : logotypes vectorisés, quatre couleurs, deux typographies, règles d’usage.</p><span class="sw"><i style="background:#8B0212"></i><i style="background:#141414"></i><i style="background:#F6F5EE"></i><i style="background:#fff"></i></span><span class="go">Ouvrir la toolbox 2025</span></a>
+      <a href="toolbox/"><span class="k">Toolbox · charte future</span><h4>Muse 2026</h4><p>La charte complète : bloc-marque, dix couleurs, typographie, signes, pictogrammes, photo, gabarits. Tout se télécharge.</p><span class="sw"><i style="background:#F6F5EE"></i><i style="background:#EDE4D3"></i><i style="background:#D49A56"></i><i style="background:#F2B66A"></i><i style="background:#141414"></i></span><span class="go">Ouvrir la toolbox 2026</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="photo">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="k" data-r>Charte photo</span><h2 data-r style="--i:1">Le lieu d’abord, <em>le corps en fragment</em></h2></div>
+      <p class="intro" data-r style="--i:2">Une image Muse se reconnaît sans logo : une lumière chaude venue du sol, la faïence bordeaux, la chaux, le chêne. Les personnes apparaissent de dos ou en détail.</p>
+    </div>
+    <div class="rules mt" data-r>
+      <div><h3>Une seule lumière</h3><p>Les bougies, en rangées au pied des murs. Chaude, basse, venue du sol. Dans la salle, ni jour ni plafonnier.</p></div>
+      <div><h3>Trois matières</h3><p>La faïence bordeaux, la chaux beige, le chêne clair. Au moins une des trois dans chaque image.</p></div>
+      <div><h3>L’architecture en premier</h3><p>Arches, passages, niches, bancs maçonnés. Le cadre construit l’image, le corps vient ensuite.</p></div>
+      <div><h3>Des fragments</h3><p>Nuque, épaule, mains, silhouette de dos. Aucun regard caméra, aucune pose, aucun sourire de banque d’images.</p></div>
+      <div><h3>Pour tous</h3><p>Un visuel sur trois montre un homme. Les créneaux Femmes ont leurs propres images, prises entre femmes.</p></div>
+      <div><h3>Le grain</h3><p>Un grain argentique fin, des noirs chauds légèrement relevés, une peau qui garde sa texture.</p></div>
+    </div>
+    <h3 class="mt" data-r>Huit familles d’images</h3>
+    <div class="fam mt2" data-r>
+      <figure><div class="arch"><img src="../img/muse-chic-01-passage-1.jpg" alt="" loading="lazy"></div><figcaption><b>Le seuil</b><span>Passages voûtés, bougies au sol</span></figcaption></figure>
+      <figure><div class="sq"><img src="../img/muse-chic-02-salle-1.jpg" alt="" loading="lazy"></div><figcaption><b>La salle</b><span>Reformers alignés, salle prête</span></figcaption></figure>
+      <figure><div class="sq"><img src="../img/muse-chic-03-matiere-0.jpg" alt="" loading="lazy"></div><figcaption><b>La matière</b><span>Faïence, chaux, reflets</span></figcaption></figure>
+      <figure><div class="arch"><img src="../img/muse-chic-04-peau-2.jpg" alt="" loading="lazy"></div><figcaption><b>La peau</b><span>Épaule, nuque, effort calme</span></figcaption></figure>
+      <figure><div class="arch"><img src="../img/muse-chic-08-nuque-1.jpg" alt="" loading="lazy"></div><figcaption><b>Pour tous</b><span>Un visuel sur trois</span></figcaption></figure>
+      <figure><div class="sq"><img src="../img/muse-chic-07-silhouette-1.jpg" alt="" loading="lazy"></div><figcaption><b>La silhouette</b><span>De dos, face aux flammes</span></figcaption></figure>
+      <figure><div class="sq"><img src="../img/muse-chic-06-comptoir-1.jpg" alt="" loading="lazy"></div><figcaption><b>Le Comptoir</b><span>Grès, vapeur, lumière de fin de journée</span></figcaption></figure>
+      <figure><div class="arch"><img src="../img/muse-chic-10-banc-0.jpg" alt="" loading="lazy"></div><figcaption><b>L’objet</b><span>Linge, bougie, boutique</span></figcaption></figure>
+    </div>
+    <h3 class="mt" data-r>Réglages de retouche</h3>
+    <p class="small mt2" data-r>Valeurs de départ pour Lightroom, à ajuster photo par photo. Elles s’appliquent aussi aux images générées, pour qu’une série mélange photos réelles et images IA sans rupture.</p>
+    <dl class="grade mt2" data-r>
+      <div><dt>Balance des blancs</dt><dd>Chaude, 2 300 à 2 600 K</dd></div>
+      <div><dt>Noirs</dt><dd>Relevés, jamais en dessous du ton Nuit</dd></div>
+      <div><dt>Rouges</dt><dd>Profonds, saturés, vers le bordeaux</dd></div>
+      <div><dt>Hautes lumières</dt><dd>Abaissées, flammes non brûlées</dd></div>
+      <div><dt>Grain</dt><dd>Fin, régulier, type Portra 400</dd></div>
+      <div><dt>Peau</dt><dd>Texture visible, aucun lissage</dd></div>
+      <div><dt>Recadrage</dt><dd>4:5 pour le fil, 9:16 en story</dd></div>
+      <div><dt>Arche</dt><dd>Haut arrondi pour portraits et cartes</dd></div>
+    </dl>
+    <div class="yn mt" data-r>
+      <ul><h3>On garde</h3><li>Des flammes visibles dans le cadre ou leur reflet</li><li>Une composition calme et symétrique</li><li>Beaucoup d’ombre autour du sujet</li><li>Des tenues unies : noir, beige, bordeaux</li></ul>
+      <ul><h3>On laisse de côté</h3><li>Les symboles spirituels, célestes ou religieux</li><li>Les visages face caméra et les poses</li><li>Les marques visibles sur les tenues</li><li>Le texte incrusté dans la photo</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="dk" id="prompts">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="k" data-r>Prompts · Google AI Studio</span><h2 data-r style="--i:1">Dix-sept images <em>à générer</em></h2></div>
+      <p class="intro" data-r style="--i:2;color:var(--n-txt)">Écrits pour Nano Banana Pro. Chaque prompt contient la scène et le bloc de style Muse, en anglais pour une meilleure fidélité. Un clic copie le prompt complet.</p>
+    </div>
+    <div class="how mt" data-r>
+      <div><h3>Le modèle</h3><p>Nano Banana Pro pour les images finales. Nano Banana 2 pour explorer vite.</p></div>
+      <div><h3>Le format</h3><p>Régler le ratio indiqué et une résolution 2K ou 4K dans les réglages avant de lancer.</p></div>
+      <div><h3>Les références</h3><p>Joindre deux ou trois images validées de la série pour tenir la même lumière.</p></div>
+      <div><h3>Les corrections</h3><p>Rester dans la conversation : « garde tout, change seulement la position des bougies ».</p></div>
+    </div>
+    <div class="stylebox" id="sb" data-r>
+      <h3>Le bloc de style Muse</h3>
+      <p id="style"></p>
+      <div class="acts"><button class="lnk" data-copy="#style">Copier le bloc</button><button class="lnk" onclick="document.getElementById('sb').classList.toggle('open')">Tout lire</button><a class="lnk" href="muse-prompts-nano-banana.txt" download>Tous les prompts en .txt</a></div>
+    </div>
+    <div class="pr mt" id="shots"></div>
+    <h3 class="mt" data-r>Retoucher des images existantes</h3>
+    <p class="small mt2" data-r>Pour partir des vraies photos du studio : les rééclairer, les harmoniser, les passer en story.</p>
+    <div class="ed mt2" id="edits"></div>
+  </div>
+</section>
+
+<section id="reseaux">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="k" data-r>Réseaux sociaux</span><h2 data-r style="--i:1">Les neuf premiers posts, <em>trois stories</em></h2></div>
+      <p class="intro" data-r style="--i:2">Le fil de relance d’Instagram. Les photos sont provisoires : elles se remplacent par les images générées ou par la séance photo, sur les mêmes gabarits.</p>
+    </div>
+    <div class="feed mt">
+      <div data-r>
+        <div class="grid9">
+          <a href="social/muse-post-1.jpg" target="_blank"><img src="social/muse-post-1.jpg" alt="Muse change de lumière"></a>
+          <a href="social/muse-post-2.jpg" target="_blank"><img src="social/muse-post-2.jpg" alt="Le rituel"></a>
+          <a href="social/muse-post-3.jpg" target="_blank"><img src="social/muse-post-3.jpg" alt="La salle Reformer"></a>
+          <a href="social/muse-post-4.jpg" target="_blank"><img src="social/muse-post-4.jpg" alt="Reformer Dos et mobilité"></a>
+          <a href="social/muse-post-5.jpg" target="_blank"><img src="social/muse-post-5.jpg" alt="Pour tous"></a>
+          <a href="social/muse-post-6.jpg" target="_blank"><img src="social/muse-post-6.jpg" alt="Le rituel en six temps"></a>
+          <a href="social/muse-post-7.jpg" target="_blank"><img src="social/muse-post-7.jpg" alt="Le Comptoir"></a>
+          <a href="social/muse-post-8.jpg" target="_blank"><img src="social/muse-post-8.jpg" alt="Créneaux Femmes"></a>
+          <a href="social/muse-post-9.jpg" target="_blank"><img src="social/muse-post-9.jpg" alt="Le vestiaire"></a>
+        </div>
+        <div class="st mt2">
+          <a href="social/muse-story-1.jpg" target="_blank"><img src="social/muse-story-1.jpg" alt="Planning du jour"></a>
+          <a href="social/muse-story-2.jpg" target="_blank"><img src="social/muse-story-2.jpg" alt="Premier cours"></a>
+          <a href="social/muse-story-3.jpg" target="_blank"><img src="social/muse-story-3.jpg" alt="La Nuit Muse"></a>
+        </div>
+      </div>
+      <div data-r style="--i:1">
+        <h3>Ordre de publication</h3>
+        <p class="small" style="margin-top:10px">Du premier au dernier. Le premier publié se retrouve en bas à droite du fil.</p>
+        <ol class="caps mt2">
+          <li><b>Le vestiaire</b><p>Serviettes, douches, casiers. Tout est prêt avant votre arrivée.</p></li>
+          <li><b>Créneaux Femmes</b><p>Chaque semaine, des cours entre femmes. Une professeure, une salle fermée à la vue, un vestiaire réservé.</p></li>
+          <li><b>Le Comptoir</b><p>Une infusion vous attend quinze minutes avant le cours. Le Comptoir est ouvert à tous, avec sa terrasse.</p></li>
+          <li><b>Le rituel en six temps</b><p>Carrousel : une diapositive par temps du rituel.</p></li>
+          <li><b>Pour tous</b><p>Le nom est féminin. Le studio est mixte. Pour commencer : Reformer Dos et mobilité.</p></li>
+          <li><b>Le cours de la semaine</b><p>Reformer Dos et mobilité. Colonne, hanches, épaules. Une flamme, débutants bienvenus.</p></li>
+          <li><b>La salle Reformer</b><p>Huit places. Une correction pour chacun.</p></li>
+          <li><b>Le rituel</b><p>On entre dans le noir. La lumière est coupée avant votre arrivée.</p></li>
+          <li><b>Muse change de lumière</b><p>Pilates à la bougie. Nouveaux noms de cours, nouveau site, même salle.</p></li>
+        </ol>
+        <a class="btn mt2" href="social/gabarits.html" target="_blank">Ouvrir les gabarits</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dk" id="site">
+  <div class="wrap site">
+    <a class="browser" href="site/" data-r><div class="b"><i></i><i></i><i></i><span>muse-studio.fr</span></div><img src="site/apercu.jpg" alt="Aperçu de la maquette du site Muse"></a>
+    <div data-r style="--i:1">
+      <span class="k">Le nouveau site</span>
+      <h2 style="font-size:clamp(34px,3.8vw,56px)">muse-studio.fr, <em>en version finale</em></h2>
+      <ul class="mt2">
+        <li>Une ouverture plein écran, la salle à la bougie</li>
+        <li>Le rituel en six temps, au défilement</li>
+        <li>Les cours filtrables par support, intensité et public</li>
+        <li>Le planning de la semaine avec le filtre Femmes</li>
+        <li>Le Comptoir, le Salon, la boutique, les formules</li>
+        <li>La réservation reste sur bsport</li>
+      </ul>
+      <a class="btn mt2" href="site/">Ouvrir la maquette</a>
+    </div>
+  </div>
+</section>
+
+<section id="suite">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="k" data-r>Feuille de route</span><h2 data-r style="--i:1">Le premier trimestre, <em>mois par mois</em></h2></div>
+      <p class="intro" data-r style="--i:2">L’ordre compte : les images et les noms de cours d’abord, le site ensuite, les événements une fois la marque visible partout.</p>
+    </div>
+    <div class="road mt" data-r>
+      <div><span class="k">Janvier</span><h4>Mettre la marque en place</h4><ul>
+        <li>Valider la charte 2026 et le bloc-marque</li>
+        <li>Renommer les cours dans bsport, ClassPass et Google</li>
+        <li>Ouvrir les trois premiers créneaux Femmes</li>
+        <li>Générer et retoucher la première série d’images</li>
+        <li>Publier les neuf posts de relance</li>
+      </ul></div>
+      <div><span class="k">Février</span><h4>Ouvrir le nouveau site</h4><ul>
+        <li>Mettre en ligne le site, réservation bsport intégrée</li>
+        <li>Signalétique et carte du Comptoir à la charte</li>
+        <li>Boutique, vague 1 : chaussettes, bougie Muse, tote</li>
+        <li>Séance photo signature avec Noushka Studio</li>
+        <li>Premier mois du partenaire food au Comptoir</li>
+      </ul></div>
+      <div><span class="k">Mars</span><h4>Faire parler de Muse</h4><ul>
+        <li>Première Nuit Muse</li>
+        <li>Exposition Noushka Studio dans le studio</li>
+        <li>Envoi presse : la salle, le rituel, les créneaux Femmes</li>
+        <li>Premier bilan bsport sur huit semaines</li>
+        <li>Ajuster le nombre de créneaux Femmes</li>
+      </ul></div>
+    </div>
+    <h3 class="mt" data-r>Ce que l’on suit</h3>
+    <div class="kpi mt2" data-r>
+      <div><b>Remplissage par créneau</b><span>Relevé chaque semaine dans bsport</span></div>
+      <div><b>Retour après le premier cours</b><span>Femmes et hommes séparés</span></div>
+      <div><b>Part d’hommes actifs</b><span>Point de départ en janvier</span></div>
+      <div><b>Abonnés et enregistrements</b><span>Instagram, mois par mois</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cire" id="fichiers">
+  <div class="wrap">
+    <span class="k" data-r>Fichiers</span>
+    <h2 data-r style="--i:1">Tout ce que <em>vous recevez</em></h2>
+    <div class="files mt" data-r>
+      <a href="toolbox/"><div><b>Toolbox Muse 2026</b><span>Logotypes, bloc-marque, couleurs, typographie, signes, pictogrammes, gabarits</span></div><i>Ouvrir</i></a>
+      <a href="kit/muse-toolbox-2026.zip" download><div><b>Kit de marque 2026</b><span>Tous les fichiers SVG et PNG en une archive</span></div><i>Télécharger</i></a>
+      <a href="toolbox-2025/"><div><b>Toolbox Muse 2025</b><span>La charte actuelle, vectorisée et documentée</span></div><i>Ouvrir</i></a>
+      <a href="social/muse-reseaux-lancement.zip" download><div><b>Créations réseaux</b><span>Neuf posts 1080 × 1350 et trois stories 1080 × 1920</span></div><i>Télécharger</i></a>
+      <a href="muse-prompts-nano-banana.txt" download><div><b>Prompts d’images</b><span>Dix-sept scènes et quatre retouches, prêtes à coller</span></div><i>Télécharger</i></a>
+      <a href="site/"><div><b>Maquette du site</b><span>Page d’accueil complète, navigable</span></div><i>Ouvrir</i></a>
+      <a href="../v2/"><div><b>Charte version 2</b><span>Cours, créneaux, rituel, charte déco, boutique, Comptoir</span></div><i>Ouvrir</i></a>
+      <a href="../"><div><b>Stratégie et audit</b><span>Version 1 : audits, plateforme, plan de contenu</span></div><i>Ouvrir</i></a>
+    </div>
+  </div>
+</section>
+
+<div class="candles" data-n="32" style="margin-top:-14px"></div>
+<footer class="foot"><div class="wrap"><p>Muse · Pilates à la bougie<br>Restitution finale · décembre 2026</p><p>Préparé par <a href="https://arkt-conseil.com">ARKT Conseil</a></p></div></footer>
+
+<script>window.PROMPTS={"style": "Style: editorial interior and wellness photography for Muse, a boutique Pilates studio in Marseille where classes are lit only by candles. Light: many lit wax pillar candles with living flames, lined continuously along the base of the walls and set in arched niches, warm 2000 to 2400 K glow coming from the floor, soft falloff, deep warm shadows that stay brown-black and never turn pure black. No daylight and no ceiling light inside the class rooms. Materials: glossy oxblood-burgundy glazed ceramic tiles laid vertically, warm beige lime plaster, pale oiled oak, pale limestone floor, terracotta, matte stoneware. Architecture: rounded arches, vaulted passages, built-in plaster benches, quiet Mediterranean craftsmanship. Palette: burgundy, warm black, beige, wax cream, amber highlights. Camera: full-frame, 35 mm or 50 mm lens, aperture f/2 to f/2.8, eye level or slightly low, calm and symmetrical composition, generous negative space. Finish: fine analog film grain, Kodak Portra 400 rendering, slightly lifted blacks, natural skin with visible texture, no retouching sheen. Mood: warm, ritual, calm and quietly luxurious, like a high-end Mediterranean hotel spa. People, when present, are seen from behind or as fragments (shoulder, nape, hands), never posing and never looking at the camera, dressed in plain black, beige or burgundy without visible brands. Do not add any text, logo or watermark. Do not add religious, spiritual or celestial symbols, crystals or incense smoke.", "shots": [["seuil", "Le seuil", "Site, accueil · post", "4:5", "A long vaulted corridor leading to the class room. Burgundy lime-plastered walls, a pale limestone floor, a row of lit candles on the floor along both walls, the corridor opening onto a warmly lit stone arch at the far end. Nobody in the frame. Shot from the center of the corridor at eye level, perfect one-point perspective."], ["salle", "La salle Reformer", "Site, bandeau · post", "16:9", "A boutique Pilates class room prepared just before class. Eight pale oak Pilates reformers in a straight row, all facing the same wall. The long wall is covered with glossy burgundy vertical tiles. A continuous line of lit candles runs along the base of every wall. Empty room, towels folded on each machine. Wide shot from a corner, three-quarter view, slightly low."], ["axe", "La salle, dans l’axe", "Story · couverture", "9:16", "The same candlelit Pilates room seen along its central axis: two rows of pale oak reformers converging toward a burgundy-tiled back wall framed by a lime-plaster arch. Candles line the floor on both sides. Strict symmetry, vertical composition, nobody in the room."], ["matiere", "La matière", "Post · fond de texte", "4:5", "Close-up of glossy burgundy glazed tiles laid vertically, the reflections of a row of candle flames sliding across the enamel, a strip of beige lime plaster on the right edge of the frame. Shallow depth of field, focus on the tile joints closest to the lens. Abstract, architectural, no people."], ["geste-f", "Le geste", "Post · page Les cours", "4:5", "Tight crop of a woman's hands gripping the leather straps of an oak Pilates reformer, forearms tense and lit from below by nearby candles, black long-sleeve top. Focus on the tendons, the stitching of the leather, the grain of the wood. The face is out of frame."], ["geste-h", "Le geste, homme", "Post · section Pour tous", "4:5", "A man in his early forties holding a controlled plank on the carriage of an oak Pilates reformer, cropped from shoulders to hips, plain burgundy t-shirt and black training trousers, a few drops of sweat on his arms. A blurred candle in the foreground on the floor. Calm effort, no grimace."], ["nuque-f", "La nuque", "Post · campagne", "4:5", "Close portrait from behind of a woman in her thirties after class, hair tied in a low knot, bare shoulders with fine drops of sweat catching the candlelight, a burgundy-tiled wall softly out of focus behind her. Her head is slightly bowed. Skin texture visible, no makeup look."], ["pause", "La pause", "Post · fin du rituel", "4:5", "Top-down view of a person lying on their back on the carriage of an oak reformer at the end of class, eyes closed, arms relaxed along the body, beige clothing. Candles on the pale limestone floor around the machine, the rest of the room falls into warm darkness."], ["silhouette", "La silhouette", "Story · site", "9:16", "A woman seated on an oak reformer, seen from behind in the center of the frame, facing a low vaulted wall in burgundy plaster lined with a long row of candles. Her silhouette is drawn by the candlelight. Vertical frame, lots of space above her under the vault."], ["comptoir", "Le Comptoir, avant", "Post · section Comptoir", "4:5", "A matte cream stoneware cup of herbal infusion with a thin thread of steam, set on the ledge of an arched niche carved into beige lime plaster, the inside of the niche painted burgundy. Warm late-afternoon light enters from the side. A small oak saucer under the cup. Still life, no people. This scene is in the café, so soft daylight is allowed."], ["bol", "Le Comptoir, après", "Post · carte", "4:5", "A stoneware bowl of yogurt, granola and seasonal Provençal fruit (figs in autumn, apricots in summer) on an oiled oak tray, a glass of water beside it, on a terrace table of pale limestone. Low golden late-afternoon Marseille light, long soft shadows, a corner of a burgundy cushion out of focus. Shot from 45 degrees. Daylight is allowed on the terrace."], ["banc", "Le vestiaire", "Post · charte déco", "4:5", "Three burgundy terry towels folded identically and stacked on a built-in bench of beige lime plaster with a burgundy tiled base, a cluster of lit candles at the end of the bench, terracotta floor. Quiet hotel-spa still life."], ["bougie", "La bougie Muse", "Boutique · post produit", "4:5", "Product photo of a scented candle in a hand-thrown stoneware pot with a deep burgundy glaze, lit, standing on a block of pale limestone, a box of matches beside it. Background: soft warm darkness with a few out-of-focus candle flames. On the pot, a small cream label printed with the word MUSE in the exact lettering of the attached logo image, centered, nothing else on the label."], ["sweat", "Le vestiaire Muse", "Boutique · post produit", "4:5", "A folded burgundy heavyweight cotton sweatshirt on an oiled oak bench, the MUSE logotype from the attached logo image embroidered tone on tone, small and centered on the chest. A pair of black grip socks folded beside it. Warm side light from candles, beige plaster wall behind."], ["facade", "La façade le soir", "Site · Google · presse", "4:5", "A street in a quiet Marseille neighbourhood at blue hour. An old pale stone building with a large arched shop window and an arched wooden door. Inside, the room glows with candlelight and a burgundy tiled wall is visible. Above the door, a small burgundy sign with the MUSE logotype from the attached logo image in cream. No people, no cars in front."], ["femmes", "Créneau Femmes", "Post · section Pour tous", "4:5", "Three women seen from behind, seated on oak reformers in a closed candlelit room, hair loose, one of them unpinning her hair. Simple black and beige clothing. The room has no window. Intimate, calm, respectful framing at back height."], ["duo", "Duo mixte", "Post · offre Duo", "4:5", "A man and a woman seen from behind, side by side on two oak reformers in the candlelit room, both in the same pressed-down footwork position, burgundy tiles in front of them. Equal framing for both, no interaction, focus on posture."]], "edits": [["relight", "Rééclairer une vraie photo du studio", "Joindre une photo réelle de la salle", "Use the attached photo of our real studio. Keep the exact architecture, walls, floor, machines and their positions. Turn off every ceiling and wall light. Light the room only with a continuous row of lit wax pillar candles placed on the floor along the base of every wall, plus a few in the corners. Warm 2200 K glow, deep warm shadows, fine film grain. Keep it photorealistic. Do not add or remove any object other than the candles."], ["grade", "Harmoniser une photo existante", "Joindre la photo à corriger + une image de référence", "Apply the color grade of the second image to the first image. Warm white balance around 2400 K, slightly lifted brown-black shadows, burgundy reds kept deep and saturated, skin natural, fine analog grain. Do not change the content, framing or people of the first image."], ["vertical", "Passer en format story", "Joindre l’image 4:5 validée", "Extend this image to a vertical 9:16 frame. Continue the ceiling, the vault and the floor naturally above and below, keep the subject, the candles and the light exactly as they are. No new objects."], ["serie", "Tenir une série cohérente", "Joindre 3 images validées de la série", "Images 1 to 3 define the visual style of the brand: same light, same materials, same grain and color grade. Generate a new image in exactly this style showing: [décrire la scène]. Same lens, same time of day, same candles."]]};</script>
+<script src="f.js"></script>
+<script>
+(function(){
+var P=window.PROMPTS,d=document,ref={seuil:'01-passage-0',salle:'02-salle-1',axe:'02-salle-3',matiere:'03-matiere-0','geste-f':'05-chene-3','geste-h':'08-nuque-0','nuque-f':'04-peau-2',pause:'07-silhouette-3',silhouette:'07-silhouette-1',comptoir:'06-comptoir-1',bol:'06-comptoir-1',banc:'10-banc-0',bougie:'10-banc-0',sweat:'10-banc-0',facade:'09-seuil-2',femmes:'07-silhouette-1',duo:'02-salle-2'};
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+d.getElementById('style').textContent=P.style;
+d.getElementById('shots').innerHTML=P.shots.map(function(s,i){var full=s[4]+'\n\n'+P.style;return '<article><img class="ref" src="../img/muse-chic-'+ref[s[0]]+'.jpg" alt="" loading="lazy"><div class="top"><div><h4>'+esc(s[1])+'</h4><div class="u">'+esc(s[2])+'</div></div><span class="ar">'+s[3]+'</span></div><p>'+esc(s[4])+'</p><div class="acts"><button class="lnk" data-copy="'+esc(full).replace(/"/g,'&quot;')+'">Copier le prompt</button></div></article>';}).join('');
+d.getElementById('edits').innerHTML=P.edits.map(function(s){return '<article class="pr" style="display:block;margin:0"><div style="padding:30px 28px 28px"><h4 style="font-size:22px">'+esc(s[1])+'</h4><div class="u">'+esc(s[2])+'</div><p>'+esc(s[3])+'</p><div class="acts"><button class="lnk" data-copy="'+esc(s[3]).replace(/"/g,'&quot;')+'">Copier le prompt</button></div></div></article>';}).join('');
+})();
+</script>
+</body>
+</html>

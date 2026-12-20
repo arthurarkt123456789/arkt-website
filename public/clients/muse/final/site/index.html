@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Muse · Pilates à la bougie · Marseille</title>
+<link rel="icon" href="../kit/muse-mu-bordeaux.svg">
+<link rel="stylesheet" href="../f.css">
+<style>
+body{background:var(--beige)}
+.mk{position:fixed;left:14px;bottom:14px;z-index:80;font:800 8.5px/1 var(--titre);letter-spacing:.2em;text-transform:uppercase;background:var(--nuit);color:var(--beige);padding:9px 11px 8px;opacity:.8;text-decoration:none}
+.rit .k,.duo .tx .k,.ft .k{color:var(--flamme)}
+.rit h2 em,.duo h2 em,.ft h2 em{color:var(--flamme)}
+.bdg .ic{width:11px!important;height:11px!important}
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:70;height:76px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 max(3.5vw,18px);color:var(--beige);transition:background .5s,color .5s,height .5s,border-color .5s;border-bottom:1px solid transparent}
+.hd.solid{background:rgba(246,245,238,.95);color:var(--nuit);backdrop-filter:blur(14px);height:64px;border-color:var(--line)}
+.hd nav{display:flex;gap:26px}
+.hd nav a,.hd .r a{font:800 9.5px/1 var(--titre);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;opacity:.85;transition:opacity .3s}
+.hd nav a:hover{opacity:1}
+.hd .lg{display:block;width:104px;aspect-ratio:1100/434;background:currentColor;-webkit-mask:url(../kit/muse-logotype-nuit.svg) center/contain no-repeat;mask:url(../kit/muse-logotype-nuit.svg) center/contain no-repeat;transition:width .5s}
+.hd.solid .lg{width:84px}
+.hd .r{display:flex;justify-content:flex-end;align-items:center;gap:26px}
+.hd .bk{padding:13px 18px 12px;border:1px solid currentColor;opacity:1!important}
+.hd.solid .bk{background:var(--bordeaux);border-color:var(--bordeaux);color:var(--beige)}
+.burger{display:none;width:30px;height:14px;position:relative}.burger i{position:absolute;left:0;right:0;height:1px;background:currentColor}.burger i:first-child{top:0}.burger i:last-child{bottom:0}
+.mm{position:fixed;inset:0;z-index:69;background:var(--nuit);color:var(--beige);display:flex;flex-direction:column;justify-content:center;padding:0 9vw;gap:8px;opacity:0;pointer-events:none;transition:opacity .5s}
+.mm.on{opacity:1;pointer-events:auto}
+.mm a{font:300 38px/1.3 var(--texte);text-decoration:none}
+@media(max-width:960px){.hd nav,.hd .r .sh{display:none}.burger{display:block}.hd{grid-template-columns:auto 1fr auto}.hd .lg{margin:0 auto}}
+
+/* hero */
+.hero{height:100svh;min-height:620px;position:relative;overflow:hidden;color:var(--beige);padding:0;background:var(--nuit)}
+.hero .ph{position:absolute;inset:-4% 0 0;background:url(../../img/muse-chic-02-salle-1.jpg) center 60%/cover;animation:hz 24s ease-out both;will-change:transform}
+@keyframes hz{from{transform:scale(1.12)}to{transform:scale(1.02)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,20,.55),rgba(20,20,20,0) 26%,rgba(20,20,20,.05) 55%,rgba(20,20,20,.82))}
+.hero .in{position:absolute;z-index:2;left:max(3.5vw,18px);right:max(3.5vw,18px);bottom:max(7vh,46px);display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.hero h1{font-size:clamp(58px,10.5vw,176px);line-height:.92;letter-spacing:-.035em}
+.hero h1 em{color:var(--flamme)}
+.hero h1 .w{display:block;overflow:hidden}.hero h1 .w>span{display:block;animation:up 1.6s var(--ease) both}.hero h1 .w:nth-child(2)>span{animation-delay:.15s}
+@keyframes up{from{transform:translateY(105%)}}
+.hero .info{text-align:right;font:800 9.5px/2 var(--titre);letter-spacing:.24em;text-transform:uppercase;color:rgba(246,245,238,.78);animation:fade 2s .6s both}
+.hero .info b{color:var(--beige);font-weight:800}
+@keyframes fade{from{opacity:0}}
+.hero .cd{position:absolute;z-index:2;left:0;right:0;bottom:0}
+@media(max-width:700px){.hero .in{grid-template-columns:1fr}.hero .info{text-align:left}}
+
+/* manifeste */
+.man{padding:clamp(110px,14vw,200px) 0;text-align:center;position:relative}
+.man p.big{font:300 clamp(28px,3.4vw,52px)/1.28 var(--texte);color:var(--nuit);letter-spacing:-.015em;max-width:24ch;margin:34px auto 0}
+.man p.big em{color:var(--bordeaux)}
+.man .fl1,.man .fl2{position:absolute;width:clamp(120px,13vw,200px);aspect-ratio:.72;border-radius:999px 999px 0 0;overflow:hidden}
+.man .fl1{left:5vw;top:18%}.man .fl2{right:5vw;bottom:14%}
+.man .fl1 img,.man .fl2 img{width:100%;height:100%;object-fit:cover}
+.man .facts{display:flex;justify-content:center;gap:clamp(30px,6vw,90px);margin-top:70px;flex-wrap:wrap}
+.man .facts div{font:800 9.5px/1.8 var(--titre);letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+.man .facts b{display:block;font:300 34px/1.1 var(--texte);letter-spacing:0;text-transform:none;color:var(--nuit);margin-bottom:6px}
+@media(max-width:1100px){.man .fl1,.man .fl2{display:none}}
+
+/* rituel */
+.rit{background:var(--nuit);color:var(--n-txt);padding:0}
+.rit .in{display:grid;grid-template-columns:1fr 1fr;width:var(--w);margin:0 auto;gap:7vw}
+.rit .stick{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:90px 0 60px}
+.rit .frame{position:relative;width:100%;max-width:480px;aspect-ratio:.78;border-radius:999px 999px 0 0;overflow:hidden;margin-top:36px}
+.rit .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.2s var(--ease),transform 2.4s var(--ease)}
+.rit .frame img.on{opacity:1;transform:none}
+.rit .steps{padding:28vh 0 22vh}
+.rit .st{min-height:58vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .8s}
+.rit .st.on{opacity:1}
+.rit .t{font:800 9.5px/1 var(--titre);letter-spacing:.26em;text-transform:uppercase;color:var(--flamme)}
+.rit h3{font:300 clamp(40px,4.6vw,70px)/1.02 var(--texte);letter-spacing:-.02em;text-transform:none;color:var(--beige);margin-top:18px}
+.rit .st p{max-width:400px;margin-top:20px;font-size:18px}
+@media(max-width:860px){.rit .in{grid-template-columns:1fr}.rit .stick{position:relative;height:auto;padding-top:110px}.rit .frame{max-width:none;aspect-ratio:1}.rit .steps{padding:40px 0 100px}.rit .st{min-height:0;padding:30px 0;opacity:1;border-top:1px solid var(--n-line)}}
+
+/* cours */
+.crs{background:var(--cire)}
+.flt{display:flex;flex-wrap:wrap;gap:30px;margin-top:50px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.flt .g{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.flt .lb{font:800 9px/1 var(--titre);letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin-right:8px}
+.chip{font:800 9.5px/1 var(--titre);letter-spacing:.18em;text-transform:uppercase;padding:10px 12px 9px;border:1px solid var(--line);transition:all .3s;display:inline-flex;gap:6px;align-items:center}
+.chip[aria-pressed=true]{background:var(--nuit);color:var(--beige);border-color:var(--nuit)}
+.list .row{display:grid;grid-template-columns:70px 1.2fr 1.3fr 110px 170px 130px;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);position:relative;transition:padding .5s var(--ease)}
+.list .row:hover{padding-left:14px}
+.list .row.hide{display:none}
+.list .ic{width:30px;height:30px;color:var(--nuit)}
+.list h4{font-size:clamp(22px,2vw,29px)}
+.list .w{font-size:15.5px}.list .p{display:block;font-size:13.5px;color:var(--dim);margin-top:3px}
+.fls{display:inline-flex;gap:3px}
+.bdg{font:800 8.5px/1 var(--titre);letter-spacing:.2em;text-transform:uppercase;padding:7px 8px 6px;border:1px solid currentColor;white-space:nowrap}
+.list .go{justify-self:end;font:800 9.5px/1 var(--titre);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:5px}
+.list .pv{position:absolute;right:250px;top:50%;width:150px;aspect-ratio:.75;border-radius:999px 999px 0 0;overflow:hidden;transform:translateY(-50%) scale(.9);opacity:0;pointer-events:none;transition:all .5s var(--ease);z-index:3}
+.list .pv img{width:100%;height:100%;object-fit:cover}
+.list .row:hover .pv{opacity:1;transform:translateY(-50%) scale(1)}
+#none{display:none;padding:30px 0}
+@media(max-width:1000px){.list .row{grid-template-columns:44px 1fr auto;gap:8px 16px}.list .row .w,.list .row .bx{grid-column:2/4}.list .pv{display:none}.list .go{grid-column:3;grid-row:1}}
+
+/* planning */
+.days{display:flex;gap:2px;margin-top:50px;overflow-x:auto;scrollbar-width:none}
+.days button{flex:1;min-width:84px;padding:18px 10px 16px;background:var(--cire);text-align:center;transition:all .3s}
+.days button b{display:block;font:800 9.5px/1 var(--titre);letter-spacing:.22em;text-transform:uppercase}
+.days button span{display:block;font:300 28px/1 var(--texte);margin-top:8px;color:var(--nuit)}
+.days button[aria-pressed=true]{background:var(--nuit);color:var(--beige)}.days button[aria-pressed=true] span{color:var(--beige)}
+.tog{display:flex;align-items:center;gap:14px;margin-top:26px;font:800 9.5px/1 var(--titre);letter-spacing:.22em;text-transform:uppercase}
+.tog button{width:44px;height:24px;border-radius:12px;background:var(--sable);position:relative;transition:background .3s}
+.tog button::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--beige);transition:transform .3s var(--ease)}
+.tog button[aria-pressed=true]{background:var(--bordeaux)}.tog button[aria-pressed=true]::after{transform:translateX(20px)}
+.slots .s{display:grid;grid-template-columns:110px 1.4fr 100px 110px 150px 140px;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.slots .h{font:300 26px/1 var(--texte);color:var(--nuit)}
+.slots h4{font-size:22px}.slots .rm{display:block;font-size:13.5px;color:var(--dim);margin-top:4px}
+.slots .pl{font-size:14px;color:var(--dim)}
+.slots .bk{justify-self:end}
+.slots .full .h,.slots .full h4{opacity:.45}
+@media(max-width:900px){.slots .s{grid-template-columns:80px 1fr auto;gap:8px 14px}.slots .s>.x{grid-column:2/4}}
+
+/* pour tous */
+.duo{display:grid;grid-template-columns:1fr 1fr;min-height:100svh;padding:0}
+.duo .im{position:relative;overflow:hidden}.duo .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.duo .tx{background:var(--nuit);color:var(--n-txt);display:flex;flex-direction:column;justify-content:center;padding:100px 7vw}
+.duo .two{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:50px}
+.duo .two div{border-top:1px solid var(--n-line);padding-top:22px}
+.duo .two p{font-size:15.5px;margin-top:12px}
+@media(max-width:860px){.duo{grid-template-columns:1fr}.duo .im{aspect-ratio:1}.duo .two{grid-template-columns:1fr}}
+
+/* comptoir */
+.cpt{position:relative;min-height:110svh;padding:0;display:flex;align-items:center;overflow:hidden}
+.cpt .bgph{position:absolute;inset:0;background:url(../../img/muse-chic-06-comptoir-1.jpg) center/cover}
+.cpt .card{position:relative;margin-left:auto;margin-right:max(5vw,18px);width:min(500px,90vw);background:var(--beige);padding:54px 48px 46px}
+.menu li{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-top:1px solid var(--line);font-size:16px}
+.menu li span{font:800 9px/1.8 var(--titre);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.menu h3{margin:30px 0 8px}
+@media(max-width:700px){.cpt{min-height:0;display:block;padding-top:70vw}.cpt .bgph{bottom:auto;height:80vw}.cpt .card{margin:0 auto 60px}}
+
+/* salon */
+.sal{display:grid;grid-template-columns:1fr 1.1fr;gap:7vw;align-items:center}
+.sal .arch{aspect-ratio:.8}
+@media(max-width:860px){.sal{grid-template-columns:1fr}}
+
+/* boutique */
+.shop{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.shop a{text-decoration:none;display:block}
+.shop .pr{aspect-ratio:.8;background:var(--cire);position:relative;overflow:hidden;display:grid;place-items:center;transition:background .5s}
+.shop a:hover .pr{background:var(--sable)}
+.shop h4{font-size:22px;margin-top:18px}.shop p{font-size:14px;color:var(--dim)}
+.pot{width:42%;aspect-ratio:.95;background:linear-gradient(90deg,#5E0410,#8B0212 45%,#6b0311);border-radius:8px 8px 14px 14px;position:relative;box-shadow:0 30px 40px -24px rgba(0,0,0,.5)}
+.pot::before{content:"";position:absolute;left:50%;top:-24%;width:12%;height:26%;margin-left:-6%;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 70%,#FFF2C9,#F2B66A 45%,#E2561F 90%);box-shadow:0 0 30px 10px rgba(242,166,90,.35);animation:fl 2.6s ease-in-out infinite alternate}
+.pot::after{content:"";position:absolute;left:24%;right:24%;top:38%;height:26%;background:#EDE4D3 url(../kit/muse-logotype-bordeaux.svg) center/62% no-repeat}
+.tote{width:52%;aspect-ratio:.9;background:#F6F5EE;position:relative;margin-top:12%;box-shadow:0 30px 40px -24px rgba(0,0,0,.35)}
+.tote::before{content:"";position:absolute;left:28%;right:28%;top:-32%;height:34%;border:5px solid #F6F5EE;border-bottom:0;border-radius:999px 999px 0 0}
+.tote::after{content:"";position:absolute;inset:30% 16% auto;height:30%;background:url(../kit/muse-bloc-marque-bordeaux.svg) center/contain no-repeat}
+.sweat{width:62%;aspect-ratio:1.1;background:#8B0212;border-radius:22% 22% 6% 6%/30% 30% 6% 6%;position:relative;box-shadow:0 30px 40px -24px rgba(0,0,0,.5)}
+.sweat::after{content:"";position:absolute;left:35%;right:35%;top:28%;height:14%;background:url(../kit/muse-logotype-bordeaux.svg) center/contain no-repeat;filter:brightness(.72)}
+.sweat::before{content:"";position:absolute;left:36%;right:36%;top:0;height:9%;background:#5E0410;border-radius:0 0 50% 50%}
+.tin{width:34%;aspect-ratio:.7;background:#C9B48F;border-radius:4px;position:relative;box-shadow:0 30px 40px -24px rgba(0,0,0,.4)}
+.tin::after{content:"INFUSION N° 01";position:absolute;left:0;right:0;top:56%;text-align:center;font:800 7px/1 var(--titre);letter-spacing:.2em;color:#5E0410}
+.tin::before{content:"";position:absolute;inset:24% 18% auto;height:16%;background:url(../kit/muse-logotype-bordeaux.svg) center/contain no-repeat}
+@media(max-width:860px){.shop{grid-template-columns:1fr 1fr}}
+
+/* rendez-vous */
+.ev{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.ev article{background:var(--nuit2);padding:0 0 34px;color:var(--n-txt)}
+.ev .im{aspect-ratio:1.2;overflow:hidden}.ev .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.ev article:hover .im img{transform:scale(1.05)}
+.ev .bd{padding:28px 30px 0}.ev h4{margin-top:14px}.ev p{font-size:15px;margin-top:10px;color:var(--n-dim)}
+@media(max-width:860px){.ev{grid-template-columns:1fr}}
+
+/* tarifs */
+.tar{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.tar>div{padding:36px 28px 40px 0;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.tar>div+div{padding-left:28px}.tar>div:last-child{border-right:0}
+.tar h4{margin-top:14px}.tar p{font-size:15px;margin-top:12px;flex:1}
+.tar a{margin-top:26px;align-self:flex-start;font:800 9.5px/1 var(--titre);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:5px}
+.tar .hl{background:var(--bordeaux);color:#F1D9D5;padding-left:28px}.tar .hl h4{color:var(--beige)}.tar .hl .k{color:var(--flamme)}
+@media(max-width:900px){.tar{grid-template-columns:1fr 1fr}.tar>div{border-right:0;border-bottom:1px solid var(--line);padding-left:0}.tar .hl{padding-left:24px}}
+
+/* insta */
+.ig{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.ig img{aspect-ratio:4/5;object-fit:cover;width:100%}
+@media(max-width:700px){.ig{grid-template-columns:repeat(3,1fr)}}
+
+/* footer */
+.ft{background:var(--nuit);color:var(--n-txt);padding:110px 0 40px}
+.ft .nl{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:end;padding-bottom:80px;border-bottom:1px solid var(--n-line)}
+.ft form{display:flex;border-bottom:1px solid var(--n-txt)}
+.ft input{flex:1;background:none;border:0;color:var(--beige);font:300 20px/1 var(--texte);padding:16px 0;outline:0}
+.ft input::placeholder{color:var(--n-dim)}
+.ft form button{font:800 9.5px/1 var(--titre);letter-spacing:.22em;text-transform:uppercase;color:var(--beige)}
+.ft .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;padding:60px 0}
+.ft .cols li{font-size:15px;padding:4px 0}.ft .cols a{text-decoration:none;color:var(--n-txt)}
+.ft .cols h3{font-size:10px;color:var(--n-dim);margin-bottom:14px}
+.ft .giant{width:100%;aspect-ratio:1100/434;background:url(../kit/muse-logotype-beige.svg) center/contain no-repeat;opacity:.95}
+.ft .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:30px;font:800 8.5px/1.8 var(--titre);letter-spacing:.2em;text-transform:uppercase;color:var(--n-dim)}
+@media(max-width:860px){.ft .nl{grid-template-columns:1fr}.ft .cols{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<a class="mk" href="../">Maquette ARKT · contenus d’exemple</a>
+<header class="hd" id="hd">
+  <nav><a href="#studio">Le studio</a><a href="#cours">Les cours</a><a href="#planning">Planning</a><a href="#comptoir">Le Comptoir</a></nav>
+  <button class="burger" aria-label="Menu" id="bg"><i></i><i></i></button>
+  <a href="#top" class="lg" aria-label="Muse, accueil"></a>
+  <div class="r"><a class="sh" href="#salon">Le Salon</a><a class="sh" href="#boutique">Boutique</a><a class="bk" href="#planning">Réserver</a></div>
+</header>
+<div class="mm" id="mm"><a href="#studio">Le studio</a><a href="#rituel">Le rituel</a><a href="#cours">Les cours</a><a href="#planning">Planning</a><a href="#comptoir">Le Comptoir</a><a href="#salon">Le Salon</a><a href="#boutique">Boutique</a><a href="#tarifs">Tarifs</a></div>
+
+<section class="hero" id="top">
+  <div class="ph"></div>
+  <div class="in">
+    <h1><span class="w"><span>Pilates</span></span><span class="w"><span><em>à la bougie</em></span></span></h1>
+    <div class="info"><b>Le Camas · Marseille 5<sup>e</sup></b><br>Reformer, tapis, yoga<br>Sept jours sur sept</div>
+  </div>
+  <div class="cd"><div class="candles lt" data-n="40"></div></div>
+</section>
+
+<section class="man" id="studio">
+  <div class="fl1" data-r><img src="../../img/muse-chic-01-passage-1.jpg" alt=""></div>
+  <div class="fl2" data-r><img src="../../img/muse-chic-03-matiere-2.jpg" alt=""></div>
+  <div class="wrap">
+    <span class="k" data-r>Le studio</span>
+    <p class="big" data-r style="--i:1">Une salle dans le noir, des bougies le long des murs. Cinquante minutes de Pilates précis, en huit places. <em>On repart le dos plus long, la tête plus calme.</em></p>
+    <div class="facts" data-r style="--i:2"><div><b>8</b>places par cours</div><div><b>2</b>salles</div><div><b>90 m²</b>de terrasse</div><div><b>7/7</b>dimanche compris</div></div>
+  </div>
+</section>
+
+<section class="rit" id="rituel">
+  <div class="in">
+    <div class="stick">
+      <span class="k">Le rituel</span>
+      <h2 style="color:var(--beige);max-width:12ch">Le même déroulé, <em>à chaque cours</em></h2>
+      <div class="frame" id="frame">
+        <img class="on" src="../../img/muse-chic-06-comptoir-1.jpg" alt="">
+        <img src="../../img/muse-chic-01-passage-0.jpg" alt="">
+        <img src="../../img/muse-chic-02-salle-3.jpg" alt="">
+        <img src="../../img/muse-chic-07-silhouette-1.jpg" alt="">
+        <img src="../../img/muse-chic-04-peau-2.jpg" alt="">
+        <img src="../../img/muse-chic-10-banc-0.jpg" alt="">
+      </div>
+    </div>
+    <div class="steps" id="steps">
+      <div class="st on"><span class="t">Quinze minutes avant</span><h3>L’arrivée</h3><p>Le Comptoir, en pleine lumière chaude. On vous accueille par votre prénom. Une infusion vous attend.</p></div>
+      <div class="st"><span class="t">Cinq minutes avant</span><h3>Le seuil</h3><p>Le couloir s’assombrit. Des bougies au sol, une voix plus basse. Le regard commence à s’habituer.</p></div>
+      <div class="st"><span class="t">À l’entrée</span><h3>La salle</h3><p>Elle est déjà dans le noir. Vous vous installez à la lumière des bougies, l’œil a le temps de s’adapter.</p></div>
+      <div class="st"><span class="t">Les deux premières minutes</span><h3>Le souffle</h3><p>Trois respirations guidées. La voix de la professeure ouvre le cours.</p></div>
+      <div class="st"><span class="t">Quarante-cinq minutes</span><h3>Le mouvement</h3><p>La séquence du cours, et au moins une correction pour chacun.</p></div>
+      <div class="st"><span class="t">Après</span><h3>Le retour</h3><p>Deux minutes à plat dos. La lumière remonte doucement. Un café sur la terrasse.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="crs" id="cours">
+  <div class="wrap">
+    <div class="head"><div><span class="k" data-r>Les cours</span><h2 data-r style="--i:1">Choisissez <em>votre cours</em></h2></div>
+    <p class="intro" data-r style="--i:2">Le nom dit ce que vous travaillez. Les flammes donnent l’intensité. Le cercle signale les cours ouverts aux débutants.</p></div>
+    <div class="flt">
+      <div class="g" data-f="sup"><span class="lb">Support</span><button class="chip" data-v="all" aria-pressed="true">Tous</button><button class="chip" data-v="ref" aria-pressed="false">Reformer</button><button class="chip" data-v="tap" aria-pressed="false">Tapis</button><button class="chip" data-v="yog" aria-pressed="false">Yoga</button></div>
+      <div class="g" data-f="int"><span class="lb">Intensité</span><button class="chip" data-v="all" aria-pressed="true">Toutes</button><button class="chip" data-v="1" aria-pressed="false" id="i1"></button><button class="chip" data-v="2" aria-pressed="false" id="i2"></button><button class="chip" data-v="3" aria-pressed="false" id="i3"></button></div>
+      <div class="g" data-f="beg"><button class="chip" data-v="1" aria-pressed="false" id="beg">Débutants bienvenus</button></div>
+    </div>
+    <div class="list" id="list"></div>
+    <p id="none" class="small">Aucun cours ne correspond à ces filtres.</p>
+  </div>
+</section>
+
+<section id="planning">
+  <div class="wrap">
+    <div class="head"><div><span class="k" data-r>Planning</span><h2 data-r style="--i:1">Cette <em>semaine</em></h2></div>
+    <p class="intro" data-r style="--i:2">Tous les créneaux sont mixtes, sauf ceux marqués Femmes : une professeure, une salle fermée à la vue, un vestiaire réservé.</p></div>
+    <div class="days" id="days"></div>
+    <div class="tog"><button id="only" aria-pressed="false" aria-label="Créneaux Femmes uniquement"></button>Créneaux Femmes uniquement</div>
+    <div class="slots mt2" id="slots"></div>
+  </div>
+</section>
+
+<section class="duo" id="pour-tous">
+  <div class="im"><img src="../../img/muse-chic-08-nuque-0.jpg" alt=""></div>
+  <div class="tx">
+    <span class="k" data-r>Pour tous</span>
+    <h2 data-r style="--i:1;color:var(--beige)">Le nom est féminin. <em>Le studio est mixte.</em></h2>
+    <div class="two" data-r style="--i:2">
+      <div><span class="bdg" style="color:var(--beige)">Mixte</span><p>Femmes et hommes, sur tous les créneaux sans autre mention. Vestiaires hommes et femmes. Pour commencer : Reformer Dos et mobilité.</p></div>
+      <div><span class="bdg" style="color:var(--flamme)">Femmes</span><p>Des créneaux réservés chaque semaine. Une professeure, aucun regard extérieur. Vous pratiquez comme vous le souhaitez.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cpt" id="comptoir">
+  <div class="bgph"></div>
+  <div class="card" data-r>
+    <span class="k">Le Comptoir</span>
+    <h2 style="font-size:clamp(34px,3.4vw,50px)">Avant, après, <em>ou sans cours</em></h2>
+    <p style="margin-top:18px;font-size:16px">Le café de Muse, ouvert à tous, avec sa terrasse de 90 m². L’infusion Muse est offerte avant chaque cours.</p>
+    <div class="menu">
+      <h3>Avant le cours</h3><ul><li>Infusion Muse<span>Offerte</span></li><li>Eau aromatisée du jour<span>À la carte</span></li><li>Espresso, matcha<span>À la carte</span></li></ul>
+      <h3>Après le cours</h3><ul><li>Smoothie protéiné<span>À la carte</span></li><li>Bol granola et yaourt<span>À la carte</span></li><li>Tartine du jour<span>À la carte</span></li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="salon">
+  <div class="wrap sal">
+    <div class="arch" data-r><img src="../../img/muse-chic-07-silhouette-3.jpg" alt=""></div>
+    <div data-r style="--i:1">
+      <span class="k">Le Salon</span>
+      <h2>Prolonger <em>le cours</em></h2>
+      <p class="intro">L’espace soins de Muse, dans la même lumière et avec le même accueil. Ostéopathie et soins du corps, sur rendez-vous.</p>
+      <a class="btn mt2" href="#">Prendre rendez-vous</a>
+    </div>
+  </div>
+</section>
+
+<section class="cire" id="boutique">
+  <div class="wrap">
+    <div class="head"><div><span class="k" data-r>La boutique</span><h2 data-r style="--i:1">Un peu de la salle, <em>chez vous</em></h2></div>
+    <p class="intro" data-r style="--i:2">Peu de produits, en petites séries. À emporter au Comptoir ou à réserver en ligne, retrait au studio.</p></div>
+    <div class="shop mt" data-r>
+      <a href="#"><div class="pr"><div class="pot"></div></div><h4>Bougie Muse</h4><p>Le parfum de la salle</p></a>
+      <a href="#"><div class="pr" style="background:#E4D6BE"><div class="tote"></div></div><h4>Tote</h4><p>Coton épais, sérigraphie bordeaux</p></a>
+      <a href="#"><div class="pr" style="background:#D8CBB3"><div class="sweat"></div></div><h4>Sweat</h4><p>Bordeaux, logo ton sur ton</p></a>
+      <a href="#"><div class="pr"><div class="tin"></div></div><h4>Infusion Muse</h4><p>Celle du Comptoir, en vrac</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="dk">
+  <div class="wrap">
+    <div class="head"><div><span class="k" data-r>Rendez-vous</span><h2 data-r style="--i:1">Ce qui se passe <em>chez Muse</em></h2></div></div>
+    <div class="ev mt" data-r>
+      <article><div class="im"><img src="../../img/muse-chic-02-salle-2.jpg" alt=""></div><div class="bd"><span class="k">Chaque mois</span><h4>La Nuit Muse</h4><p>Un cours long à la bougie, une infusion, la terrasse. Priorité aux abonnés.</p></div></article>
+      <article><div class="im"><img src="../../img/muse-chic-06-comptoir-1.jpg" alt=""></div><div class="bd"><span class="k">Ce mois-ci</span><h4>Le partenaire du Comptoir</h4><p>Une maison marseillaise s’installe un mois au Comptoir.</p></div></article>
+      <article><div class="im"><img src="../../img/muse-chic-09-seuil-2.jpg" alt=""></div><div class="bd"><span class="k">Dans le studio</span><h4>L’exposition</h4><p>Des photographies accrochées au seuil et au Comptoir, une saison entière.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="tarifs">
+  <div class="wrap">
+    <div class="head"><div><span class="k" data-r>Tarifs</span><h2 data-r style="--i:1">Venir une fois, <em>ou revenir</em></h2></div></div>
+    <div class="tar mt" data-r>
+      <div class="hl"><span class="k">Première visite</span><h4>Offre découverte</h4><p>Un premier cours à tarif préférentiel. Nous conseillons Reformer Découverte.</p><a href="#planning">Réserver</a></div>
+      <div><span class="k">À votre rythme</span><h4>Carnets</h4><p>Plusieurs cours, à utiliser quand vous le souhaitez. Réduction étudiants et France Travail sur justificatif.</p><a href="#">Voir les carnets</a></div>
+      <div><span class="k">Chaque semaine</span><h4>Abonnements</h4><p>Pour une pratique régulière, avec la priorité sur les Nuits Muse.</p><a href="#">Voir les abonnements</a></div>
+      <div><span class="k">À offrir</span><h4>Cartes cadeaux</h4><p>Un cours, un carnet ou un abonnement, en coffret avec une bougie Muse.</p><a href="#">Offrir</a></div>
+    </div>
+    <p class="small mt2">Montants affichés depuis bsport. Formules entreprises sur demande.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px"><div><span class="k">Instagram</span><h4 style="margin-top:12px">@musestudiomarseille</h4></div><a class="btn" href="#">Suivre</a></div>
+  <div class="ig"><img src="../social/muse-post-1.jpg" alt=""><img src="../social/muse-post-3.jpg" alt=""><img src="../social/muse-post-5.jpg" alt=""><img src="../social/muse-post-7.jpg" alt=""><img src="../social/muse-post-8.jpg" alt=""><img src="../social/muse-post-2.jpg" alt=""></div>
+</section>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="nl"><div><span class="k">La lettre de Muse</span><h2 style="color:var(--beige);font-size:clamp(32px,3.4vw,50px)">Les Nuits Muse et <em>les nouveautés</em></h2></div>
+      <form onsubmit="event.preventDefault();this.querySelector('input').value='';this.querySelector('input').placeholder='Merci, à bientôt.'"><input type="email" placeholder="Votre adresse e-mail" aria-label="Adresse e-mail"><button>S’inscrire</button></form></div>
+    <div class="cols">
+      <div><h3>Muse Camas</h3><ul><li>19 rue Louis Astruc</li><li>13005 Marseille</li><li>Cours sept jours sur sept</li></ul></div>
+      <div><h3>Le studio</h3><ul><li><a href="#cours">Les cours</a></li><li><a href="#planning">Planning</a></li><li><a href="#tarifs">Tarifs</a></li><li><a href="#">Entreprises</a></li></ul></div>
+      <div><h3>Muse</h3><ul><li><a href="#comptoir">Le Comptoir</a></li><li><a href="#salon">Le Salon</a></li><li><a href="#boutique">Boutique</a></li><li><a href="#">Cartes cadeaux</a></li></ul></div>
+      <div><h3>Contact</h3><ul><li><a href="#">Instagram</a></li><li><a href="#">Enseigner chez Muse</a></li><li><a href="#">Nous écrire</a></li></ul></div>
+    </div>
+    <div class="giant" role="img" aria-label="Muse"></div>
+    <div class="legal"><span>© Muse Studio · Mentions légales · CGV</span><span>Pilates à la bougie</span></div>
+  </div>
+</footer>
+
+<script src="../f.js"></script>
+<script>
+(function(){
+var d=document,FL='M12 2.6c.5 3.3 5 5.7 5 10.4a5 5 0 0 1-10 0c0-2.4 1.3-3.8 2.3-5.4.4 1.6 1.2 2.4 2.1 2.8-.5-2.7.1-5.4.6-7.8z';
+function fl(n,c){c=c||'#8B0212';var h='<span class="fls">';for(var i=0;i<3;i++)h+='<svg viewBox="0 0 24 24" width="14" height="14"><path d="'+FL+'" fill="'+(i<n?c:'none')+'" stroke="'+c+'" stroke-width="1.4"/></svg>';return h+'</span>';}
+var IC={ref:'<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16.5h20"/><path d="M4 16.5v3M20 16.5v3"/><rect x="7" y="13" width="7" height="3.5" rx=".8"/><path d="M19 16.5V10.5a2 2 0 0 0-2-2"/><path d="M4 13h3"/></g>',tap:'<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 16.5h15"/><circle cx="19.2" cy="14.8" r="2.3"/></g>',yog:'<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 18h18"/><path d="M5.5 18a6.5 6.5 0 0 1 13 0"/></g>',beg:'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/>'};
+function ic(k,s){s=s||30;return '<svg class="ic" viewBox="0 0 24 24" width="'+s+'" height="'+s+'">'+IC[k]+'</svg>';}
+var SUP={ref:'Reformer',tap:'Tapis',yog:'Yoga'};
+var C=[
+ {id:'rd',n:'Reformer Découverte',s:'ref',i:1,b:1,w:'Le chariot, les ressorts, les gestes de base.',p:'Premier cours, reprise après une pause',img:'02-salle-3'},
+ {id:'rm',n:'Reformer Dos et mobilité',s:'ref',i:1,b:1,w:'Colonne, hanches, épaules. Lent et précis.',p:'Dos fatigués, sportifs',img:'08-nuque-1'},
+ {id:'rc',n:'Reformer Corps entier',s:'ref',i:2,w:'Renforcement complet, de la tête aux pieds.',p:'Pratique régulière',img:'02-salle-1'},
+ {id:'rb',n:'Reformer Bas du corps',s:'ref',i:2,w:'Fessiers, jambes, sangle abdominale.',p:'Travail ciblé',img:'05-chene-3'},
+ {id:'ri',n:'Reformer Intense',s:'ref',i:3,w:'Corps entier, tempo soutenu, peu de pauses.',p:'À l’aise sur le Reformer',img:'02-salle-2'},
+ {id:'rk',n:'Reformer Cardio',s:'ref',i:3,w:'Pilates et sauts sur la planche de rebond.',p:'Pour transpirer',img:'04-peau-2'},
+ {id:'tc',n:'Tapis Corps entier',s:'tap',i:2,w:'Pilates au sol, tonification complète.',p:'Pratique régulière, sans machine',img:'07-silhouette-3'},
+ {id:'tb',n:'Tapis Bas du corps',s:'tap',i:2,w:'Fessiers, jambes, gainage au sol.',p:'Travail ciblé, sans machine',img:'03-matiere-2'},
+ {id:'ti',n:'Tapis Intense',s:'tap',i:3,w:'Tout le corps, plus fort, plus long.',p:'Pratiquants confirmés',img:'03-matiere-0'},
+ {id:'yd',n:'Yoga Doux',s:'yog',i:1,b:1,w:'Postures tenues longtemps, étirements.',p:'Récupérer, le soir',img:'10-banc-0'},
+ {id:'yf',n:'Yoga Fluide',s:'yog',i:2,w:'Le mouvement suit le souffle.',p:'Après quelques séances',img:'07-silhouette-1'},
+ {id:'yy',n:'Yoga Dynamique',s:'yog',i:3,w:'Enchaînements rapides, gainage, chaleur.',p:'Pratiquants réguliers',img:'01-passage-0'}];
+var by={};C.forEach(function(c){by[c.id]=c;});
+d.getElementById('i1').innerHTML=fl(1,'currentColor');d.getElementById('i2').innerHTML=fl(2,'currentColor');d.getElementById('i3').innerHTML=fl(3,'currentColor');
+d.getElementById('beg').insertAdjacentHTML('afterbegin',ic('beg',13));
+var list=d.getElementById('list');
+list.innerHTML=C.map(function(c){return '<div class="row" data-s="'+c.s+'" data-i="'+c.i+'" data-b="'+(c.b||0)+'">'+ic(c.s)+'<h4>'+c.n.replace(SUP[c.s]+' ','<span style="color:var(--dim)">'+SUP[c.s]+'</span> ')+'</h4><div class="w">'+c.w+'<span class="p">Pour : '+c.p+'</span></div>'+fl(c.i)+'<div class="bx">'+(c.b?'<span class="bdg" style="color:var(--dim);display:inline-flex;gap:6px;align-items:center">'+ic('beg',11)+'Débutants</span>':'')+'</div><a class="go" href="#planning">Voir les dates</a><div class="pv"><img src="../../img/muse-chic-'+c.img+'.jpg" alt=""></div></div>';}).join('');
+var f={sup:'all',int:'all',beg:false};
+[].forEach.call(d.querySelectorAll('.flt .g'),function(g){var k=g.getAttribute('data-f');[].forEach.call(g.querySelectorAll('.chip'),function(b){b.addEventListener('click',function(){
+ if(k==='beg'){f.beg=!f.beg;b.setAttribute('aria-pressed',f.beg);}else{[].forEach.call(g.querySelectorAll('.chip'),function(x){x.setAttribute('aria-pressed',x===b);});f[k]=b.getAttribute('data-v');}
+ var n=0;[].forEach.call(list.children,function(r){var ok=(f.sup==='all'||r.dataset.s===f.sup)&&(f.int==='all'||r.dataset.i===f.int)&&(!f.beg||r.dataset.b==='1');r.classList.toggle('hide',!ok);if(ok)n++;});
+ d.getElementById('none').style.display=n?'none':'block';});});});
+/* planning */
+var J=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+var P=[[['07:30','rc','Salle Reformer',3],['12:30','tc','Salle Tapis',5],['18:30','ri','Salle Reformer',0],['19:30','yf','Salle Tapis',4],['20:30','rd','Salle Reformer',6]],
+[['07:30','rb','Salle Reformer',2],['09:00','yf','Salle Tapis',4,1],['12:30','rk','Salle Reformer',1],['18:30','rm','Salle Reformer',5],['19:30','rc','Salle Reformer',0]],
+[['07:30','ti','Salle Tapis',6],['12:30','rd','Salle Reformer',4],['18:30','rb','Salle Reformer',1],['19:30','yd','Salle Tapis',7]],
+[['07:30','ri','Salle Reformer',2],['12:30','rc','Salle Reformer',3],['18:30','tb','Salle Tapis',5],['19:30','rk','Salle Reformer',0],['21:00','yd','Salle Tapis',8]],
+[['07:30','yy','Salle Tapis',5],['12:30','rc','Salle Reformer',2,1],['18:30','rd','Salle Reformer',3],['19:30','rb','Salle Reformer',1]],
+[['09:00','rm','Salle Reformer',4],['10:00','tc','Salle Tapis',6],['10:30','ri','Salle Reformer',0],['11:30','rd','Salle Reformer',2]],
+[['09:30','yf','Salle Tapis',5],['10:00','rc','Salle Reformer',1],['11:00','rb','Salle Reformer',3,1],['18:00','yd','Salle Tapis',7]]];
+var base=new Date(),dow=(base.getDay()+6)%7;base.setDate(base.getDate()-dow);
+var days=d.getElementById('days'),slots=d.getElementById('slots'),cur=dow,only=false;
+days.innerHTML=J.map(function(j,i){var dt=new Date(base);dt.setDate(base.getDate()+i);return '<button data-d="'+i+'" aria-pressed="'+(i===cur)+'"><b>'+j+'</b><span>'+dt.getDate()+'</span></button>';}).join('');
+function draw(){var L=P[cur].filter(function(s){return !only||s[4];});
+ slots.innerHTML=L.length?L.map(function(s){var c=by[s[1]],full=s[3]===0;return '<div class="s'+(full?' full':'')+'"><span class="h">'+s[0].replace(':',' h ')+'</span><div><h4>'+c.n+'</h4><span class="rm">'+s[2]+'</span></div>'+fl(c.i)+'<span class="bdg x" style="justify-self:start;color:'+(s[4]?'var(--bordeaux)':'var(--dim)')+'">'+(s[4]?'Femmes':'Mixte')+'</span><span class="pl x">'+(full?'Complet, liste d’attente':s[3]+' place'+(s[3]>1?'s':'')+' sur 8')+'</span><a class="btn bk'+(full?'':' full')+'" href="#" style="padding:13px 16px 12px">'+(full?'Liste d’attente':'Réserver')+'</a></div>';}).join(''):'<p class="small" style="padding:30px 0">Pas de créneau Femmes ce jour-là.</p>';}
+days.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=+b.dataset.d;[].forEach.call(days.children,function(x){x.setAttribute('aria-pressed',x===b);});draw();});
+d.getElementById('only').addEventListener('click',function(){only=!only;this.setAttribute('aria-pressed',only);draw();});draw();
+/* rituel */
+var imgs=d.querySelectorAll('#frame img'),sts=d.querySelectorAll('#steps .st');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=[].indexOf.call(sts,e.target);sts.forEach(function(s,j){s.classList.toggle('on',j===i);});imgs.forEach(function(m,j){m.classList.toggle('on',j===i);});}});},{rootMargin:'-45% 0px -45% 0px'});
+sts.forEach(function(s){io.observe(s);});
+/* header */
+var hd=d.getElementById('hd');function sc(){hd.classList.toggle('solid',scrollY>innerHeight*.75);}addEventListener('scroll',sc,{passive:true});sc();
+var mm=d.getElementById('mm');d.getElementById('bg').addEventListener('click',function(){mm.classList.toggle('on');});mm.addEventListener('click',function(){mm.classList.remove('on');});
+})();
+</script>
+</body>
+</html>

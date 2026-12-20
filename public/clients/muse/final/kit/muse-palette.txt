@@ -1,0 +1,13 @@
+MUSE · PALETTE 2026
+Bordeaux            #8B0212  RVB 139 2 18     CMJN 0 99 87 45
+Nuit                #141414  RVB 20 20 20     CMJN 0 0 0 92
+Beige               #F6F5EE  RVB 246 245 238  CMJN 0 0 3 4
+Blanc               #FFFFFF  RVB 255 255 255  CMJN 0 0 0 0
+Cire                #EDE4D3  RVB 237 228 211  CMJN 0 4 11 7
+Sable               #E4D6BE  RVB 228 214 190  CMJN 0 6 17 11
+Bordeaux profond    #5E0410  RVB 94 4 16      CMJN 0 96 83 63
+Ambre               #D49A56  RVB 212 154 86   CMJN 0 27 59 17
+Flamme              #F2B66A  RVB 242 182 106  CMJN 0 25 56 5
+Incandescent        #E2561F  RVB 226 86 31    CMJN 0 62 86 11
+CMJN des tons ajoutés : conversion indicative, à valider sur épreuve imprimeur.
+Typographies : Aleo (voix) et Almarai ExtraBold (capitales), Google Fonts, licence libre.
