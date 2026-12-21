@@ -78,6 +78,23 @@ export const handler = async (event) => {
     }
     if (event.httpMethod !== "GET") return json(405, { error: "Method Not Allowed" });
     const q = event.queryStringParameters || {};
+    if (q.action === "ledger") {
+      // Vue du compte Stripe entier depuis le 1er novembre : paiements, mouvements de solde, virements
+      const [charges, bts, payouts, balance] = await Promise.all([
+        stripeAll("/charges", { created: { gte: STRIPE_SINCE }, expand: ["data.balance_transaction"] }),
+        stripeAll("/balance_transactions", { created: { gte: STRIPE_SINCE } }),
+        stripeAll("/payouts", { created: { gte: STRIPE_SINCE } }),
+        stripe("GET", "/balance"),
+      ]);
+      return json(200, {
+        charges: charges.map((c) => ({ id: c.id, created: c.created, amount: c.amount, refunded: c.amount_refunded, paid: c.paid, status: c.status, currency: c.currency,
+          fee: c.balance_transaction && typeof c.balance_transaction === "object" ? c.balance_transaction.fee : null,
+          description: c.description || "", metadata: c.metadata || {}, descriptor: c.calculated_statement_descriptor || "", payment_intent: c.payment_intent || "", application: c.application || "" })),
+        balance_transactions: bts.map((t) => ({ id: t.id, type: t.type, amount: t.amount, fee: t.fee, net: t.net, status: t.status, created: t.created, available_on: t.available_on, source: typeof t.source === "string" ? t.source : t.source?.id || "", description: t.description || "" })),
+        payouts: payouts.map((p) => ({ id: p.id, amount: p.amount, status: p.status, arrival_date: p.arrival_date, created: p.created, destination: p.destination || "", description: p.description || "", statement_descriptor: p.statement_descriptor || "", automatic: p.automatic })),
+        balance,
+      }, noStore);
+    }
     if (q.action !== "summary") return json(400, { error: "Action inconnue" });
     const until = /^\d{4}-\d{2}-\d{2}$/.test(q.until || "") ? q.until : null; // services jusqu'à cette date incluse
     const from = /^\d{4}-\d{2}-\d{2}$/.test(q.from || "") ? q.from : null; // services à partir de cette date incluse
