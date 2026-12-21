@@ -1,6 +1,6 @@
 // Finance Raclette Club. Header requis : x-finance-key: <RC_FINANCE_PASSWORD> (à défaut RC_ADMIN_PASSWORD)
 // POST { action: 'login' }      -> 200 si mot de passe ok
-// GET  ?action=summary[&until=YYYY-MM-DD] -> C.A. (frais Stripe déduits),, trésorerie, Stripe (frais, virements), factures croisées La Fine Équipe / La Meulerie
+// GET  ?action=summary[&from=YYYY-MM-DD][&until=YYYY-MM-DD] -> C.A. (frais Stripe déduits),, trésorerie, Stripe (frais, virements), factures croisées La Fine Équipe / La Meulerie
 import { timingSafeEqual } from "node:crypto";
 import { json, sbSelect, stripe, hhmm } from "../lib/rc.mjs";
 
@@ -80,7 +80,8 @@ export const handler = async (event) => {
     const q = event.queryStringParameters || {};
     if (q.action !== "summary") return json(400, { error: "Action inconnue" });
     const until = /^\d{4}-\d{2}-\d{2}$/.test(q.until || "") ? q.until : null; // services jusqu'à cette date incluse
-    const upTo = (rows) => (until ? rows.filter((r) => r.date <= until) : rows);
+    const from = /^\d{4}-\d{2}-\d{2}$/.test(q.from || "") ? q.from : null; // services à partir de cette date incluse
+    const upTo = (rows) => rows.filter((r) => (!until || r.date <= until) && (!from || r.date >= from));
 
     const nowIso = new Date().toISOString();
     const [soldAll, holdsAll, cancelledAll] = await Promise.all([
@@ -142,7 +143,7 @@ export const handler = async (event) => {
     const eurBal = (list) => sum((list || []).filter((x) => x.currency === "eur"), (x) => x.amount);
 
     return json(200, {
-      generated_at: nowIso, until,
+      generated_at: nowIso, from, until,
       params: { vat_rate: VAT_RATE, vat_services: VAT_SERVICES, licence_share: LICENCE_SHARE, platform_share: PLATFORM_SHARE, stripe_since: STRIPE_SINCE },
       revenue: {
         total_ttc, total_ht: ht(total_ttc), vat: total_ttc - ht(total_ttc),

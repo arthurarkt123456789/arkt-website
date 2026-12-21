@@ -119,17 +119,7 @@
       <p class="note" id="method"></p>
     </details>
 
-    <h2 class="sec">Règlement La Fine Équipe <small id="rgSub"></small></h2>
-    <div class="grid g3">
-      <div class="card"><div class="lbl">Site La Meulerie (encaissé)</div><div class="val" id="rgSite">–</div><div class="sub">TTC</div></div>
-      <div class="card"><div class="lbl">C.A. sur place La Fine Équipe</div><div class="val" id="rgOnsite">–</div><div class="sub">TTC · transmis par Adrien</div></div>
-      <div class="card y"><div class="lbl">Total</div><div class="val" id="rgTotal">–</div><div class="sub" id="rgTotalSub"></div></div>
-    </div>
-    <div class="grid g3" style="margin-top:12px">
-      <div class="card"><div class="lbl">La Fine Équipe facture La Meulerie (100 %)</div><table class="inv" style="margin-top:8px"><tbody id="rgLfe"></tbody></table></div>
-      <div class="card"><div class="lbl" id="rgLmLbl">La Meulerie facture La Fine Équipe</div><table class="inv" style="margin-top:8px"><tbody id="rgLm"></tbody></table></div>
-      <div class="card b"><div class="lbl">Solde dû à La Fine Équipe (90 %)</div><table class="inv" style="margin-top:8px;color:#fff"><tbody id="rgSolde"></tbody></table></div>
-    </div>
+    <div id="reglements"></div>
   </div>
 </main>
 <div class="toast" id="toast"></div>
@@ -205,26 +195,34 @@
     } catch (e) { toast(e.message, true); }
     $('refresh').disabled = false;
   }
-  // Règlement figé : période et C.A. sur place transmis par Adrien (La Fine Équipe)
-  const REGLEMENT = { from: '2026-11-27', until: '2026-12-08', onsite_cents: 1584110 };
+  // Règlements figés : périodes et C.A. sur place transmis par Adrien (La Fine Équipe)
+  const REGLEMENTS = [
+    { from: '2026-11-27', until: '2026-12-08', onsite_cents: 1584110 },
+    { from: '2026-12-09', until: '2026-12-20', onsite_cents: 1619840 },
+  ];
+  const dm = (iso) => iso.slice(8, 10) + '/' + iso.slice(5, 7);
   async function loadReglement() {
-    try { const d = await api('GET', null, { action: 'summary', until: REGLEMENT.until }); renderReglement(d.cash.cashed_ttc, d.params); }
-    catch (e) { toast(e.message, true); }
+    try {
+      const res = await Promise.all(REGLEMENTS.map((R) => api('GET', null, { action: 'summary', from: R.from, until: R.until })));
+      $('reglements').innerHTML = res.map((d, i) => renderReglement(REGLEMENTS[i], d.cash.cashed_ttc, d.params)).join('');
+    } catch (e) { toast(e.message, true); }
   }
-  function renderReglement(site, p) {
-    const g = { site, until: REGLEMENT.until };
+  function renderReglement(R, site, p) {
     const row = (l, v, cls) => `<tr class="${cls || ''}"><td>${l}</td><td class="num">${eur(v)}</td></tr>`;
-    const onsite = REGLEMENT.onsite_cents;
-    const S = g.site + onsite, base = Math.round(S / (1 + p.vat_rate)), vat = S - base;
+    const onsite = R.onsite_cents;
+    const S = site + onsite, base = Math.round(S / (1 + p.vat_rate)), vat = S - base;
     const lic = Math.round(base * p.licence_share), fee = Math.round(base * p.platform_share), lmHt = lic + fee, lmVat = Math.round(lmHt * p.vat_services), lmTtc = lmHt + lmVat;
-    $('rgSub').textContent = `services du 27/11 au 08/12 inclus`;
-    $('rgOnsite').textContent = eur(onsite);
-    $('rgSite').textContent = eur(g.site);
-    $('rgTotal').textContent = eur(S); $('rgTotalSub').textContent = `TTC · ${eur(base)} HT`;
-    $('rgLfe').innerHTML = row('Base HT', base) + row(`TVA ${pct(p.vat_rate)}`, vat) + row('Total TTC', S, 'tot');
-    $('rgLmLbl').textContent = `La Meulerie facture La Fine Équipe (${pct(p.licence_share)} + ${pct(p.platform_share)})`;
-    $('rgLm').innerHTML = row(`Licence ${pct(p.licence_share)} du HT`, lic) + row(`Refacturation frais paiement ${pct(p.platform_share)} du HT`, fee) + row('Sous-total HT', lmHt) + row(`TVA ${pct(p.vat_services)}`, lmVat) + row('Total TTC', lmTtc, 'tot');
-    $('rgSolde').innerHTML = row(`${eur(S)} − ${eur(lmTtc)}`, S - lmTtc) + row('Déjà encaissé sur place', -onsite) + row('Virement TTC', S - lmTtc - onsite, 'tot');
+    return `<h2 class="sec">Règlement La Fine Équipe <small>services du ${dm(R.from)} au ${dm(R.until)} inclus</small></h2>
+    <div class="grid g3">
+      <div class="card"><div class="lbl">Site La Meulerie (encaissé)</div><div class="val">${eur(site)}</div><div class="sub">TTC</div></div>
+      <div class="card"><div class="lbl">C.A. sur place La Fine Équipe</div><div class="val">${eur(onsite)}</div><div class="sub">TTC · transmis par Adrien</div></div>
+      <div class="card y"><div class="lbl">Total</div><div class="val">${eur(S)}</div><div class="sub">TTC · ${eur(base)} HT</div></div>
+    </div>
+    <div class="grid g3" style="margin-top:12px">
+      <div class="card"><div class="lbl">La Fine Équipe facture La Meulerie (100 %)</div><table class="inv" style="margin-top:8px"><tbody>${row('Base HT', base) + row(`TVA ${pct(p.vat_rate)}`, vat) + row('Total TTC', S, 'tot')}</tbody></table></div>
+      <div class="card"><div class="lbl">La Meulerie facture La Fine Équipe (${pct(p.licence_share)} + ${pct(p.platform_share)})</div><table class="inv" style="margin-top:8px"><tbody>${row(`Licence ${pct(p.licence_share)} du HT`, lic) + row(`Refacturation frais paiement ${pct(p.platform_share)} du HT`, fee) + row('Sous-total HT', lmHt) + row(`TVA ${pct(p.vat_services)}`, lmVat) + row('Total TTC', lmTtc, 'tot')}</tbody></table></div>
+      <div class="card b"><div class="lbl">Solde dû à La Fine Équipe (90 %)</div><table class="inv" style="margin-top:8px"><tbody>${row(`${eur(S)} − ${eur(lmTtc)}`, S - lmTtc) + row('Déjà encaissé sur place', -onsite) + row('Virement TTC', S - lmTtc - onsite, 'tot')}</tbody></table></div>
+    </div>`;
   }
   function renderInvoices(which) {
     const inv = window.__inv && window.__inv[which]; const p = window.__p; if (!inv) return;
