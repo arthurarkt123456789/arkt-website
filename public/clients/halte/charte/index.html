@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Halte · Charte graphique, boîte à outils</title>
+<link rel="icon" href="../img/logo-mask.png">
+<style>
+@font-face{font-family:'Sora';font-weight:200;font-display:swap;src:url("../fonts/sora-200.woff2") format("woff2");}
+@font-face{font-family:'Sora';font-weight:300;font-display:swap;src:url("../fonts/sora-300.woff2") format("woff2");}
+@font-face{font-family:'Sora';font-weight:400;font-display:swap;src:url("../fonts/sora-400.woff2") format("woff2");}
+@font-face{font-family:'Sora';font-weight:500;font-display:swap;src:url("../fonts/sora-500.woff2") format("woff2");}
+@font-face{font-family:'Sora';font-weight:600;font-display:swap;src:url("../fonts/sora-600.woff2") format("woff2");}
+@font-face{font-family:'Playfair Display';font-weight:400;font-display:swap;src:url("../fonts/playfair-400.woff2") format("woff2");}
+:root{
+  /* Reprend la mise en page de la charte : pages blanches, titres en sérif, textes en Sora, filet de pied de page. */
+  color-scheme:light;
+  --terracotta:#AE3D14; --orange:#DD7C3E; --jaune:#FFED9F; --olive:#9F9459; --bleu:#D2E5E8; --beige:#EDD6B0; --ocre:#E3B178; --noir:#221E1B;
+  --gris:#6F6862; --filet:rgba(34,30,27,.16);
+  --sans:'Sora',-apple-system,'Segoe UI',sans-serif; --serif:'Playfair Display',Georgia,serif;
+  --marge:max(clamp(22px,5vw,72px), calc((100vw - 1240px) / 2));
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:76px;}
+body{margin:0;background:#fff;color:var(--noir);font-family:var(--sans);font-weight:300;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;}
+img{display:block;max-width:100%;}
+button{font:inherit;color:inherit;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+/* Couverture */
+.cover{position:relative;height:min(86vh,820px);min-height:520px;overflow:hidden;background:#3A2218;color:var(--jaune);}
+.cover__photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%;}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,14,6,.10),rgba(30,14,6,.34));}
+.cover__logo{position:absolute;z-index:2;left:50%;top:47%;transform:translate(-50%,-50%);width:min(62vw,760px);height:auto;}
+.cover__meta{position:absolute;z-index:2;left:var(--marge);bottom:clamp(28px,5vh,56px);display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:400;}
+.cover__meta b{font-weight:600;font-size:14px;letter-spacing:.14em;}
+.cover__back{position:absolute;z-index:3;right:var(--marge);top:24px;color:var(--jaune);text-decoration:none;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;border:1px solid rgba(255,237,159,.5);border-radius:99px;padding:9px 15px;}
+.cover__back:hover{background:rgba(255,237,159,.14);}
+
+/* Barre d'outils */
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--filet);}
+.bar__in{display:flex;align-items:center;gap:26px;padding:14px var(--marge);}
+.bar__logo{width:86px;flex:none;}
+.bar nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;flex:1;}
+.bar nav::-webkit-scrollbar{display:none;}
+.bar nav a{color:var(--noir);text-decoration:none;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;white-space:nowrap;opacity:.72;}
+.bar nav a:hover{opacity:1;color:var(--terracotta);}
+.zip{flex:none;border:0;cursor:pointer;background:var(--terracotta);color:var(--jaune);border-radius:99px;padding:11px 18px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;}
+.zip:hover{background:#97330F;}
+.zip[disabled]{opacity:.6;cursor:progress;}
+
+/* Pages */
+section{padding:clamp(64px,8vw,112px) var(--marge) 0;}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,62px);line-height:1.05;letter-spacing:-.01em;margin:0 0 clamp(26px,3.4vw,48px);}
+h3{font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.04em;margin:0 0 12px;}
+.lead{font-weight:500;font-size:15px;line-height:1.6;max-width:46ch;margin:0 0 14px;}
+p{margin:0 0 14px;max-width:52ch;}
+.note{font-size:13px;color:var(--gris);}
+.pied{display:flex;align-items:center;gap:22px;margin-top:clamp(56px,7vw,96px);padding-bottom:26px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;}
+.pied img{width:72px;} .pied i{flex:1;height:1px;background:var(--filet);}
+.btn{display:inline-block;text-decoration:none;color:var(--noir);border:1px solid var(--filet);border-radius:99px;padding:6px 12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;background:#fff;transition:border-color .2s,color .2s,background .2s;}
+.btn:hover{border-color:var(--terracotta);color:var(--terracotta);}
+.btn--plein{background:var(--noir);color:#fff;border-color:var(--noir);}
+.btn--plein:hover{background:var(--terracotta);border-color:var(--terracotta);color:var(--jaune);}
+.btns{display:flex;gap:6px;flex-wrap:wrap;}
+
+/* Logotype */
+.logo-top{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start;margin-bottom:clamp(40px,5vw,72px);}
+.logo-top figure{margin:0;}
+.logo-top figure img{width:100%;aspect-ratio:1;object-fit:cover;}
+.logo-top figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:12px;font-weight:500;}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px) clamp(14px,1.6vw,22px);}
+.tile{margin:0;}
+.tile__vue{aspect-ratio:16/10;display:grid;place-items:center;}
+.tile__vue img{width:62%;}
+.tile--bord{box-shadow:inset 0 0 0 1px var(--filet);}
+.tile figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:12px;font-weight:500;}
+
+/* Couleurs */
+.grp{margin-bottom:clamp(26px,3vw,40px);}
+.sws{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);}
+.sw{position:relative;min-height:clamp(150px,17vw,230px);display:flex;flex-direction:column;}
+.sw[style*="#FFED9F"],.sw[style*="#D2E5E8"],.sw[style*="#EDD6B0"]{box-shadow:inset 0 0 0 1px rgba(34,30,27,.05);}
+.sw button{all:unset;cursor:pointer;box-sizing:border-box;}
+.sw .sw__main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;width:100%;padding-top:26px;}
+.sw .sw__main b{font-weight:500;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.82;}
+.sw .sw__main span{font-size:clamp(17px,1.7vw,22px);font-weight:400;letter-spacing:.04em;}
+.sw .sw__alt{align-self:center;margin:0 0 16px;font-size:10.5px;letter-spacing:.1em;opacity:.78;border-bottom:1px solid transparent;padding-bottom:1px;}
+.sw .sw__alt:hover{border-bottom-color:currentColor;opacity:1;}
+.sw button:focus-visible{outline:2px solid currentColor;outline-offset:-6px;}
+.sw .sw__main:hover span{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;}
+.accs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;}
+.acc{margin:0;}
+.acc div{aspect-ratio:16/9;display:grid;place-items:center;}
+.acc i{display:block;height:74%;aspect-ratio:1;border-radius:50%;}
+.acc figcaption{margin-top:8px;font-size:11.5px;color:var(--gris);}
+
+/* Typographies */
+.typo{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start;}
+.spec{padding:18px 0;border-top:1px solid var(--filet);}
+.spec small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--gris);margin-bottom:8px;}
+.spec .t1{font-weight:600;font-size:clamp(24px,3vw,38px);line-height:1.15;margin:0;max-width:none;}
+.spec .t2{font-weight:500;font-size:16px;margin:0;}
+.spec .t3{font-weight:200;font-size:16px;margin:0;}
+.glyphes{font-weight:300;font-size:clamp(20px,2.3vw,30px);line-height:1.35;letter-spacing:.04em;word-break:break-all;max-width:none;}
+
+/* Baselines */
+.bls{border-top:1px solid var(--filet);max-width:860px;}
+.bl{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:18px 0;border-bottom:1px solid var(--filet);color:var(--terracotta);font-size:clamp(18px,2.2vw,26px);font-weight:400;}
+.bl em{font-style:normal;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--gris);}
+.bl:hover em{color:var(--terracotta);}
+.bl:focus-visible{outline:2px solid var(--terracotta);outline-offset:4px;}
+
+/* Photos */
+.phs{columns:4 220px;column-gap:14px;margin-bottom:clamp(30px,4vw,52px);}
+.phs--large{columns:2 320px;}
+.ph{margin:0 0 22px;break-inside:avoid;}
+.ph img{width:100%;height:auto;background:#F3EDE0;}
+.ph figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:9px;font-size:12px;}
+.ph figcaption b{font-weight:500;display:block;}
+.ph figcaption small{color:var(--gris);font-size:10.5px;letter-spacing:.04em;}
+.matiere{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start;}
+.pdf{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border:1px solid var(--filet);padding:clamp(22px,3vw,36px);}
+.pdf b{font-weight:500;font-size:17px;display:block;}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--noir);color:#fff;border-radius:99px;padding:11px 20px;font-size:12px;letter-spacing:.08em;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;}
+.toast.on{opacity:1;transform:translate(-50%,0);}
+@media(max-width:860px){
+  .logo-top,.typo,.matiere{grid-template-columns:1fr;}
+  .tiles{grid-template-columns:repeat(2,1fr);}
+  .accs{grid-template-columns:repeat(2,1fr);}
+  .sws{grid-template-columns:1fr 1fr;}
+  .bar__logo{display:none;}
+}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <img class="cover__photo" src="kit/photos/halte-photo-regard.jpg" alt="">
+  <a class="cover__back" href="../">Espace Halte</a>
+  <img class="cover__logo" src="kit/logo/halte-logo-jaune-pale.svg" alt="HALTE">
+  <div class="cover__meta"><b>Charte graphique</b><span>Boîte à outils</span><span>Agence ARKT · Décembre 2026</span></div>
+</header>
+
+<div class="bar"><div class="bar__in">
+  <img class="bar__logo" src="kit/logo/halte-logo-noir.svg" alt="HALTE">
+  <nav aria-label="Sections">
+    <a href="#logotype">Logotype</a><a href="#couleurs">Couleurs</a><a href="#typographies">Typographies</a><a href="#baselines">Baselines</a><a href="#photos">Photos</a><a href="#matiere">Matière</a><a href="#boutique">Boutique</a><a href="#pdf">PDF</a>
+  </nav>
+  <button class="zip" id="zip" type="button">Tout télécharger</button>
+</div></div>
+
+<section id="logotype">
+  <h2>1/ Logotype</h2>
+  <div class="logo-top">
+    <figure>
+      <img src="kit/logo/halte-carre-degrade.jpg" alt="Logo Halte blanc sur le dégradé de la charte">
+      <figcaption><span>Version de base, sur le dégradé</span><a class="btn" href="kit/logo/halte-carre-degrade.jpg" download="halte-carre-degrade.jpg" data-dir="Logo">Télécharger</a></figcaption>
+    </figure>
+    <div>
+      <p class="lead">Un logotype minimaliste : une typographie graphique et sobre, avec un espacement appuyé pour dire la pause et le ralentissement.</p>
+      <p>Sa version de base est blanche, dans un carré, sur un dégradé du terracotta au beige clair. Il vit aussi dans les autres couleurs de la charte.</p>
+      <p>Le logo peut se poser directement sur les photos, de préférence en jaune pâle #FFED9F.</p>
+      <p class="note">Les fichiers SVG sont vectoriels : ils conviennent à l’impression et à l’enseigne, à toutes les tailles. Les PNG ont un fond transparent.</p>
+    </div>
+  </div>
+  <h3>Déclinaisons</h3>
+  <div class="tiles"><figure class="tile">
+      <div class="tile__vue" style="background:#DD7C3E"><img src="kit/logo/halte-logo-blanc.svg" alt="Logo Halte, blanc sur orange"></div>
+      <figcaption><span>Blanc sur orange</span><span class="btns"><a class="btn" href="kit/logo/halte-logo-blanc.svg" download="halte-logo-blanc.svg" data-dir="Logo">SVG</a><a class="btn" href="kit/logo/halte-logo-blanc.png" download="halte-logo-blanc.png" data-dir="Logo">PNG</a><a class="btn" href="kit/logo/halte-carre-orange.png" download="halte-carre-orange.png" data-dir="Logo">Carré</a></span></figcaption>
+    </figure><figure class="tile">
+      <div class="tile__vue" style="background:#D2E5E8"><img src="kit/logo/halte-logo-terracotta.svg" alt="Logo Halte, terracotta sur bleu ciel"></div>
+      <figcaption><span>Terracotta sur bleu ciel</span><span class="btns"><a class="btn" href="kit/logo/halte-logo-terracotta.svg" download="halte-logo-terracotta.svg" data-dir="Logo">SVG</a><a class="btn" href="kit/logo/halte-logo-terracotta.png" download="halte-logo-terracotta.png" data-dir="Logo">PNG</a><a class="btn" href="kit/logo/halte-carre-bleu-ciel.png" download="halte-carre-bleu-ciel.png" data-dir="Logo">Carré</a></span></figcaption>
+    </figure><figure class="tile">
+      <div class="tile__vue" style="background:#AE3D14"><img src="kit/logo/halte-logo-jaune-pale.svg" alt="Logo Halte, jaune pâle sur terracotta"></div>
+      <figcaption><span>Jaune pâle sur terracotta</span><span class="btns"><a class="btn" href="kit/logo/halte-logo-jaune-pale.svg" download="halte-logo-jaune-pale.svg" data-dir="Logo">SVG</a><a class="btn" href="kit/logo/halte-logo-jaune-pale.png" download="halte-logo-jaune-pale.png" data-dir="Logo">PNG</a><a class="btn" href="kit/logo/halte-carre-terracotta.png" download="halte-carre-terracotta.png" data-dir="Logo">Carré</a></span></figcaption>
+    </figure><figure class="tile">
+      <div class="tile__vue" style="background:#9F9459"><img src="kit/logo/halte-logo-bleu-ciel.svg" alt="Logo Halte, bleu ciel sur olive"></div>
+      <figcaption><span>Bleu ciel sur olive</span><span class="btns"><a class="btn" href="kit/logo/halte-logo-bleu-ciel.svg" download="halte-logo-bleu-ciel.svg" data-dir="Logo">SVG</a><a class="btn" href="kit/logo/halte-logo-bleu-ciel.png" download="halte-logo-bleu-ciel.png" data-dir="Logo">PNG</a><a class="btn" href="kit/logo/halte-carre-olive.png" download="halte-carre-olive.png" data-dir="Logo">Carré</a></span></figcaption>
+    </figure><figure class="tile">
+      <div class="tile__vue" style="background:#000000"><img src="kit/logo/halte-logo-blanc.svg" alt="Logo Halte, blanc sur noir"></div>
+      <figcaption><span>Blanc sur noir</span><span class="btns"><a class="btn" href="kit/logo/halte-logo-blanc.svg" download="halte-logo-blanc.svg" data-dir="Logo">SVG</a><a class="btn" href="kit/logo/halte-logo-blanc.png" download="halte-logo-blanc.png" data-dir="Logo">PNG</a><a class="btn" href="kit/logo/halte-carre-noir.png" download="halte-carre-noir.png" data-dir="Logo">Carré</a></span></figcaption>
+    </figure><figure class="tile">
+      <div class="tile__vue tile--bord" style="background:#FFFFFF"><img src="kit/logo/halte-logo-noir.svg" alt="Logo Halte, noir sur blanc"></div>
+      <figcaption><span>Noir sur blanc</span><span class="btns"><a class="btn" href="kit/logo/halte-logo-noir.svg" download="halte-logo-noir.svg" data-dir="Logo">SVG</a><a class="btn" href="kit/logo/halte-logo-noir.png" download="halte-logo-noir.png" data-dir="Logo">PNG</a></span></figcaption>
+    </figure></div>
+  <div class="pied"><img src="kit/logo/halte-logo-noir.svg" alt=""><i></i><span>Charte graphique</span></div>
+</section>
+
+<section id="couleurs">
+  <h2>2/ Palette de couleurs</h2>
+  <p class="note" style="margin-bottom:26px">Cliquez sur une couleur pour copier son code.</p>
+  <div class="grp"><h3>Couleurs principales</h3><div class="sws sws--3"><div class="sw" style="background:#AE3D14;color:#FFED9F">
+        <button class="sw__main" type="button" data-copy="#AE3D14" aria-label="Copier #AE3D14"><b>Terracotta</b><span>#AE3D14</span></button>
+        <button class="sw__alt" type="button" data-copy="rgb(174, 61, 20)">RGB 174, 61, 20</button>
+      </div><div class="sw" style="background:#DD7C3E;color:#FFFFFF">
+        <button class="sw__main" type="button" data-copy="#DD7C3E" aria-label="Copier #DD7C3E"><b>Orange</b><span>#DD7C3E</span></button>
+        <button class="sw__alt" type="button" data-copy="rgb(221, 124, 62)">RGB 221, 124, 62</button>
+      </div><div class="sw" style="background:#FFED9F;color:#AE3D14">
+        <button class="sw__main" type="button" data-copy="#FFED9F" aria-label="Copier #FFED9F"><b>Jaune pâle</b><span>#FFED9F</span></button>
+        <button class="sw__alt" type="button" data-copy="rgb(255, 237, 159)">RGB 255, 237, 159</button>
+      </div></div></div><div class="grp"><h3>Couleurs secondaires</h3><div class="sws sws--2"><div class="sw" style="background:#9F9459;color:#D2E5E8">
+        <button class="sw__main" type="button" data-copy="#9F9459" aria-label="Copier #9F9459"><b>Olive</b><span>#9F9459</span></button>
+        <button class="sw__alt" type="button" data-copy="rgb(159, 148, 89)">RGB 159, 148, 89</button>
+      </div><div class="sw" style="background:#D2E5E8;color:#AE3D14">
+        <button class="sw__main" type="button" data-copy="#D2E5E8" aria-label="Copier #D2E5E8"><b>Bleu ciel</b><span>#D2E5E8</span></button>
+        <button class="sw__alt" type="button" data-copy="rgb(210, 229, 232)">RGB 210, 229, 232</button>
+      </div></div></div><div class="grp"><h3>Couleurs tertiaires</h3><div class="sws sws--3"><div class="sw" style="background:#EDD6B0;color:#AE3D14">
+        <button class="sw__main" type="button" data-copy="#EDD6B0" aria-label="Copier #EDD6B0"><b>Beige</b><span>#EDD6B0</span></button>
+        <button class="sw__alt" type="button" data-copy="rgb(237, 214, 176)">RGB 237, 214, 176</button>
+      </div><div class="sw" style="background:#E3B178;color:#FFFFFF">
+        <button class="sw__main" type="button" data-copy="#E3B178" aria-label="Copier #E3B178"><b>Ocre</b><span>#E3B178</span></button>
+        <button class="sw__alt" type="button" data-copy="rgb(227, 177, 120)">RGB 227, 177, 120</button>
+      </div><div class="sw" style="background:#221E1B;color:#FFFFFF">
+        <button class="sw__main" type="button" data-copy="#221E1B" aria-label="Copier #221E1B"><b>Noir</b><span>#221E1B</span></button>
+        <button class="sw__alt" type="button" data-copy="rgb(34, 30, 27)">RGB 34, 30, 27</button>
+      </div></div></div>
+  <div class="grp"><h3>Usage des couleurs</h3><div class="accs"><figure class="acc"><div style="background:#DD7C3E"><i style="background:#FFFFFF"></i></div><figcaption>Orange et blanc</figcaption></figure><figure class="acc"><div style="background:#D2E5E8"><i style="background:#AE3D14"></i></div><figcaption>Bleu ciel et terracotta</figcaption></figure><figure class="acc"><div style="background:#AE3D14"><i style="background:#FFED9F"></i></div><figcaption>Terracotta et jaune pâle</figcaption></figure><figure class="acc"><div style="background:#FFED9F"><i style="background:#AE3D14"></i></div><figcaption>Jaune pâle et terracotta</figcaption></figure><figure class="acc"><div style="background:#9F9459"><i style="background:#D2E5E8"></i></div><figcaption>Olive et bleu ciel</figcaption></figure></div></div>
+  <div class="pied"><img src="kit/logo/halte-logo-noir.svg" alt=""><i></i><span>Charte graphique</span></div>
+</section>
+
+<section id="typographies">
+  <h2>3/ Typographies</h2>
+  <div class="typo">
+    <div>
+      <div class="spec"><small>Titres · Sora Semi-Bold</small><p class="t1">Le temps de se retrouver</p></div>
+      <div class="spec"><small>Paragraphes · Sora Medium</small><p class="t2">Halte est une maison de soin solaire et singulière, consacrée au visage et au wellaging.</p></div>
+      <div class="spec"><small>Paragraphes secondaires · Sora Extra Thin</small><p class="t3">On y confie sa peau à des mains expertes, pour un moment rien que pour soi.</p></div>
+    </div>
+    <div>
+      <p class="glyphes">AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz 0123456789 &amp; é è à ç</p>
+      <p>Sora est une police libre, distribuée par Google Fonts.</p>
+      <a class="btn btn--plein" href="https://fonts.google.com/specimen/Sora" target="_blank" rel="noopener">Télécharger Sora</a>
+    </div>
+  </div>
+  <div class="pied"><img src="kit/logo/halte-logo-noir.svg" alt=""><i></i><span>Charte graphique</span></div>
+</section>
+
+<section id="baselines">
+  <h2>4/ Baselines</h2>
+  <p>Trois baselines, interchangeables selon les supports. Sur un logo en grande taille, la baseline peut figurer sous le lettrage.</p>
+  <div class="bls"><button class="bl" type="button" data-copy="Maison de soin solaire &amp; singulière"><span>Maison de soin solaire &amp; singulière</span><em>Copier</em></button><button class="bl" type="button" data-copy="Une pause méritée, un visage reposé"><span>Une pause méritée, un visage reposé</span><em>Copier</em></button><button class="bl" type="button" data-copy="s’arrêter pour rayonner"><span>s’arrêter pour rayonner</span><em>Copier</em></button></div>
+  <h3 style="margin-top:34px">Signature</h3>
+  <div class="bls"><button class="bl" type="button" data-copy="Halte. Le temps de se retrouver."><span>Halte. Le temps de se retrouver.</span><em>Copier</em></button></div>
+  <div class="pied"><img src="kit/logo/halte-logo-noir.svg" alt=""><i></i><span>Charte graphique</span></div>
+</section>
+
+<section id="photos">
+  <h2>5/ Photos</h2>
+  <h3>Les photos de la charte</h3>
+  <div class="phs"><figure class="ph">
+      <img src="kit/photos/halte-photo-regard.jpg" alt="Le regard" loading="lazy">
+      <figcaption><span><b>Le regard</b><small>1080 × 1349 px</small></span><a class="btn btn--plein" href="kit/photos/halte-photo-regard.jpg" download="halte-photo-regard.jpg" data-dir="Photos">Télécharger</a></figcaption>
+    </figure><figure class="ph">
+      <img src="kit/photos/halte-photo-abricots.jpg" alt="Les abricots" loading="lazy">
+      <figcaption><span><b>Les abricots</b><small>840 × 1120 px</small></span><a class="btn btn--plein" href="kit/photos/halte-photo-abricots.jpg" download="halte-photo-abricots.jpg" data-dir="Photos">Télécharger</a></figcaption>
+    </figure><figure class="ph">
+      <img src="kit/photos/halte-photo-mouvement.jpg" alt="Le mouvement" loading="lazy">
+      <figcaption><span><b>Le mouvement</b><small>1000 × 1500 px</small></span><a class="btn btn--plein" href="kit/photos/halte-photo-mouvement.jpg" download="halte-photo-mouvement.jpg" data-dir="Photos">Télécharger</a></figcaption>
+    </figure><figure class="ph">
+      <img src="kit/photos/halte-photo-dune.jpg" alt="La dune" loading="lazy">
+      <figcaption><span><b>La dune</b><small>442 × 884 px</small></span><a class="btn btn--plein" href="kit/photos/halte-photo-dune.jpg" download="halte-photo-dune.jpg" data-dir="Photos">Télécharger</a></figcaption>
+    </figure><figure class="ph">
+      <img src="kit/photos/halte-photo-mer.jpg" alt="La mer" loading="lazy">
+      <figcaption><span><b>La mer</b><small>420 × 560 px</small></span><a class="btn btn--plein" href="kit/photos/halte-photo-mer.jpg" download="halte-photo-mer.jpg" data-dir="Photos">Télécharger</a></figcaption>
+    </figure><figure class="ph">
+      <img src="kit/photos/halte-photo-pins.jpg" alt="Les pins" loading="lazy">
+      <figcaption><span><b>Les pins</b><small>448 × 560 px</small></span><a class="btn btn--plein" href="kit/photos/halte-photo-pins.jpg" download="halte-photo-pins.jpg" data-dir="Photos">Télécharger</a></figcaption>
+    </figure><figure class="ph">
+      <img src="kit/photos/halte-photo-oliviers.jpg" alt="Les oliviers" loading="lazy">
+      <figcaption><span><b>Les oliviers</b><small>374 × 560 px</small></span><a class="btn btn--plein" href="kit/photos/halte-photo-oliviers.jpg" download="halte-photo-oliviers.jpg" data-dir="Photos">Télécharger</a></figcaption>
+    </figure></div>
+  <div class="pied"><img src="kit/logo/halte-logo-noir.svg" alt=""><i></i><span>Charte graphique</span></div>
+</section>
+
+<section id="matiere">
+  <h2>6/ Matière</h2>
+  <div class="matiere">
+    <figure class="ph" style="margin:0">
+      <img src="kit/matieres/halte-degrade-charte.jpg" alt="Le dégradé de la charte, du terracotta au beige clair">
+      <figcaption><span><b>Le dégradé de la charte</b><small>717 × 1076 px</small></span><a class="btn btn--plein" href="kit/matieres/halte-degrade-charte.jpg" download="halte-degrade-charte.jpg" data-dir="Matiere">Télécharger</a></figcaption>
+    </figure>
+    <div>
+      <p class="lead">Le fond de la marque : un champ de couleur flou et granuleux, du terracotta au beige clair.</p>
+      <p>Il évoque les carnations, le teint hâlé des peaux du Sud et les tons de la Provence. On l’utilise tel quel, avec son grain, derrière le logo ou un texte.</p>
+      <p>Les fonds de la marque restent des matières de ce type. On n’utilise ni dégradé lisse ni aplat uni.</p>
+    </div>
+  </div>
+  <div class="pied"><img src="kit/logo/halte-logo-noir.svg" alt=""><i></i><span>Charte graphique</span></div>
+</section>
+
+<section id="boutique">
+  <h2>7/ La boutique</h2>
+  <p>Les rendus du 113 rue Paradis. Les photos de la boutique les remplacent après la séance de fin janvier.</p>
+  <div class="phs phs--large" style="margin-top:26px"><figure class="ph">
+      <img src="../img/facade.jpg" alt="La façade" loading="lazy">
+      <figcaption><span><b>La façade</b><small>1800 × 1432 px</small></span><a class="btn btn--plein" href="../img/facade.jpg" download="halte-boutique-facade.jpg" data-dir="Boutique">Télécharger</a></figcaption>
+    </figure><figure class="ph">
+      <img src="../img/accueil.jpg" alt="L’accueil" loading="lazy">
+      <figcaption><span><b>L’accueil</b><small>1772 × 982 px</small></span><a class="btn btn--plein" href="../img/accueil.jpg" download="halte-boutique-accueil.jpg" data-dir="Boutique">Télécharger</a></figcaption>
+    </figure><figure class="ph">
+      <img src="../img/salon.jpg" alt="Le salon" loading="lazy">
+      <figcaption><span><b>Le salon</b><small>1772 × 983 px</small></span><a class="btn btn--plein" href="../img/salon.jpg" download="halte-boutique-salon.jpg" data-dir="Boutique">Télécharger</a></figcaption>
+    </figure><figure class="ph">
+      <img src="../img/cabines.jpg" alt="La zone de soins" loading="lazy">
+      <figcaption><span><b>La zone de soins</b><small>1772 × 1097 px</small></span><a class="btn btn--plein" href="../img/cabines.jpg" download="halte-boutique-zone-de-soins.jpg" data-dir="Boutique">Télécharger</a></figcaption>
+    </figure></div>
+  <div class="pied"><img src="kit/logo/halte-logo-noir.svg" alt=""><i></i><span>Charte graphique</span></div>
+</section>
+
+<section id="pdf">
+  <h2>8/ La charte complète</h2>
+  <div class="pdf">
+    <span><b>Halte · Charte graphique</b><span class="note">PDF, 13 pages, 7 Mo. Logotype, palette, codes visuels, baselines, typographies, codes architecturaux, expérience sensorielle.</span></span>
+    <a class="btn btn--plein" href="Halte-charte-graphique.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a>
+  </div>
+  <div class="pied"><img src="kit/logo/halte-logo-noir.svg" alt=""><i></i><span>Charte graphique</span></div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'),tm;
+  function dire(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){toast.classList.remove('on');},1600);}
+  function copier(t){
+    function ok(){dire('Copié : '+t);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,repli);}else repli();
+    function repli(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(e){dire('Copie impossible');}a.remove();}
+  }
+  document.addEventListener('click',function(e){var el=e.target.closest('[data-copy]');if(el)copier(el.getAttribute('data-copy'));});
+
+  /* Tout télécharger : l'archive est assemblée dans le navigateur à partir des fichiers de la page. */
+  var bouton=document.getElementById('zip');
+  function charger(src){return new Promise(function(ok,ko){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s);});}
+  bouton.addEventListener('click',async function(){
+    var texte=bouton.textContent;bouton.disabled=true;
+    try{
+      bouton.textContent='Préparation…';
+      if(!window.JSZip)await charger('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+      var zip=new JSZip(),vus={},liens=[].slice.call(document.querySelectorAll('a[download]'));
+      for(var i=0;i<liens.length;i++){
+        var a=liens[i],nom=a.getAttribute('data-dir')+'/'+a.getAttribute('download');
+        if(vus[nom])continue;vus[nom]=1;
+        bouton.textContent='Préparation '+(i+1)+'/'+liens.length;
+        var r=await fetch(a.href);if(!r.ok)throw new Error(nom);
+        zip.file(nom,await r.blob());
+      }
+      zip.file('Couleurs.txt','Terracotta : #AE3D14 · RGB 174, 61, 20\nOrange : #DD7C3E · RGB 221, 124, 62\nJaune pâle : #FFED9F · RGB 255, 237, 159\nOlive : #9F9459 · RGB 159, 148, 89\nBleu ciel : #D2E5E8 · RGB 210, 229, 232\nBeige : #EDD6B0 · RGB 237, 214, 176\nOcre : #E3B178 · RGB 227, 177, 120\nNoir : #221E1B · RGB 34, 30, 27');
+      zip.file('Baselines.txt','Maison de soin solaire & singulière\nUne pause méritée, un visage reposé\ns’arrêter pour rayonner\nHalte. Le temps de se retrouver.');
+      var blob=await zip.generateAsync({type:'blob'});
+      var l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download='Halte-boite-a-outils.zip';document.body.appendChild(l);l.click();l.remove();
+      setTimeout(function(){URL.revokeObjectURL(l.href);},4000);
+      dire('Archive téléchargée');
+    }catch(e){dire('Le téléchargement groupé a échoué. Les fichiers restent disponibles un par un.');}
+    bouton.textContent=texte;bouton.disabled=false;
+  });
+})();
+</script>
+</body>
+</html>
