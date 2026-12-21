@@ -17,27 +17,27 @@
 .hero .row{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-top:56px;padding-top:26px;border-top:1px solid rgba(246,245,238,.22)}
 .hero .row p{font:300 italic clamp(20px,2vw,27px)/1.4 var(--texte);color:#F3E6D4;max-width:30ch}
 .hero dl{display:flex;gap:44px;flex-wrap:wrap}
-.hero dt{font:800 9.5px/1.6 var(--titre);letter-spacing:.24em;text-transform:uppercase;color:rgba(246,245,238,.55)}
-.hero dd{font:800 10.5px/1.6 var(--titre);letter-spacing:.22em;text-transform:uppercase;color:var(--beige)}
+.hero dt{font:400 9.5px/1.6 var(--titre);letter-spacing:.15em;text-transform:uppercase;color:rgba(246,245,238,.55)}
+.hero dd{font:400 10.5px/1.6 var(--titre);letter-spacing:.15em;text-transform:uppercase;color:var(--beige)}
 
 .steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
 .steps>div{padding:34px 30px 40px 0;border-right:1px solid var(--line)}
 .steps>div+div{padding-left:30px}.steps>div:last-child{border-right:0}
-.steps .d{font:800 10px/1 var(--titre);letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+.steps .d{font:400 10px/1 var(--titre);letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
 .steps h4{margin-top:18px}.steps p{margin-top:12px;font-size:15.5px}
-.steps a{display:inline-block;margin-top:18px;font:800 10px/1 var(--titre);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:5px}
+.steps a{display:inline-block;margin-top:18px;font:400 10px/1 var(--titre);letter-spacing:.15em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:5px}
 .steps .now{background:var(--nuit);color:var(--n-txt);padding-left:30px!important}
 .steps .now h4{color:var(--beige)}.steps .now .d{color:var(--flamme)}
 .steps .now li{font-size:15px;padding:7px 0;border-top:1px solid var(--n-line)}
 @media(max-width:860px){.steps{grid-template-columns:1fr}.steps>div{border-right:0;border-bottom:1px solid var(--line);padding-left:0!important}.steps .now{padding-left:24px!important}}
 
 .mark{display:grid;grid-template-columns:.9fr 1.1fr;gap:6vw;align-items:start}
-.mark .sig{font:800 clamp(13px,1.3vw,17px)/1 var(--titre);letter-spacing:.46em;text-transform:uppercase;color:var(--bordeaux)}
+.mark .sig{font:400 clamp(13px,1.3vw,17px)/1 var(--titre);letter-spacing:.15em;text-transform:uppercase;color:var(--bordeaux)}
 .mark .prom{font:300 clamp(30px,3.4vw,50px)/1.15 var(--texte);color:var(--nuit);letter-spacing:-.015em;margin-top:26px}
 .mark dl>div{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
-.mark dt{font:800 10px/1.6 var(--titre);letter-spacing:.24em;text-transform:uppercase;color:var(--bordeaux)}
+.mark dt{font:400 10px/1.6 var(--titre);letter-spacing:.15em;text-transform:uppercase;color:var(--bordeaux)}
 .rings{position:relative;width:min(360px,80vw);aspect-ratio:1.25;margin-top:50px}
-.rings span{position:absolute;width:56%;aspect-ratio:1;border:1px solid var(--bordeaux);border-radius:50%;display:grid;place-items:center;font:800 10px/1 var(--titre);letter-spacing:.24em;text-transform:uppercase;color:var(--bordeaux);animation:br 6s ease-in-out infinite alternate}
+.rings span{position:absolute;width:56%;aspect-ratio:1;border:1px solid var(--bordeaux);border-radius:50%;display:grid;place-items:center;font:400 10px/1 var(--titre);letter-spacing:.15em;text-transform:uppercase;color:var(--bordeaux);animation:br 6s ease-in-out infinite alternate}
 .rings span:nth-child(1){left:0;top:0}.rings span:nth-child(2){right:0;top:0;animation-delay:-2s}.rings span:nth-child(3){left:22%;bottom:0;animation-delay:-4s}
 .rings span:nth-child(1){padding:0 22% 22% 0}.rings span:nth-child(2){padding:0 0 22% 22%}.rings span:nth-child(3){padding:30% 0 0}
 @keyframes br{to{transform:scale(1.04)}}
@@ -45,10 +45,10 @@
 
 .ba{border-top:1px solid var(--n-line)}
 .ba>div{display:grid;grid-template-columns:200px 1fr 1fr;gap:30px;padding:24px 0;border-bottom:1px solid var(--n-line);align-items:baseline}
-.ba .hd{font:800 10px/1.6 var(--titre);letter-spacing:.24em;text-transform:uppercase;color:var(--n-dim);padding:14px 0}
-.ba .l{font:800 10px/1.6 var(--titre);letter-spacing:.22em;text-transform:uppercase;color:var(--flamme)}
+.ba .hd{font:400 10px/1.6 var(--titre);letter-spacing:.15em;text-transform:uppercase;color:var(--n-dim);padding:14px 0}
+.ba .l{font:400 10px/1.6 var(--titre);letter-spacing:.15em;text-transform:uppercase;color:var(--flamme)}
 .ba .a{color:var(--n-dim);font-size:16px}.ba .b{color:var(--beige);font-size:16px}
-@media(max-width:760px){.ba>div{grid-template-columns:1fr;gap:4px}.ba .hd{display:none}.ba .a::before{content:"2025 · ";font:800 9px var(--titre);letter-spacing:.2em}.ba .b::before{content:"2026 · ";font:800 9px var(--titre);letter-spacing:.2em;color:var(--flamme)}}
+@media(max-width:760px){.ba>div{grid-template-columns:1fr;gap:4px}.ba .hd{display:none}.ba .a::before{content:"2025 · ";font:400 9px var(--titre);letter-spacing:.15em}.ba .b::before{content:"2026 · ";font:400 9px var(--titre);letter-spacing:.15em;color:var(--flamme)}}
 .tb{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:70px}
 .tb a{position:relative;display:block;text-decoration:none;padding:44px 40px 40px;min-height:300px;overflow:hidden}
 .tb a:first-child{background:#F6F5EE;color:var(--nuit)}
@@ -56,7 +56,7 @@
 .tb .k{color:inherit;opacity:.7}
 .tb h4{color:inherit;margin-top:18px;font-size:clamp(28px,2.6vw,38px)}
 .tb p{margin-top:12px;font-size:15.5px;max-width:36ch;opacity:.85}
-.tb .go{position:absolute;left:40px;bottom:36px;font:800 10px/1 var(--titre);letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:5px}
+.tb .go{position:absolute;left:40px;bottom:36px;font:400 10px/1 var(--titre);letter-spacing:.15em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:5px}
 .tb .sw{position:absolute;right:36px;top:40px;display:flex;gap:6px}.tb .sw i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.1)}
 @media(max-width:760px){.tb{grid-template-columns:1fr}}
 
@@ -70,12 +70,12 @@
 .fam figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .fam figure:hover img{transform:scale(1.04)}
 .fam figcaption{margin-top:14px}
-.fam figcaption b{display:block;font:800 10px/1.5 var(--titre);letter-spacing:.22em;text-transform:uppercase;color:var(--nuit)}
+.fam figcaption b{display:block;font:400 10px/1.5 var(--titre);letter-spacing:.15em;text-transform:uppercase;color:var(--nuit)}
 .fam figcaption span{font-size:14.5px;color:var(--dim)}
 @media(max-width:860px){.fam{grid-template-columns:1fr 1fr}}
 .grade{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
 .grade>div{padding:22px 20px 22px 0;border-bottom:1px solid var(--line)}
-.grade dt{font:800 9.5px/1.5 var(--titre);letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.grade dt{font:400 9.5px/1.5 var(--titre);letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
 .grade dd{font:300 22px/1.3 var(--texte);color:var(--nuit);margin-top:8px}
 @media(max-width:860px){.grade{grid-template-columns:1fr 1fr}}
 .yn{display:grid;grid-template-columns:1fr 1fr;gap:50px}
@@ -92,13 +92,13 @@
 .stylebox p{font:300 15px/1.7 var(--texte);color:var(--n-txt);margin-top:16px;max-height:9.5em;overflow:hidden;transition:max-height .6s var(--ease)}
 .stylebox.open p{max-height:60em}
 .stylebox .acts{display:flex;gap:18px;margin-top:22px;flex-wrap:wrap}
-.lnk{font:800 10px/1 var(--titre);letter-spacing:.22em;text-transform:uppercase;color:var(--flamme);border-bottom:1px solid currentColor;padding-bottom:5px;text-decoration:none}
+.lnk{font:400 10px/1 var(--titre);letter-spacing:.15em;text-transform:uppercase;color:var(--flamme);border-bottom:1px solid currentColor;padding-bottom:5px;text-decoration:none}
 .pr{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:2px}
 .pr article{background:var(--nuit2);padding:30px 28px 28px;display:flex;flex-direction:column}
 .pr .top{display:flex;justify-content:space-between;gap:12px;align-items:start}
-.pr .ar{font:800 9.5px/1 var(--titre);letter-spacing:.2em;color:var(--flamme);border:1px solid rgba(242,182,106,.45);padding:7px 8px 6px;white-space:nowrap}
+.pr .ar{font:400 9.5px/1 var(--titre);letter-spacing:.15em;color:var(--flamme);border:1px solid rgba(242,182,106,.45);padding:7px 8px 6px;white-space:nowrap}
 .pr h4{font-size:24px;margin-top:6px}
-.pr .u{font:800 9.5px/1.5 var(--titre);letter-spacing:.2em;text-transform:uppercase;color:var(--n-dim);margin-top:10px}
+.pr .u{font:400 9.5px/1.5 var(--titre);letter-spacing:.15em;text-transform:uppercase;color:var(--n-dim);margin-top:10px}
 .pr p{font:300 14.5px/1.6 var(--texte);color:var(--n-txt);margin-top:16px;flex:1}
 .pr .acts{display:flex;gap:18px;margin-top:22px;padding-top:18px;border-top:1px solid var(--n-line)}
 .pr .ref{width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:22px;opacity:.9}
@@ -115,14 +115,14 @@
 .st{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .st a{display:block;aspect-ratio:9/16;overflow:hidden;border-radius:14px}
 .caps li{padding:18px 0;border-top:1px solid var(--line)}
-.caps b{display:block;font:800 9.5px/1.5 var(--titre);letter-spacing:.22em;text-transform:uppercase;color:var(--bordeaux)}
+.caps b{display:block;font:400 9.5px/1.5 var(--titre);letter-spacing:.15em;text-transform:uppercase;color:var(--bordeaux)}
 .caps p{font-size:15.5px;margin-top:6px}
 @media(max-width:900px){.feed{grid-template-columns:1fr}}
 
 .site{display:grid;grid-template-columns:1.4fr 1fr;gap:5vw;align-items:center}
 .browser{background:#1C1614;border-radius:10px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
 .browser .b{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px}.browser .b i{width:9px;height:9px;border-radius:50%;background:#3a302c}
-.browser .b span{margin-left:14px;font:800 9px/1 var(--titre);letter-spacing:.18em;color:#9A9085}
+.browser .b span{margin-left:14px;font:400 9px/1 var(--titre);letter-spacing:.15em;color:#9A9085}
 .browser img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
 .site li{padding:14px 0;border-top:1px solid var(--n-line);font-size:16px}
 @media(max-width:900px){.site{grid-template-columns:1fr}}
@@ -145,15 +145,15 @@
 .files a:hover{padding-left:14px}
 .files b{font:300 clamp(22px,2.2vw,30px)/1.2 var(--texte);color:var(--nuit)}
 .files span{display:block;font-size:14.5px;color:var(--dim);margin-top:6px}
-.files i{font:800 10px/1 var(--titre);font-style:normal;letter-spacing:.22em;text-transform:uppercase;color:var(--bordeaux);white-space:nowrap}
+.files i{font:400 10px/1 var(--titre);font-style:normal;letter-spacing:.15em;text-transform:uppercase;color:var(--bordeaux);white-space:nowrap}
 .lvg{display:grid;grid-template-columns:1fr 1fr;gap:5vw}@media(max-width:860px){.lvg{grid-template-columns:1fr}}#livrables .files b{font-size:clamp(19px,1.6vw,23px)}
-.lot{display:grid;gap:6px;padding-bottom:18px;border-bottom:2px solid var(--nuit)}.lot b{font:300 clamp(24px,2.2vw,32px)/1.15 var(--texte);color:var(--nuit)}.lot em{font:800 11px/1 var(--titre);letter-spacing:.2em;font-style:normal;color:var(--bordeaux)}
+.lot{display:grid;gap:6px;padding-bottom:18px;border-bottom:2px solid var(--nuit)}.lot b{font:300 clamp(24px,2.2vw,32px)/1.15 var(--texte);color:var(--nuit)}.lot em{font:400 11px/1 var(--titre);letter-spacing:.15em;font-style:normal;color:var(--bordeaux)}
 #livrables .files a,#livrables .files .nolink{grid-template-columns:minmax(0,1fr) 140px}#livrables .files i{text-align:right;justify-self:end}#livrables .st{color:var(--dim)}#livrables .st.ok{color:var(--bordeaux)}
-.files .nolink{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}.files .nolink b{font:300 clamp(19px,1.6vw,23px)/1.2 var(--texte);color:var(--nuit)}.files .nolink i{font:800 10px/1 var(--titre);font-style:normal;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.files .nolink{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}.files .nolink b{font:300 clamp(19px,1.6vw,23px)/1.2 var(--texte);color:var(--nuit)}.files .nolink i{font:400 10px/1 var(--titre);font-style:normal;letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
 .files.two{display:grid;grid-template-columns:1fr 1fr;column-gap:5vw}@media(max-width:860px){.files.two{grid-template-columns:1fr}}
-.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:40px;padding-top:18px;border-top:2px solid var(--nuit)}.tot span{font:800 10px/1 var(--titre);letter-spacing:.22em;text-transform:uppercase}.tot b{font:300 34px/1 var(--texte);color:var(--nuit)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:40px;padding-top:18px;border-top:2px solid var(--nuit)}.tot span{font:400 10px/1 var(--titre);letter-spacing:.15em;text-transform:uppercase}.tot b{font:300 34px/1 var(--texte);color:var(--nuit)}
 #marque{background:var(--beige)}
-.gr4{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}.gt{aspect-ratio:.72;padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between}.gt .gk{font:300 clamp(28px,2.6vw,40px)/1 var(--texte)}.gt p{font:300 15px/1.5 var(--texte);margin-top:12px;opacity:.9;flex:1}.gt code{font:800 9px/1.6 var(--titre);letter-spacing:.12em;opacity:.85}.gt .gdl{display:flex;gap:14px;margin-top:14px}.gt .gdl a{font:800 9.5px/1 var(--titre);letter-spacing:.2em;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px;color:inherit}@media(max-width:900px){.gr4{grid-template-columns:1fr 1fr}}
+.gr4{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}.gt{aspect-ratio:.72;padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between}.gt .gk{font:300 clamp(28px,2.6vw,40px)/1 var(--texte)}.gt p{font:300 15px/1.5 var(--texte);margin-top:12px;opacity:.9;flex:1}.gt code{font:400 9px/1.6 var(--titre);letter-spacing:.12em;opacity:.85}.gt .gdl{display:flex;gap:14px;margin-top:14px}.gt .gdl a{font:400 9.5px/1 var(--titre);letter-spacing:.15em;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px;color:inherit}@media(max-width:900px){.gr4{grid-template-columns:1fr 1fr}}
 #degrades .intro{color:#F6EBDD}
 </style>
 </head>
@@ -170,7 +170,7 @@
   <div class="ph"></div>
   <div class="in">
     <span class="k" style="color:var(--flamme)">Restitution finale</span>
-    <div class="logo" style="margin-top:28px" role="img" aria-label="Muse, Pilates à la bougie"></div>
+    <div class="logo" style="margin-top:28px" role="img" aria-label="Muse, Bouger dans le noir"></div>
     <div class="row">
       <p>La marque, ses outils et ses premières images. Tout ce qu’il faut pour ouvrir l’année dans la nouvelle lumière.</p>
       <dl><div><dt>Date</dt><dd>21 décembre 2026</dd></div><div><dt>Pour</dt><dd>Marie, Muse Camas</dd></div><div><dt>Par</dt><dd>ARKT Conseil</dd></div></dl>
@@ -183,7 +183,7 @@
     <div class="head"><div><span class="k" data-r>La mission</span><h2 data-r style="--i:1">Ce qui était prévu, <em>ce qui est livré</em></h2></div>
     <p class="intro" data-r style="--i:2">Proposition du 20 octobre 2026. Deux lots au forfait. Chaque ligne ouvre le livrable.</p></div>
     <div class="lvg mt" data-r>
-      <div><div class="lot"><span class="k">Lot 1</span><b>Stratégie de marque et fondations visuelles</b><em>2 200 € HT</em></div><div class="files mt2"><a href="../#a-marque"><div><b>Audit de la marque existante</b><span>Marque, notoriété, site, réseaux</span></div><i class="st ok">Livré</i></a><a href="#marque"><div><b>Plateforme de marque</b><span>Raison d’être, mission, valeurs, promesse</span></div><i class="st ok">Livré</i></a><a href="#marque"><div><b>Positionnement et territoire créatif</b><span>Pilates à la bougie, le rituel, Corps, Esprit, Lieu</span></div><i class="st ok">Livré</i></a><a href="../#m-editorial"><div><b>Charte de ton et d’écriture</b><span>Règles, formulations types, tournures à éviter</span></div><i class="st ok">Livré</i></a><a href="toolbox/#logo"><div><b>Évolution du logo et déclinaisons</b><span>Bloc-marque, logotype, MU, quatre couleurs, SVG et PNG</span></div><i class="st ok">Livré</i></a><a href="toolbox/#couleurs"><div><b>Palette de couleurs</b><span>HEX, RVB, CMJN</span></div><i class="st">Pantone à venir</i></a><a href="toolbox/#typo"><div><b>Sélection typographique et règles d’usage</b><span>Aleo et Almarai, hiérarchie</span></div><i class="st ok">Livré</i></a><a href="#reseaux"><div><b>Gabarits Instagram, fil et stories</b><span>Neuf posts, trois stories, fichier source</span></div><i class="st ok">Livré</i></a><a href="toolbox/#papeterie"><div><b>Carte de visite et en-tête de document</b><span>Recto nuit, recto bordeaux, verso, en-tête A4, en PDF et PNG</span></div><i class="st ok">Livré</i></a><a href="toolbox/#papeterie"><div><b>Fichiers sources et exports PDF</b><span>SVG, PNG, PDF de la restitution, de la charte et de la toolbox</span></div><i class="st ok">Livré</i></a><a href="#top"><div><b>Atelier de restitution</b><span>21 décembre 2026</span></div><i class="st">Aujourd’hui</i></a></div></div>
+      <div><div class="lot"><span class="k">Lot 1</span><b>Stratégie de marque et fondations visuelles</b><em>2 200 € HT</em></div><div class="files mt2"><a href="../#a-marque"><div><b>Audit de la marque existante</b><span>Marque, notoriété, site, réseaux</span></div><i class="st ok">Livré</i></a><a href="#marque"><div><b>Plateforme de marque</b><span>Raison d’être, mission, valeurs, promesse</span></div><i class="st ok">Livré</i></a><a href="#marque"><div><b>Positionnement et territoire créatif</b><span>Bouger dans le noir, le rituel, Corps, Esprit, Lieu</span></div><i class="st ok">Livré</i></a><a href="../#m-editorial"><div><b>Charte de ton et d’écriture</b><span>Règles, formulations types, tournures à éviter</span></div><i class="st ok">Livré</i></a><a href="toolbox/#logo"><div><b>Évolution du logo et déclinaisons</b><span>Bloc-marque, logotype, MU, quatre couleurs, SVG et PNG</span></div><i class="st ok">Livré</i></a><a href="toolbox/#couleurs"><div><b>Palette de couleurs</b><span>HEX, RVB, CMJN</span></div><i class="st">Pantone à venir</i></a><a href="toolbox/#typo"><div><b>Sélection typographique et règles d’usage</b><span>Aleo et Almarai, hiérarchie</span></div><i class="st ok">Livré</i></a><a href="#reseaux"><div><b>Gabarits Instagram, fil et stories</b><span>Neuf posts, trois stories, fichier source</span></div><i class="st ok">Livré</i></a><a href="toolbox/#papeterie"><div><b>Carte de visite et en-tête de document</b><span>Recto nuit, recto bordeaux, verso, en-tête A4, en PDF et PNG</span></div><i class="st ok">Livré</i></a><a href="toolbox/#papeterie"><div><b>Fichiers sources et exports PDF</b><span>SVG, PNG, PDF de la restitution, de la charte et de la toolbox</span></div><i class="st ok">Livré</i></a><a href="#top"><div><b>Atelier de restitution</b><span>21 décembre 2026</span></div><i class="st">Aujourd’hui</i></a></div></div>
       <div><div class="lot"><span class="k">Lot 2</span><b>Stratégie de contenu et notoriété</b><em>1 800 € HT</em></div><div class="files mt2"><a href="../#a-contenu"><div><b>Document stratégie de contenu</b><span>Objectifs, cibles, piliers, formats, fréquence, ton</span></div><i class="st ok">Livré</i></a><a href="../#a-calendrier"><div><b>Calendrier éditorial sur 12 semaines</b><span>Thème, format, accroche, visuel, objectif</span></div><i class="st ok">Livré</i></a><a href="../#a-cartographie"><div><b>Cartographie notoriété locale</b><span>17 médias, comptes et partenaires commentés</span></div><i class="st ok">Livré</i></a><a href="../#a-fiches"><div><b>Fiches d’approche</b><span>6 cibles prioritaires</span></div><i class="st ok">Livré</i></a><a href="../#a-activation"><div><b>Note événementielle</b><span>3 formats d’activation</span></div><i class="st ok">Livré</i></a><a href="../#a-brief"><div><b>Brief créatif du premier mois</b><span>Thèmes, visuels, légendes, hashtags</span></div><i class="st ok">Livré</i></a></div>
         <div class="tot"><span>Total de la mission</span><b>4 000 € HT</b></div></div>
     </div>
@@ -210,7 +210,7 @@
   <div class="wrap mark">
     <div>
       <span class="k" data-r>La marque en une page</span>
-      <p class="sig" data-r style="--i:1;margin-top:34px">Pilates à la bougie</p>
+      <p class="sig" data-r style="--i:1;margin-top:34px">Bouger dans le noir</p>
       <p class="prom" data-r style="--i:2">Cinquante minutes à la bougie pour un corps plus fort et un esprit apaisé.</p>
       <div class="rings" data-r style="--i:3" aria-label="Corps, esprit, lieu"><span>Corps</span><span>Esprit</span><span>Lieu</span></div>
     </div>
@@ -242,7 +242,7 @@
     </div>
     <div class="ba mt" data-r>
       <div class="hd"><span></span><span>Charte 2025</span><span>Charte 2026</span></div>
-      <div><span class="l">Signature</span><span class="a">Studio &amp; Café</span><span class="b">Pilates à la bougie, en bloc-marque dessiné</span></div>
+      <div><span class="l">Signature</span><span class="a">Studio &amp; Café</span><span class="b">Bouger dans le noir, en bloc-marque dessiné</span></div>
       <div><span class="l">Logotype</span><span class="a">Fichiers image, version bordeaux</span><span class="b">Vectoriel SVG, quatre couleurs, version courte MU, bloc-marque</span></div>
       <div><span class="l">Couleurs</span><span class="a">Quatre tons, en HEX</span><span class="b">Dix tons en HEX, RVB et CMJN, avec un rôle pour chacun</span></div>
       <div><span class="l">Typographie</span><span class="a">Almarai et Aleo</span><span class="b">Les mêmes, avec une hiérarchie fixe : Aleo pour la voix, Almarai pour les capitales</span></div>
@@ -360,13 +360,13 @@
         <ol class="caps mt2">
           <li><b>Le vestiaire</b><p>Serviettes, douches, casiers. Tout est prêt avant votre arrivée.</p></li>
           <li><b>Créneaux Femmes</b><p>Chaque semaine, des cours entre femmes. Une professeure, une salle fermée à la vue, un vestiaire réservé.</p></li>
-          <li><b>Le Comptoir</b><p>Une infusion vous attend quinze minutes avant le cours. Le Comptoir est ouvert à tous, avec sa terrasse.</p></li>
+          <li><b>Le Comptoir</b><p>Avant ou après le cours. Le Comptoir est ouvert à tous, avec sa terrasse.</p></li>
           <li><b>Le rituel en six temps</b><p>Carrousel : une diapositive par temps du rituel.</p></li>
           <li><b>Pour tous</b><p>Le nom est féminin. Le studio est mixte. Pour commencer : Reformer Dos et mobilité.</p></li>
           <li><b>Le cours de la semaine</b><p>Reformer Dos et mobilité. Colonne, hanches, épaules. Une flamme, débutants bienvenus.</p></li>
           <li><b>La salle Reformer</b><p>Huit places. Une correction pour chacun.</p></li>
           <li><b>Le rituel</b><p>On entre dans le noir. La lumière est coupée avant votre arrivée.</p></li>
-          <li><b>Muse change de lumière</b><p>Pilates à la bougie. Nouveaux noms de cours, nouveau site, même salle.</p></li>
+          <li><b>Muse change de lumière</b><p>Bouger dans le noir. Nouveaux noms de cours, nouveau site, même salle.</p></li>
         </ol>
         <a class="btn mt2" href="social/gabarits.html" target="_blank">Ouvrir les gabarits</a>
       </div>
@@ -450,7 +450,7 @@
 </section>
 
 <div class="candles" data-n="32" style="margin-top:-14px"></div>
-<footer class="foot"><div class="wrap"><p>Muse · Pilates à la bougie<br>Restitution finale · décembre 2026</p><p>Préparé par <a href="https://arkt-conseil.com">ARKT Conseil</a></p></div></footer>
+<footer class="foot"><div class="wrap"><p>Muse · Bouger dans le noir<br>Restitution finale · décembre 2026</p><p>Préparé par <a href="https://arkt-conseil.com">ARKT Conseil</a></p></div></footer>
 
 <script src="f.js"></script>
 </body>

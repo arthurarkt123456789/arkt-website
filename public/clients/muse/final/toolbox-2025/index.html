@@ -4,31 +4,31 @@
 .thero .row{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:end;margin-top:50px;padding-top:24px;border-top:1px solid var(--line)}
 .thero .row p{max-width:560px}
 .toc{display:flex;flex-wrap:wrap;gap:8px}
-.toc a{font:800 9.5px/1 var(--titre);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:11px 13px 10px;border:1px solid var(--line)}
+.toc a{font:400 9.5px/1 var(--titre);letter-spacing:.15em;text-transform:uppercase;text-decoration:none;padding:11px 13px 10px;border:1px solid var(--line)}
 .toc a:hover{border-color:var(--nuit)}
 .sec{padding:clamp(80px,9vw,130px) 0;border-top:1px solid var(--line)}
 .sec.dk{border-top:0}
 .lv{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
 .lv>div{position:relative;aspect-ratio:1.25;display:grid;place-items:center;padding:16%}
 .lv>div img{width:100%;max-height:100%}
-.lv .dl{position:absolute;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between;gap:10px;font:800 9px/1 var(--titre);letter-spacing:.2em;text-transform:uppercase}
+.lv .dl{position:absolute;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between;gap:10px;font:400 9px/1 var(--titre);letter-spacing:.15em;text-transform:uppercase}
 .lv .dl a{text-decoration:none;opacity:.7}.lv .dl a:hover{opacity:1}
-.lv .nm{position:absolute;left:16px;top:16px;font:800 9px/1 var(--titre);letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+.lv .nm{position:absolute;left:16px;top:16px;font:400 9px/1 var(--titre);letter-spacing:.15em;text-transform:uppercase;opacity:.6}
 @media(max-width:860px){.lv{grid-template-columns:1fr 1fr}}
 .prot{display:grid;grid-template-columns:1.2fr 1fr;gap:5vw;align-items:center}
 .prot .box{position:relative;background:var(--cire);padding:9%;}
 .prot .box::before{content:"";position:absolute;inset:9%;border:1px dashed rgba(139,2,18,.5)}
 .prot .box img{position:relative;width:100%}
 .prot li{padding:14px 0;border-top:1px solid var(--line);font-size:16px}
-.prot li b{font:800 10px/1 var(--titre);letter-spacing:.2em;text-transform:uppercase;color:var(--bordeaux);display:inline-block;min-width:150px}
+.prot li b{font:400 10px/1 var(--titre);letter-spacing:.15em;text-transform:uppercase;color:var(--bordeaux);display:inline-block;min-width:150px}
 @media(max-width:860px){.prot{grid-template-columns:1fr}}
 .sw{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
 .sw button{text-align:left;aspect-ratio:.78;padding:20px 18px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .4s var(--ease)}
 .sw button:hover{transform:translateY(-4px)}
-.sw b{font:800 10.5px/1.3 var(--titre);letter-spacing:.2em;text-transform:uppercase}
+.sw b{font:400 10.5px/1.3 var(--titre);letter-spacing:.15em;text-transform:uppercase}
 .sw small{display:block;font:300 13px/1.45 var(--texte);opacity:.82;margin-top:8px}
-.sw code{display:block;font:800 9.5px/1.8 var(--titre);letter-spacing:.12em;opacity:.85}
-.sw .tg{font:800 8.5px/1 var(--titre);letter-spacing:.2em;text-transform:uppercase;border:1px solid currentColor;padding:5px 6px 4px;align-self:flex-start;opacity:.8}
+.sw code{display:block;font:400 9.5px/1.8 var(--titre);letter-spacing:.12em;opacity:.85}
+.sw .tg{font:400 8.5px/1 var(--titre);letter-spacing:.15em;text-transform:uppercase;border:1px solid currentColor;padding:5px 6px 4px;align-self:flex-start;opacity:.8}
 @media(max-width:1000px){.sw{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.sw{grid-template-columns:1fr 1fr}}
 .prop{display:flex;height:56px;margin-top:2px}.prop i{display:block}
 .ty{display:grid;grid-template-columns:1fr 1fr;gap:2px}
@@ -39,7 +39,7 @@
 @media(max-width:860px){.ty{grid-template-columns:1fr}}
 .scale{border-top:1px solid var(--line)}
 .scale>div{display:grid;grid-template-columns:260px 1fr;gap:30px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line)}
-.scale .l{font:800 9.5px/1.6 var(--titre);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.scale .l{font:400 9.5px/1.6 var(--titre);letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
 @media(max-width:760px){.scale>div{grid-template-columns:1fr;gap:8px}}
 .sg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
 .sg>div{background:var(--nuit);color:var(--n-txt);padding:36px 30px 30px;display:flex;flex-direction:column;gap:24px;min-height:330px}
@@ -50,29 +50,29 @@
 .pc a{background:var(--cire);aspect-ratio:.8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-decoration:none;padding:14px;transition:background .3s}
 .pc a:hover{background:var(--sable)}
 .pc img{width:44px;height:44px}
-.pc span{font:800 8.5px/1.3 var(--titre);letter-spacing:.18em;text-transform:uppercase;text-align:center}
+.pc span{font:400 8.5px/1.3 var(--titre);letter-spacing:.15em;text-transform:uppercase;text-align:center}
 @media(max-width:1000px){.pc{grid-template-columns:repeat(4,1fr)}}
 .cmp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px}
 .cmp>div{background:var(--beige);border:1px solid var(--line);padding:30px}
 .card{background:var(--nuit)!important;color:var(--n-txt);border:0!important}
 .card .ar{aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden}.card .ar img{width:100%;height:100%;object-fit:cover}
-.badge{display:inline-flex;align-items:center;gap:7px;font:800 9px/1 var(--titre);letter-spacing:.2em;text-transform:uppercase;padding:7px 9px 6px;border:1px solid currentColor}
+.badge{display:inline-flex;align-items:center;gap:7px;font:400 9px/1 var(--titre);letter-spacing:.15em;text-transform:uppercase;padding:7px 9px 6px;border:1px solid currentColor}
 .fls{display:inline-flex;gap:4px}
 @media(max-width:860px){.cmp{grid-template-columns:1fr}}
 .dlall{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
 .miss li{padding:16px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:20px;font-size:16px}
-.miss li span{font:800 9px/1 var(--titre);letter-spacing:.2em;text-transform:uppercase;color:var(--bordeaux);border:1px solid currentColor;padding:6px 7px 5px;align-self:center}
+.miss li span{font:400 9px/1 var(--titre);letter-spacing:.15em;text-transform:uppercase;color:var(--bordeaux);border:1px solid currentColor;padding:6px 7px 5px;align-self:center}
 .sw4{grid-template-columns:repeat(4,1fr)}@media(max-width:600px){.sw4{grid-template-columns:1fr 1fr}}</style></head><body><header class="bar solid" data-solid><a href="../" class="lg" aria-label="Retour à la restitution"></a><nav><a href="#logo">Logotype</a><a href="#couleurs">Couleurs</a><a href="#typo">Typographie</a><a href="#regles">Règles</a><a href="#suite">Ce qui manque</a></nav><a class="arkt" href="../">Restitution</a></header><section class="thero"><div class="wrap"><span class="k">Toolbox · charte actuelle</span><h1>La charte 2025, <em>remise au propre</em></h1>
 <div class="row"><p class="intro" style="margin-top:0">Ce que contient la charte graphique de 2025, en fichiers utilisables tout de suite. Les logotypes sont vectorisés, les couleurs ont leurs valeurs écran et impression.</p><a class="btn full" href="../kit/muse-toolbox-2025.zip" download>Tout télécharger · ZIP</a></div>
 <div class="toc mt2"><a href="#logo">Logotype</a><a href="#couleurs">Couleurs</a><a href="#typo">Typographie</a><a href="#regles">Règles</a><a href="#suite">Ce qui manque</a></div></div></section>
 <section class="sec" id="logo"><div class="wrap"><span class="k">Logotype</span><h2>MUSE <em>et sa version courte</em></h2>
 <p class="intro">Le logotype avec la liaison M-U, et la version courte MU. Dessin inchangé, fichiers vectoriels créés à partir de l’image d’origine.</p>
 <div class="mt"><div class="lv"><div style="background:#F6F5EE;color:#141414"><span class="nm">Bordeaux</span><img src="../kit/muse-logotype-bordeaux.svg" alt=""><span class="dl"><a href="../kit/muse-logotype-bordeaux.svg" download>SVG</a><a href="../kit/png/muse-logotype-bordeaux.png" download>PNG</a></span></div><div style="background:#EDE4D3;color:#141414"><span class="nm">Nuit</span><img src="../kit/muse-logotype-nuit.svg" alt=""><span class="dl"><a href="../kit/muse-logotype-nuit.svg" download>SVG</a><a href="../kit/png/muse-logotype-nuit.png" download>PNG</a></span></div><div style="background:#141414;color:#F6F5EE"><span class="nm">Beige</span><img src="../kit/muse-logotype-beige.svg" alt=""><span class="dl"><a href="../kit/muse-logotype-beige.svg" download>SVG</a><a href="../kit/png/muse-logotype-beige.png" download>PNG</a></span></div><div style="background:#8B0212;color:#F6F5EE"><span class="nm">Blanc</span><img src="../kit/muse-logotype-blanc.svg" alt=""><span class="dl"><a href="../kit/muse-logotype-blanc.svg" download>SVG</a><a href="../kit/png/muse-logotype-blanc.png" download>PNG</a></span></div></div></div><div class="mt2"><div class="lv"><div style="background:#F6F5EE;color:#141414"><span class="nm">Bordeaux</span><img src="../kit/muse-mu-bordeaux.svg" alt=""><span class="dl"><a href="../kit/muse-mu-bordeaux.svg" download>SVG</a><a href="../kit/png/muse-mu-bordeaux.png" download>PNG</a></span></div><div style="background:#EDE4D3;color:#141414"><span class="nm">Nuit</span><img src="../kit/muse-mu-nuit.svg" alt=""><span class="dl"><a href="../kit/muse-mu-nuit.svg" download>SVG</a><a href="../kit/png/muse-mu-nuit.png" download>PNG</a></span></div><div style="background:#141414;color:#F6F5EE"><span class="nm">Beige</span><img src="../kit/muse-mu-beige.svg" alt=""><span class="dl"><a href="../kit/muse-mu-beige.svg" download>SVG</a><a href="../kit/png/muse-mu-beige.png" download>PNG</a></span></div><div style="background:#8B0212;color:#F6F5EE"><span class="nm">Blanc</span><img src="../kit/muse-mu-blanc.svg" alt=""><span class="dl"><a href="../kit/muse-mu-blanc.svg" download>SVG</a><a href="../kit/png/muse-mu-blanc.png" download>PNG</a></span></div></div></div>
-<h3 class="mt">Signature 2025</h3><div style="background:var(--cire);padding:60px 40px;margin-top:20px;text-align:center"><img src="../kit/muse-logotype-bordeaux.svg" style="width:260px;margin:0 auto" alt=""><p style="font:800 13px/1 var(--titre);letter-spacing:.46em;text-transform:uppercase;color:var(--bordeaux);margin-top:26px">Studio &amp; Café</p></div></div></section>
+<h3 class="mt">Signature 2025</h3><div style="background:var(--cire);padding:60px 40px;margin-top:20px;text-align:center"><img src="../kit/muse-logotype-bordeaux.svg" style="width:260px;margin:0 auto" alt=""><p style="font:400 13px/1 var(--titre);letter-spacing:.15em;text-transform:uppercase;color:var(--bordeaux);margin-top:26px">Studio &amp; Café</p></div></div></section>
 <section class="sec cire" id="couleurs"><div class="wrap"><span class="k">Couleurs</span><h2>Quatre tons <em>autour du bordeaux</em></h2><p class="intro">Un clic copie la valeur HEX.</p><div class="mt"><div class="sw sw4"><button data-copy="#8B0212" style="background:#8B0212;color:#F6F5EE" title="Copier #8B0212"><span><b style="display:block;margin-top:0px">Bordeaux</b><small>La couleur de la marque</small></span><span><code>#8B0212</code><code>RVB 139 2 18</code><code>CMJN 0 99 87 45</code></span></button><button data-copy="#141414" style="background:#141414;color:#D8CFC2" title="Copier #141414"><span><b style="display:block;margin-top:0px">Nuit</b><small>Textes et fonds sombres</small></span><span><code>#141414</code><code>RVB 20 20 20</code><code>CMJN 0 0 0 92</code></span></button><button data-copy="#F6F5EE" style="background:#F6F5EE;color:#141414" title="Copier #F6F5EE"><span><b style="display:block;margin-top:0px">Beige</b><small>Fonds clairs</small></span><span><code>#F6F5EE</code><code>RVB 246 245 238</code><code>CMJN 0 0 3 4</code></span></button><button data-copy="#FFFFFF" style="background:#FFFFFF;color:#141414" title="Copier #FFFFFF"><span><b style="display:block;margin-top:0px">Blanc</b><small>Documents</small></span><span><code>#FFFFFF</code><code>RVB 255 255 255</code><code>CMJN 0 0 0 0</code></span></button></div></div></div></section>
 <section class="sec" id="typo"><div class="wrap"><span class="k">Typographie</span><h2>Almarai <em>et Aleo</em></h2>
 <div class="ty mt"><div><span class="k">Aleo</span><div class="big" style="font-family:var(--texte)">Aa</div><p class="chars" style="font-family:var(--texte)">Un moment suspendu dans le temps.</p><div class="meta"><a class="lnk" style="color:var(--bordeaux)" href="https://fonts.google.com/specimen/Aleo" target="_blank" rel="noopener">Google Fonts</a></div></div>
-<div><span class="k">Almarai</span><div class="big" style="font-family:var(--titre);font-weight:800">Aa</div><p class="chars" style="font:800 15px/1.8 var(--titre);letter-spacing:.3em;text-transform:uppercase">Muse Studio &amp; Café</p><div class="meta"><a class="lnk" style="color:var(--bordeaux)" href="https://fonts.google.com/specimen/Almarai" target="_blank" rel="noopener">Google Fonts</a></div></div></div></div></section>
+<div><span class="k">Almarai</span><div class="big" style="font-family:var(--titre);font-weight:800">Aa</div><p class="chars" style="font:400 15px/1.8 var(--titre);letter-spacing:.15em;text-transform:uppercase">Muse Studio &amp; Café</p><div class="meta"><a class="lnk" style="color:var(--bordeaux)" href="https://fonts.google.com/specimen/Almarai" target="_blank" rel="noopener">Google Fonts</a></div></div></div></div></section>
 <section class="sec cire" id="regles"><div class="wrap prot"><div class="box"><img src="../kit/muse-logotype-bordeaux.svg" alt=""></div><div><span class="k">Règles</span><ul class="mt2">
 <li><b>Zone de protection</b>Définie dans la charte 2025, reprise ici</li><li><b>Fond clair</b>Logotype bordeaux</li><li><b>Fond sombre</b>Logotype beige ou blanc</li><li><b>Signature</b>Studio &amp; Café</li></ul></div></div></section>
 <section class="sec" id="suite"><div class="wrap"><span class="k">Ce qui manque en 2025</span><h2>Ce que la charte 2026 <em>ajoute</em></h2>

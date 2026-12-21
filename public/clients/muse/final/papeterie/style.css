@@ -1,6 +1,7 @@
+@font-face{font-family:"Almarai";src:url(../../fonts/almarai-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Almarai;src:url(../../fonts/almarai-latin-800-normal.woff2);font-weight:800}
 @font-face{font-family:Aleo;src:url(../../fonts/aleo-latin-300-normal.woff2);font-weight:300}
 @font-face{font-family:Aleo;src:url(../../fonts/aleo-latin-300-italic.woff2);font-weight:300;font-style:italic}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#cfc8bd;font-family:Aleo,Georgia,serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.k{font:800 6.2pt/1.5 Almarai,Arial;letter-spacing:.3em;text-transform:uppercase}
+.k{font:400 6.2pt/1.5 Almarai,Arial;letter-spacing:.15em;text-transform:uppercase}
