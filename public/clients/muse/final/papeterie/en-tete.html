@@ -1,0 +1,29 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Muse · En-tête de document</title><link rel="stylesheet" href="style.css">
+<style>
+@page{size:A4;margin:0}
+.a4{width:210mm;height:297mm;background:#F6F5EE;position:relative;margin:0 auto;padding:22mm 22mm 0;color:#3B3532}
+.hd{display:flex;justify-content:space-between;align-items:flex-start}
+.hd img{width:34mm}
+.hd .ad{text-align:right;color:#141414}
+.hd .ad span{display:block;color:#8B0212}
+.meta{margin-top:26mm;display:flex;justify-content:space-between}
+.meta p{font:300 10pt/1.6 Aleo}
+.meta .k{color:#8B0212}
+.obj{margin-top:14mm;font:300 18pt/1.25 Aleo;color:#141414}
+.obj em{color:#8B0212}
+.body{margin-top:9mm;font:300 10.5pt/1.7 Aleo;max-width:150mm}
+.body p+p{margin-top:4mm}
+.sig{margin-top:12mm;font:300 10.5pt/1.6 Aleo}
+.ft{position:absolute;left:22mm;right:22mm;bottom:14mm;padding-top:4mm;border-top:.3mm solid #141414;display:flex;justify-content:space-between;color:#7A716B}
+.ln{position:absolute;left:22mm;right:22mm;bottom:24mm;height:3mm;background:url(../kit/ligne-de-bougies.svg) center/contain repeat-x;opacity:.0}
+@media screen{body{padding:10mm 0}}
+</style></head><body>
+<div class="a4">
+<div class="hd"><img src="../kit/muse-bloc-marque-bordeaux.svg" alt="Muse, Pilates à la bougie"><p class="k ad"><span>Muse Studio</span>19 rue Louis Astruc<br>13005 Marseille<br>muse-studio.fr</p></div>
+<div class="meta"><p><span class="k">Destinataire</span><br>Nom du destinataire<br>Adresse<br>Code postal, ville</p><p style="text-align:right"><span class="k">Marseille</span><br>Date</p></div>
+<p class="obj">Objet du courrier, <em>en une ligne</em></p>
+<div class="body"><p>Madame, Monsieur,</p><p>Le corps du texte est composé en Aleo Light, 10,5 points, interligne 1,7. Les paragraphes sont courts. Le texte ne dépasse pas la largeur de la colonne.</p><p>Les mots importants ne sont ni soulignés ni mis en capitales. Le bordeaux est réservé aux sur-titres et à l’objet.</p></div>
+<p class="sig">Prénom Nom<br><span class="k" style="color:#8B0212">Fonction</span></p>
+<div class="ft"><p class="k">Muse · Pilates à la bougie</p><p class="k">SIRET 000 000 000 00000 · TVA FR00 000000000</p></div>
+</div>
+</body></html>
