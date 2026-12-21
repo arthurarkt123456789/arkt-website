@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../img/logo-mask.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halte · Direction photographique</title>
+<style>
+@font-face{font-family:'Sora';font-weight:200;font-style:normal;font-display:swap;src:url("../fonts/sora-200.woff2") format("woff2");}
+@font-face{font-family:'Sora';font-weight:300;font-style:normal;font-display:swap;src:url("../fonts/sora-300.woff2") format("woff2");}
+@font-face{font-family:'Sora';font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/sora-400.woff2") format("woff2");}
+@font-face{font-family:'Sora';font-weight:500;font-style:normal;font-display:swap;src:url("../fonts/sora-500.woff2") format("woff2");}
+@font-face{font-family:'Sora';font-weight:600;font-style:normal;font-display:swap;src:url("../fonts/sora-600.woff2") format("woff2");}
+@font-face{font-family:'Playfair Display';font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/playfair-400.woff2") format("woff2");}
+@font-face{font-family:'Playfair Display';font-weight:500;font-style:normal;font-display:swap;src:url("../fonts/playfair-500.woff2") format("woff2");}
+@font-face{font-family:'Playfair Display';font-weight:400;font-style:italic;font-display:swap;src:url("../fonts/playfair-400-italic.woff2") format("woff2");}
+</style>
+<style>
+:root{
+  /* Charte Halte. Page mono-thème, lecture en colonne, une section par élément : schéma à gauche, fiche à droite. */
+  color-scheme:light;
+  --terracotta:#AE3D14; --orange:#DD7C3E; --jaune:#FFED9F; --olive:#9F9459; --bleu:#D2E5E8; --beige:#EDD6B0;
+  --ocre:#E3B178; --creme:#FDF9F3; --creme2:#F7EFE4; --noir:#1B1917; --gris:#6B645C;
+  --sans:'Sora',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --logo:url("../img/logo-mask.png");
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--creme);color:var(--noir);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.68;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:1000px;margin:0 auto;padding:0 40px;}
+p{margin:0 0 14px;}
+strong{font-weight:600;}
+a{color:var(--terracotta);}
+h2,h3{text-wrap:balance;}
+.logo{display:block;aspect-ratio:6/1;background:currentColor;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Couverture */
+.cover{background:linear-gradient(150deg,#8F2F0D 0%,var(--terracotta) 22%,var(--orange) 52%,var(--ocre) 76%,var(--beige) 100%);color:#fff;padding:56px 40px 52px;display:flex;flex-direction:column;gap:72px;}
+.cover-top{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;opacity:.88;}
+.cover-mid{display:flex;flex-direction:column;align-items:center;gap:24px;}
+.cover-mid .logo{width:min(70%,620px);color:var(--jaune);}
+.cover-base{font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:400;text-align:center;}
+.cover-bot h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,5vw,50px);line-height:1.1;margin:0 0 14px;}
+.cover-bot p{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:400;opacity:.88;}
+
+/* Sections */
+section{padding:72px 0 8px;}
+.label{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--terracotta);font-weight:600;margin-bottom:10px;}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.4vw,42px);line-height:1.12;margin:0 0 10px;}
+h3{font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--terracotta);margin:26px 0 8px;}
+.lead{font-size:18px;color:var(--gris);max-width:640px;margin-bottom:30px;}
+.hr{height:1px;background:rgba(27,25,23,.12);margin:60px 0 0;}
+ul{margin:0 0 14px;padding-left:20px;}
+li{margin-bottom:7px;}
+.note{font-size:13px;color:var(--gris);}
+
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 20px;}
+th{text-align:left;font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--terracotta);padding:10px 14px 10px 0;border-bottom:2px solid rgba(174,61,20,.3);vertical-align:bottom;}
+td{padding:12px 14px 12px 0;border-bottom:1px solid rgba(27,25,23,.1);vertical-align:top;}
+td:first-child{font-weight:500;}
+td.n{font-family:var(--serif);font-size:22px;color:var(--ocre);line-height:1;padding-right:18px;width:1%;}
+.tbl{overflow-x:auto;}
+.tbl table{min-width:640px;}
+.nowrap{white-space:nowrap;}
+
+.copy{background:var(--creme2);border-left:3px solid var(--ocre);padding:18px 22px;margin:10px 0 18px;border-radius:0 3px 3px 0;}
+.copy .tag{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--terracotta);font-weight:600;display:block;margin-bottom:8px;}
+.copy p{font-family:var(--serif);font-size:18px;line-height:1.45;margin-bottom:10px;}
+.copy p:last-child{margin-bottom:0;}
+.copy p.plain{font-family:var(--sans);font-size:14.5px;line-height:1.6;}
+
+.need{background:var(--bleu);padding:18px 22px;border-radius:3px;margin-top:22px;}
+.need h3{margin-top:0;color:var(--noir);}
+.need ul{margin-bottom:0;}
+
+/* Fiche élément : schéma + contenu */
+.el{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:start;margin-top:26px;}
+.el > div{min-width:0;}
+.el h3:first-child{margin-top:0;}
+.mock{background:var(--creme2);border-radius:4px;padding:34px 22px 16px;display:flex;flex-direction:column;align-items:center;gap:20px;position:sticky;top:20px;}
+.mock-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:flex-end;}
+.mock figcaption,.mock .cap{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gris);text-align:center;}
+figure{margin:0;}
+.paper{box-shadow:0 10px 28px rgba(27,25,23,.16);display:flex;flex-direction:column;overflow:hidden;}
+.t-terra{background:var(--terracotta);color:var(--jaune);}
+.t-olive{background:var(--olive);color:var(--bleu);}
+.t-bleu{background:var(--bleu);color:var(--terracotta);}
+.t-jaune{background:var(--jaune);color:var(--terracotta);}
+.t-creme{background:#FFFDF8;color:var(--terracotta);}
+.t-grad{background:linear-gradient(160deg,#8F2F0D 0%,var(--terracotta) 28%,var(--orange) 62%,var(--ocre) 100%);color:var(--jaune);}
+.t-photo{background:linear-gradient(140deg,#C98A5A 0%,#E3B178 45%,#8C6A45 100%);color:#fff;}
+.micro{font-size:6.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;line-height:1.5;}
+.mserif{font-family:var(--serif);line-height:1.25;}
+
+/* A5 */
+.a5{width:150px;aspect-ratio:148/210;padding:14px 12px;justify-content:space-between;}
+.a5 .logo{width:74%;}
+.a5 .rows{display:flex;flex-direction:column;gap:7px;}
+.a5 .row{display:flex;justify-content:space-between;gap:6px;border-top:1px solid currentColor;padding-top:5px;font-size:7px;font-weight:500;line-height:1.3;}
+.a5 .row span:last-child{opacity:.7;white-space:nowrap;}
+/* Affiches */
+.poster{width:104px;aspect-ratio:5/7;padding:11px 10px;justify-content:space-between;}
+.poster .logo{width:60%;}
+.poster .mserif{font-size:10px;}
+.poster.sm{width:78px;}
+/* Grille RS */
+.grid9{display:grid;grid-template-columns:repeat(3,76px);gap:5px;}
+.tile{aspect-ratio:4/5;padding:7px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px;}
+.tile .logo{width:80%;}
+.tile .mserif{font-size:7.5px;}
+/* Cartes 85 x 55 */
+.card85{width:170px;aspect-ratio:85/55;padding:12px;justify-content:space-between;}
+.card85 .logo{width:52%;}
+.card85.center{justify-content:center;align-items:center;gap:8px;}
+.dots{display:flex;gap:6px;}
+.dots i{width:15px;height:15px;border:1px solid currentColor;border-radius:50%;display:block;}
+.dots i.on{background:currentColor;}
+/* Chemin de fer */
+.flat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%;}
+.pg{aspect-ratio:148/210;padding:5px 4px;font-size:5.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;line-height:1.3;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 12px rgba(27,25,23,.14);}
+.pg b{font-family:var(--serif);font-size:11px;font-weight:400;letter-spacing:0;}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 8px;}
+.step{background:#fff;border:1px solid rgba(174,61,20,.14);border-radius:4px;padding:18px;}
+.step b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;color:var(--terracotta);line-height:1.1;margin-bottom:8px;}
+.step span{font-size:13.5px;line-height:1.5;display:block;}
+
+.tile-img{padding:0;overflow:hidden;}
+.tile-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.pg-img{position:relative;padding:0;color:#fff;}
+.pg-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.pg-img b,.pg-img span{position:relative;padding:5px 4px;text-shadow:0 1px 4px rgba(0,0,0,.5);}
+footer{background:var(--noir);color:var(--creme);padding:48px 0 42px;margin-top:80px;}
+footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;flex-wrap:wrap;}
+footer .logo{width:150px;color:var(--creme);}
+footer p{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.6;}
+
+@media(max-width:820px){
+  .wrap{padding:0 22px;}
+  .cover{padding:40px 22px;gap:54px;}
+  .el{grid-template-columns:1fr;gap:26px;}
+  .mock{position:static;}
+  .steps{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:460px){.steps{grid-template-columns:1fr;}.grid9{grid-template-columns:repeat(3,64px);}}
+@media print{
+  body{background:#fff;}
+  .mock{position:static;}
+  section{break-inside:avoid-page;}
+  .el,.copy,.need,tr{break-inside:avoid;}
+}
+.back{position:fixed;top:16px;right:16px;z-index:20;background:rgba(27,25,23,.72);color:#FDF9F3;text-decoration:none;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:9px 14px 9px 12px;border-radius:999px;backdrop-filter:blur(6px);}
+.back::before{content:"\2190";margin-right:8px;}
+.back:hover{background:#AE3D14;}
+@media print{.back{display:none;}}
+</style>
+<style>
+.codes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:10px;}
+.code{background:var(--creme2);border-radius:6px;padding:22px 24px;}
+.code h4{margin:0 0 8px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--terracotta);font-weight:600;}
+.code p{margin:0;font-size:15px;}
+.code--no{background:var(--bleu);}
+.pal{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+.pal span{width:44px;height:44px;border-radius:50%;border:1px solid rgba(27,25,23,.08);}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px;}
+.gal--sq{grid-template-columns:repeat(5,1fr);}
+.gal figure{margin:0;position:relative;border-radius:6px;overflow:hidden;background:var(--creme2);}
+.gal img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;}
+.gal--sq img{aspect-ratio:1/1;}
+.gal figcaption{position:absolute;left:8px;bottom:8px;background:rgba(253,249,243,.92);font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;padding:5px 9px;border-radius:99px;}
+.slide{aspect-ratio:16/9;background:#fff;border:1px solid rgba(27,25,23,.12);border-radius:8px;padding:34px 40px;display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:26px;font-size:11.5px;line-height:1.5;margin-top:16px;box-shadow:0 20px 50px -30px rgba(27,25,23,.35);}
+.slide .s-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid rgba(27,25,23,.15);padding-bottom:14px;}
+.slide .s-head .logo{width:120px;color:var(--terracotta);}
+.slide .s-head b{font-family:var(--serif);font-weight:400;font-size:24px;}
+.slide .s-head span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris);}
+.slide h5{margin:0 0 4px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--terracotta);font-weight:600;}
+.slide p{margin:0 0 10px;}
+.slide ul{margin:0 0 10px;padding-left:14px;}
+.slide li{margin-bottom:2px;}
+.printbtn{display:inline-block;margin-top:14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--terracotta);background:none;border:1px solid var(--terracotta);border-radius:99px;padding:9px 18px;cursor:pointer;font-family:var(--sans);}
+@media(max-width:820px){.codes{grid-template-columns:1fr}.gal{grid-template-columns:repeat(2,1fr)}.gal--sq{grid-template-columns:repeat(3,1fr)}.slide{aspect-ratio:auto;grid-template-columns:1fr}}
+@media print{
+  @page{size:A4 landscape;margin:0}
+  body>header,body>a,.hr,section:not(#photographe),#photographe>*:not(.slide){display:none!important}
+  .wrap{padding:0;max-width:none}section{padding:0}
+  #slide-photographe{margin:0;border:0;border-radius:0;box-shadow:none;width:297mm;height:210mm;aspect-ratio:auto;padding:14mm 16mm;font-size:9.6pt}
+}
+</style>
+</head>
+<body>
+<a class="back" href="../">Espace Halte</a>
+
+<header class="cover">
+  <div class="cover-top">ARKT · Décembre 2026</div>
+  <div class="cover-mid">
+    <span class="logo" role="img" aria-label="HALTE"></span>
+    <div class="cover-base">Maison de soin solaire &amp; singulière</div>
+  </div>
+  <div class="cover-bot">
+    <h1>La direction photographique</h1>
+    <p>Les codes de l'image Halte · Les visuels d'ouverture · Le brief photographe</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section id="codes">
+  <div class="label">Les codes</div>
+  <h2>À quoi ressemble une image Halte</h2>
+  <p class="lead">Ces règles valent pour toutes les images de la maison : Instagram, site, brochure, vitrine et séance photo de fin janvier.</p>
+  <div class="codes">
+    <div class="code"><h4>La lumière</h4><p>Une lumière naturelle, basse et chaude, celle des fins de journée de février. Elle entre de côté, par une fenêtre ou un voilage de lin, et dessine des ombres douces. On montre la lumière des jours qui rallongent, jamais une peau exposée au soleil.</p></div>
+    <div class="code"><h4>La palette</h4><p>Les couleurs de la charte, retrouvées dans le décor et l'étalonnage : un rendu chaud, des contrastes doux, un grain d'image léger qui rappelle la pellicule.</p>
+      <div class="pal"><span style="background:#FFED9F"></span><span style="background:#AE3D14"></span><span style="background:#DD7C3E"></span><span style="background:#9F9459"></span><span style="background:#D2E5E8"></span><span style="background:#EDD6B0"></span></div></div>
+    <div class="code"><h4>La peau</h4><p>Une peau réelle, avec son grain, ses pores et ses rides d'expression. Le bien vieillir se voit : des femmes et des hommes de 25 à 65 ans, de toutes carnations. Aucune peau lissée.</p></div>
+    <div class="code"><h4>Le cadrage</h4><p>Des fragments en plan serré : une main sur la joue, une nuque, une paupière fermée. Des compositions décentrées avec de l'espace vide. Les plans larges sont réservés au lieu.</p></div>
+    <div class="code"><h4>Le geste</h4><p>Les mains de Lisa ou de Barbara, nues, en mouvement lent. Les appareils restent hors du cadre ou flous à l'arrière-plan. Les personnes ont les yeux fermés, détendues, sans pose publicitaire.</p></div>
+    <div class="code"><h4>Le décor</h4><p>La boutique du 113 rue Paradis : enduit rosé, rideaux de lin écru, comptoir carrelé terracotta, céramique artisanale, verre d'eau, branche d'olivier, devanture bleu ciel.</p></div>
+    <div class="code code--no" style="grid-column:1/-1"><h4>Ce qu'on ne montre jamais</h4><p>Blouse blanche, gants, seringue ou tout signe médical. Plage, bronzage, coucher de soleil. Lavande et clichés provençaux. Flacons de marque reconnaissables. Texte incrusté dans les photos.</p></div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<section id="visuels">
+  <div class="label">Les visuels d'ouverture</div>
+  <h2>Les premières images</h2>
+  <p class="lead">Ces visuels ont été réalisés à l'IA. Ils posent l'univers sur Instagram et sur le site jusqu'à la séance photo de fin janvier. Les photos de la boutique, de Lisa et de Barbara les remplacent ensuite.</p>
+  <p class="note">Visuels en cours de finalisation.</p>
+</section>
+
+<div class="hr"></div>
+
+<section id="photographe">
+  <div class="label">Le brief photographe</div>
+  <h2>La fiche à remettre au photographe</h2>
+  <p class="lead">Une page avec tout ce dont le photographe a besoin pour la séance de fin janvier. Le bouton l'imprime seule, en A4 paysage, ou l'enregistre en PDF.</p>
+  <div class="slide" id="slide-photographe">
+    <div class="s-head"><div><span>Brief photographe · Séance d'ouverture · Fin janvier 2027</span><br><b>Halte, 113 rue Paradis, Marseille 6e</b></div><span class="logo" role="img" aria-label="HALTE"></span></div>
+    <div>
+      <h5>L'intention</h5>
+      <p>Une maison marseillaise consacrée au visage et au bien vieillir. Les images montrent un moment de soin calme, dans une lumière chaude et douce, avec des peaux réelles.</p>
+      <h5>Lumière</h5>
+      <p>Naturelle en priorité, latérale, en fin de journée côté vitrine. En complément, une source continue douce derrière un diffuseur ou un voilage de lin. Pas de flash direct, pas de lumière dure sur la peau.</p>
+      <h5>Couleur et rendu</h5>
+      <p>Balance des blancs légèrement chaude. Contraste doux, noirs légèrement relevés, grain fin ajouté en post-production, rendu proche de la pellicule couleur. Peau non lissée : retouche limitée aux imperfections passagères.</p>
+    </div>
+    <div>
+      <h5>Optiques et réglages</h5>
+      <ul><li>35 et 50 mm pour le lieu, f/5.6 à f/8</li><li>85 mm ou macro 100 mm pour les gestes et la peau, f/2 à f/2.8</li><li>ISO bas, trépied pour les plans du lieu</li></ul>
+      <h5>Liste des plans</h5>
+      <ul><li>Le lieu : façade bleu ciel et enseigne, accueil, salon, zone de soins, détails de matières</li>
+      <li>Les gestes : mains sur le visage, Kobido, soins d'éclat, radiofréquence, épilation laser, pressothérapie au repos</li>
+      <li>Les portraits : Lisa et Barbara ensemble et séparément</li>
+      <li>Les clients modèles : femmes et hommes de 25 à 65 ans</li>
+      <li>Les natures mortes : céramique, verre d'eau, lin, olivier</li></ul>
+    </div>
+    <div>
+      <h5>Formats à livrer</h5>
+      <ul><li>4:5 (1080 × 1350 px) pour Instagram</li><li>9:16 (1080 × 1920 px) pour les stories</li><li>3:2 paysage pour le site et la brochure</li><li>Haute définition, 300 dpi à la taille A5, pour l'impression</li><li>JPEG sRGB retouchés et fichiers RAW</li></ul>
+      <h5>À éviter</h5>
+      <p>Signes médicaux, gants, blouse blanche. Appareils au premier plan. Plage, bronzage, lavande. Marques de produits visibles. Sourires face caméra.</p>
+      <h5>Droits et validation</h5>
+      <p>Cession des droits pour le site, les réseaux sociaux et l'impression, durée et territoire précisés au devis. Sélection validée avec ARKT avant la retouche : arthur@arkt-conseil.com.</p>
+    </div>
+  </div>
+  <button class="printbtn" onclick="window.print()">Imprimer la fiche</button>
+</section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halte · Stratégie de communication</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --terracotta:#AE3D14;
+  --orange:#DD7C3E;
+  --jaune:#FFED9F;
+  --olive:#9F9459;
+  --bleu:#D2E5E8;
+  --beige:#EDD6B0;
+  --ocre:#E3B178;
+  --creme:#FDF9F3;
+  --creme2:#F7EFE4;
+  --noir:#1B1917;
+  --gris:#6B645C;
+  --sans:'Sora',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--creme);
+  color:var(--noir);
+  font-family:var(--sans);
+  font-weight:300;
+  font-size:16px;
+  line-height:1.68;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 40px;}
+
+/* ---------- COUVERTURE ---------- */
+.cover{
+  min-height:92vh;
+  background:linear-gradient(150deg,#8F2F0D 0%,var(--terracotta) 22%,var(--orange) 52%,var(--ocre) 76%,var(--beige) 100%);
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:60px 40px 52px;
+  color:#fff;
+}
+.cover-top{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;opacity:.85;}
+.cover-mid{text-align:center;}
+.cover-logo{
+  width:min(78%,720px);
+  height:auto;
+  display:block;
+  margin:0 auto;
+}
+.cover-base{
+  margin-top:26px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(255,255,255,.9);font-weight:400;
+}
+.cover-bot h1{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(28px,5vw,48px);line-height:1.12;margin:0 0 14px;
+}
+.cover-bot p{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;font-weight:400;}
+
+/* ---------- SOMMAIRE ---------- */
+.toc{background:var(--creme2);padding:64px 0;}
+.toc h2{font-family:var(--serif);font-size:30px;font-weight:400;margin:0 0 30px;}
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 44px;}
+.toc a{
+  display:flex;gap:16px;align-items:baseline;
+  text-decoration:none;color:var(--noir);
+  padding:9px 0;border-bottom:1px solid rgba(174,61,20,.16);
+  font-size:14.5px;
+}
+.toc a:hover{color:var(--terracotta);}
+.toc a span{color:var(--terracotta);font-weight:600;font-size:12px;letter-spacing:.06em;min-width:26px;}
+
+/* ---------- SECTIONS ---------- */
+section{padding:78px 0 10px;}
+.part-label{
+  font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--terracotta);font-weight:600;margin-bottom:10px;
+}
+h2.sec{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(30px,4.6vw,44px);line-height:1.12;
+  margin:0 0 8px;
+}
+h3{
+  font-family:var(--sans);font-weight:600;font-size:19px;
+  margin:44px 0 12px;letter-spacing:-.01em;
+}
+h4{
+  font-family:var(--sans);font-weight:600;font-size:14px;
+  letter-spacing:.03em;margin:26px 0 8px;color:var(--terracotta);
+}
+p{margin:0 0 16px;}
+.lead{font-size:18px;color:var(--gris);max-width:660px;margin-bottom:34px;}
+ul,ol{margin:0 0 18px;padding-left:20px;}
+li{margin-bottom:9px;}
+strong{font-weight:600;}
+em{font-style:italic;}
+a{color:var(--terracotta);}
+.hr{height:1px;background:rgba(27,25,23,.12);margin:56px 0 0;}
+
+/* ---------- BLOCS ---------- */
+.manifesto{
+  background:linear-gradient(160deg,var(--terracotta) 0%,#C7551F 55%,var(--orange) 100%);
+  color:#fff;padding:64px 56px;border-radius:4px;margin:10px 0 40px;
+}
+.manifesto p{
+  font-family:var(--serif);font-size:23px;line-height:1.5;font-weight:400;
+  margin:0 0 22px;
+}
+.manifesto p:last-child{margin-bottom:0;}
+.manifesto .accent{color:var(--jaune);}
+.manifesto .small{font-family:var(--sans);font-size:14px;letter-spacing:.2em;text-transform:uppercase;opacity:.8;margin-bottom:30px;}
+
+.quote{
+  border-left:3px solid var(--terracotta);
+  padding:6px 0 6px 24px;margin:30px 0;
+  font-family:var(--serif);font-size:24px;line-height:1.38;color:var(--terracotta);
+}
+.card{
+  background:#fff;border:1px solid rgba(174,61,20,.14);
+  border-radius:4px;padding:26px 28px;margin-bottom:16px;
+}
+.card h4{margin-top:0;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.tint-jaune{background:var(--jaune);border:none;}
+.tint-bleu{background:var(--bleu);border:none;}
+.tint-olive{background:var(--olive);border:none;color:#fff;}
+.tint-olive h4{color:var(--jaune);}
+.tint-beige{background:var(--beige);border:none;}
+.tint-creme{background:var(--creme2);border:none;}
+
+.copy{
+  background:var(--creme2);border-left:3px solid var(--ocre);
+  padding:20px 24px;margin:14px 0 22px;border-radius:0 3px 3px 0;
+}
+.copy .tag{
+  font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--terracotta);font-weight:600;display:block;margin-bottom:8px;
+}
+.copy p{margin-bottom:10px;}
+.copy p:last-child{margin-bottom:0;}
+.copy.serif p{font-family:var(--serif);font-size:19px;line-height:1.45;}
+
+table{width:100%;border-collapse:collapse;margin:18px 0 26px;font-size:14px;}
+th{
+  text-align:left;font-weight:600;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--terracotta);
+  padding:10px 12px 10px 0;border-bottom:2px solid rgba(174,61,20,.3);
+  vertical-align:bottom;
+}
+td{padding:12px 12px 12px 0;border-bottom:1px solid rgba(27,25,23,.1);vertical-align:top;}
+td:first-child{font-weight:500;white-space:nowrap;padding-right:20px;}
+.tbl-wrap{overflow-x:auto;}
+
+.pill{
+  display:inline-block;background:var(--beige);color:var(--terracotta);
+  font-size:11.5px;font-weight:500;letter-spacing:.04em;
+  padding:5px 12px;border-radius:20px;margin:0 6px 7px 0;
+}
+.pill.no{background:#F3E3DE;color:#8F2F0D;text-decoration:line-through;}
+
+.num{
+  font-family:var(--serif);font-size:40px;color:var(--ocre);
+  line-height:1;display:block;margin-bottom:10px;
+}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0;}
+.kpi div{background:#fff;border:1px solid rgba(174,61,20,.14);border-radius:4px;padding:18px;}
+.kpi b{display:block;font-family:var(--serif);font-size:30px;color:var(--terracotta);font-weight:400;line-height:1;margin-bottom:6px;}
+.kpi span{font-size:12.5px;color:var(--gris);line-height:1.4;display:block;}
+
+.note{font-size:13px;color:var(--gris);font-style:italic;}
+
+footer{
+  background:var(--noir);color:var(--creme);
+  padding:52px 0 44px;margin-top:80px;
+}
+footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;}
+footer .logo{font-size:20px;letter-spacing:.3em;font-weight:300;}
+footer p{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;}
+
+@media(max-width:760px){
+  .wrap{padding:0 24px;}
+  .cover{padding:40px 24px;}
+  .grid2,.grid3,.toc-grid,.kpi{grid-template-columns:1fr;}
+  .manifesto{padding:38px 26px;}
+  .manifesto p{font-size:19px;}
+}
+@media print{
+  body{background:#fff;}
+  section{page-break-inside:avoid;}
+  .cover{min-height:100vh;}
+}
+</style>
+</head>
+<body>
+<a href="../" style="position:fixed;top:16px;right:16px;z-index:50;background:rgba(27,25,23,.72);color:#FDF9F3;text-decoration:none;font:500 11px/1 Sora,Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:10px 14px;border-radius:999px;">&larr; Espace Halte</a>
+
+<!-- ============ COUVERTURE ============ -->
+<div class="cover">
+  <div class="cover-top">Agence ARKT · Septembre 2026, mis à jour en décembre 2026</div>
+  <div class="cover-mid">
+    <img class="cover-logo" alt="HALTE" src="data:image/png;base64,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">
+    <div class="cover-base">Maison de soin solaire &amp; singulière</div>
+  </div>
+  <div class="cover-bot">
+    <h1>Stratégie éditoriale<br>&amp; de communication</h1>
+    <p>Manifeste · Acquisition · Instagram · CRM · Lancement</p>
+  </div>
+</div>
+
+<!-- ============ SOMMAIRE ============ -->
+<div class="toc">
+  <div class="wrap">
+    <h2>Sommaire</h2>
+    <div class="toc-grid">
+      <a href="#s1"><span>I.1</span> Le manifeste</a>
+      <a href="#s2"><span>I.2</span> La phrase signature et ses variantes</a>
+      <a href="#s3"><span>I.3</span> Les textes d'usage</a>
+      <a href="#s5"><span>I.4</span> Ce qu'on ne dit jamais</a>
+      <a href="#s6"><span>II.1</span> Le principe directeur</a>
+      <a href="#s7"><span>II.2</span> Les trois cercles</a>
+      <a href="#s8"><span>II.3</span> Les KOL, protocole complet</a>
+      <a href="#s9"><span>II.4</span> Les lieux prescripteurs</a>
+      <a href="#s10"><span>II.5</span> Instagram : la méthode</a>
+      <a href="#s11"><span>II.6</span> Quoi poster, quand, pourquoi</a>
+      <a href="#s12"><span>II.7</span> Newsletter &amp; emails automatiques</a>
+      <a href="#s13"><span>II.8</span> Le lancement</a>
+      <a href="#s14"><span>II.9</span> Le socle invisible</a>
+      <a href="#s15"><span>II.10</span> Rétroplanning S-6 à S+8</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PARTIE I ============ -->
+<div class="wrap">
+
+<section id="s1">
+  <div class="part-label">Partie I · Le corpus éditorial</div>
+  <h2 class="sec">Le manifeste</h2>
+  <p class="lead">Le texte fondateur. Il vit sur la page d'accueil du site, dans le premier post du compte, sur le carton d'invitation du lancement, et affiché dans le lieu. Tout le reste en découle.</p>
+
+  <div class="manifesto">
+    <p class="small">Halte</p>
+    <p><span class="accent">Halte est une maison marseillaise consacrée au visage et au bien vieillir.</span></p>
+    <p>Une équipe restreinte, une zone de soins fermée, et des soins choisis un par un pour ce qu'ils font à la peau : Hydrafacial, OxyGeneo, radiofréquence, Kobido, peeling, luminothérapie. L'épilation laser et la pressothérapie complètent la carte.</p>
+    <p>On y vient pour un moment rien qu'à soi. Derrière la porte, la lumière change et le bruit de la rue s'arrête.
+    Quelqu'un vous appelle par votre prénom, regarde votre peau longuement, et choisit le soin avec vous.</p>
+    <p>Ensuite, le geste. Appris, répété des milliers de fois, réglé au gramme près.
+    <span class="accent">La technologie travaille, la main décide.</span></p>
+    <p>Nous croyons qu'un soin peut être exigeant et léger à la fois.<br>
+    Qu'on peut parler d'éclat en laissant la perfection dehors.<br>
+    Que dans le Sud, recevoir est un métier.</p>
+    <p>Au fil des jours, la qualité de la peau s'améliore progressivement. On l'accompagne à chaque âge.<br>
+    <span class="accent">Le reste vous appartient.</span></p>
+    <p>Un moment, à Marseille, dans la lumière.</p>
+    <p class="small" style="margin-top:34px;margin-bottom:0;">Halte. Le temps de se retrouver.</p>
+  </div>
+  <p class="note" style="margin-top:-24px;margin-bottom:34px;">Mis à jour en décembre 2026 avec la carte définitive des soins. Le manifeste dit ce que la maison fait avant de dire ce qu'elle promet, c'est ce qui le rend lisible en dix secondes.</p>
+
+  <div class="grid2">
+    <div class="card tint-creme">
+      <h4>Version courte, 60 mots</h4>
+      <p style="font-family:var(--serif);font-size:18px;line-height:1.45;margin:0;">Halte est une maison marseillaise consacrée au visage et au bien vieillir. Hydrafacial, OxyGeneo, radiofréquence, Kobido : des soins choisis pour ce qu'ils font vraiment à la peau, entre des mains qui les pratiquent depuis des années. Derrière la porte, la lumière change et quelqu'un vous appelle par votre prénom. Un moment rien que pour vous, un visage reposé, et une peau qui s'améliore au fil des séances.</p>
+    </div>
+    <div class="card tint-creme">
+      <h4>Version très courte, 25 mots</h4>
+      <p style="font-family:var(--serif);font-size:18px;line-height:1.45;margin:0;">Une maison marseillaise consacrée au visage. Les soins les plus pointus, la main experte et la lumière du Sud. Un moment qui vous appartient.</p>
+      <p class="note" style="margin-top:14px;">Usage : bio, annuaires, présentation presse, pied de mail.</p>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<section id="s2">
+  <div class="part-label">Partie I · Le corpus éditorial</div>
+  <h2 class="sec">La phrase signature<br>et ses variantes</h2>
+  <p class="lead">Une phrase principale, tenue partout. Trois baselines de charte, interchangeables selon le support. Et une série de formules courtes qui font le sel du ton.</p>
+
+  <div class="quote">Le temps de se retrouver.</div>
+  <p>C'est la signature de sortie. Elle ferme les vidéos, les emails, le générique du site. Elle ne se traduit pas, ne se modifie pas, ne se met pas au pluriel.</p>
+
+  <h3>Les trois baselines de charte</h3>
+  <table>
+    <tr><td>Maison de soin solaire &amp; singulière</td><td>Sous le logo, devanture, signalétique, papeterie. C'est celle qui dit le métier.</td></tr>
+    <tr><td>Une pause méritée, un visage reposé</td><td>Supports commerciaux, cartes cadeaux, affichage partenaire. C'est celle qui dit le bénéfice.</td></tr>
+    <tr><td>S'arrêter pour rayonner</td><td>Réseaux sociaux, campagnes, packaging. C'est celle qui dit la promesse.</td></tr>
+  </table>
+
+  <h3>Les formules courtes</h3>
+  <p>À utiliser en accroche de post, en vitrine, en objet d'email. Elles sont volontairement brèves, un peu insolentes de calme.</p>
+  <div>
+    <span class="pill">Ce moment vous appartient.</span>
+    <span class="pill">On s'occupe de tout. Surtout de vous.</span>
+    <span class="pill">La technique se voit sur la peau.</span>
+    <span class="pill">Ici, on parle bas.</span>
+    <span class="pill">La lumière, on ne l'ajoute pas. On la révèle.</span>
+    <span class="pill">Rien à prouver, tout à ressentir.</span>
+    <span class="pill">Le Sud sans le folklore.</span>
+    <span class="pill">Votre peau sait déjà. On l'aide à se souvenir.</span>
+    <span class="pill">Un soin, pas une performance.</span>
+    <span class="pill">Bien vieillir, à votre rythme.</span>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<section id="s3">
+  <div class="part-label">Partie I · Le corpus éditorial</div>
+  <h2 class="sec">Les textes d'usage</h2>
+  <p class="lead">Les vingt endroits où la marque parle vraiment. Ces textes sont écrits une fois, validés, puis figés. Ils sont ce qui rend la maison reconnaissable avant même la première visite.</p>
+
+  <h3>Digital</h3>
+
+  <div class="copy">
+    <span class="tag">Bio Instagram, version à retenir</span>
+    <p>HALTE<br>
+    Maison de soin du visage · Marseille<br>
+    Soin du visage · Bien vieillir · Épilation laser<br>
+    L'expertise dans la lumière du Sud<br>
+    Sur rendez-vous ↓</p>
+    <p class="note">Règle : la bio ne contient jamais d'émoji, jamais de superlatif, jamais de prix. Le nom du quartier est mentionné, pas l'adresse complète, tant que la maison est en phase confidentielle.</p>
+  </div>
+
+  <div class="copy serif">
+    <span class="tag">Site, bloc d'accueil</span>
+    <p>Une maison marseillaise consacrée au visage.<br>
+    On y confie sa peau à des mains expertes et à des protocoles parmi les plus avancés, dans un lieu qui a la chaleur et la lumière du Sud.</p>
+    <p>On en repart la peau apaisée, l'éclat ravivé, avec le désir d'y revenir.</p>
+  </div>
+
+  <div class="copy">
+    <span class="tag">Site, page « La maison »</span>
+    <p>Halte est née d'une conviction simple : un soin du visage devrait être aussi précis qu'une consultation et aussi agréable qu'un déjeuner de vacances. Ces deux exigences se rencontrent rarement. C'est de là qu'on est parties.</p>
+    <p>Nous avons choisi nos protocoles pour ce qu'ils font à la peau, pas pour ce qu'ils permettent de raconter. Nous avons choisi le lieu pour la lumière qui y entre l'après-midi. Nous avons choisi de recevoir peu de monde, pour recevoir bien.</p>
+    <p>Le reste, ce sont des détails. Ce sont eux qui font la différence.</p>
+  </div>
+
+  <div class="copy">
+    <span class="tag">Réponse type en message privé, première prise de contact</span>
+    <p>Bonjour [Prénom], merci pour votre message. Pour un premier rendez-vous, on prend le temps d'échanger quelques minutes sur votre peau avant de choisir le soin ensemble. Voici les disponibilités de la semaine : [créneaux]. Je vous réserve celui qui vous convient.<br>
+    À très vite,<br>
+    [Prénom], Halte</p>
+    <p class="note">Règle : on répond en moins de 4 heures en journée. On signe toujours d'un prénom. On propose deux ou trois créneaux, jamais un lien froid en première réponse.</p>
+  </div>
+
+  <h3>Dans le lieu</h3>
+
+  <div class="grid2">
+    <div class="card tint-beige">
+      <h4>Le mot d'accueil, affiché à l'entrée</h4>
+      <p style="font-family:var(--serif);font-size:19px;margin:0;">Vous êtes arrivé. Posez tout ce que vous portiez. On s'occupe du reste.</p>
+    </div>
+    <div class="card tint-bleu">
+      <h4>La carte remise en fin de soin</h4>
+      <p style="font-family:var(--serif);font-size:19px;margin:0;">Votre peau a travaillé aujourd'hui. Laissez-la faire encore quelques heures. Beaucoup d'eau, peu de maquillage, et la lumière du dehors.</p>
+      <p class="note" style="margin-top:12px;margin-bottom:0;">Verso : les trois gestes des 48 heures suivantes, écrits à la main.</p>
+    </div>
+  </div>
+
+  <div class="copy">
+    <span class="tag">Le SMS de rappel, veille du rendez-vous</span>
+    <p>Demain, [heure], votre halte est prête. [Adresse]. Venez le visage démaquillé si vous le pouvez, on gagne dix minutes de soin. À demain.</p>
+  </div>
+
+  <div class="copy">
+    <span class="tag">Le carton d'invitation du lancement</span>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.4;">Nous ouvrons une maison consacrée au visage.<br>
+    Nous aimerions que vous en poussiez la porte avant tout le monde.</p>
+    <p>[Jour], à partir de 18h30. [Adresse]. Ce carton vaut pour deux.</p>
+    <p class="note">Le carton est imprimé, remis en main propre ou envoyé par la poste. Aucune version numérique pour le premier cercle. C'est le geste qui fait la valeur.</p>
+  </div>
+
+  <div class="copy">
+    <span class="tag">Signature d'email</span>
+    <p>HALTE<br>
+    Maison de soin solaire &amp; singulière<br>
+    [Adresse] · Marseille<br>
+    Sur rendez-vous</p>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="part-label">Partie I · Le corpus éditorial</div>
+  <h2 class="sec">Ce qu'on ne dit jamais</h2>
+  <p class="lead">La discipline lexicale est le premier signe de qualité. Un seul mot du mauvais registre suffit à faire basculer la maison du côté du cabinet ou de l'institut de galerie marchande.</p>
+
+  <div class="grid2">
+    <div class="card tint-jaune">
+      <h4>Le vocabulaire de la maison</h4>
+      <div>
+        <span class="pill" style="background:#fff;">éclat</span><span class="pill" style="background:#fff;">lumière</span><span class="pill" style="background:#fff;">peau</span><span class="pill" style="background:#fff;">soin</span><span class="pill" style="background:#fff;">geste</span><span class="pill" style="background:#fff;">rituel</span><span class="pill" style="background:#fff;">parenthèse</span><span class="pill" style="background:#fff;">révéler</span><span class="pill" style="background:#fff;">sublimer</span><span class="pill" style="background:#fff;">maison</span><span class="pill" style="background:#fff;">Sud</span><span class="pill" style="background:#fff;">chaleur</span><span class="pill" style="background:#fff;">signature</span><span class="pill" style="background:#fff;">expertise</span><span class="pill" style="background:#fff;">précision</span>
+      </div>
+    </div>
+    <div class="card">
+      <h4>Les mots interdits</h4>
+      <div>
+        <span class="pill no">traitement</span><span class="pill no">patient</span><span class="pill no">acte</span><span class="pill no">clinique</span><span class="pill no">studio</span><span class="pill no">cabinet</span><span class="pill no">machine</span><span class="pill no">anti-âge</span><span class="pill no">low-cost</span><span class="pill no">promo</span><span class="pill no">imperfections</span><span class="pill no">défauts</span><span class="pill no">corriger</span><span class="pill no">problèmes de peau</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>Quatre règles de rédaction</h3>
+  <ol>
+    <li><strong>La sensation avant la technologie.</strong> On dit ce que ça fait avant de dire comment ça marche. Le nom du protocole arrive en troisième phrase, jamais en première.</li>
+    <li><strong>Une idée par phrase.</strong> Les phrases sont courtes. L'économie de mots est un signe d'assurance.</li>
+    <li><strong>Aucune surenchère.</strong> Pas de « le meilleur », pas de « révolutionnaire », pas de point d'exclamation. Le luxe parle à voix basse.</li>
+    <li><strong>Jamais de culpabilisation.</strong> On ne parle pas de ce qui ne va pas sur un visage. On parle de ce qui peut s'ouvrir. C'est un choix de marque et un choix moral.</li>
+  </ol>
+</section>
+
+</div>
+
+<!-- ============ PARTIE II ============ -->
+<div class="wrap">
+
+<section id="s6">
+  <div class="part-label">Partie II · La stratégie</div>
+  <h2 class="sec">Le principe directeur</h2>
+  <p class="lead">Une maison confidentielle se lance comme un secret qu'on choisit de partager, dans un ordre précis, avec des gens précis.</p>
+
+  <div class="card tint-olive" style="padding:34px 36px;">
+    <h4>La règle des 100 premières</h4>
+    <p style="font-size:19px;font-family:var(--serif);margin-bottom:12px;">L'objectif du trimestre tient en un chiffre : 100 clients fidèles, femmes et hommes, qui parlent autour d'eux.</p>
+    <p style="margin:0;">Le panier moyen d'un Hydrafacial ou d'une cure de radiofréquence se compte en centaines d'euros, avec une fréquence idéale de quatre à six visites par an. Cent personnes fidèles remplissent un agenda. Le rôle de la communication tient donc en deux gestes : trouver ces cent personnes, puis leur donner une raison de le dire autour d'elles.</p>
+  </div>
+
+  <h3>Les quatre lois qui gouvernent tout le plan</h3>
+  <div class="grid2">
+    <div class="card">
+      <span class="num">1</span>
+      <h4>La rareté se prouve par les faits</h4>
+      <p style="margin:0;">On n'écrit jamais « places limitées ». On limite les places. Un agenda qui affiche complet à dix jours vaut mille posts. Toute la mécanique consiste à créer une demande légèrement supérieure à l'offre, et à ne jamais la rattraper.</p>
+    </div>
+    <div class="card">
+      <span class="num">2</span>
+      <h4>L'attention est le produit</h4>
+      <p style="margin:0;">La cible cherche à être reconnue. Chaque point de contact doit contenir une preuve d'attention personnelle : un prénom, un souvenir de la dernière visite, une note écrite à la main. C'est le levier de fidélité le plus rentable et le moins copiable.</p>
+    </div>
+    <div class="card">
+      <span class="num">3</span>
+      <h4>Le bouche-à-oreille se fabrique</h4>
+      <p style="margin:0;">Il naît d'un objet à montrer, d'une phrase à répéter et d'une raison d'inviter quelqu'un. Le plan prévoit les trois : la bougie signature, la formule « le temps de se retrouver », et le carton pour deux.</p>
+    </div>
+    <div class="card">
+      <span class="num">4</span>
+      <h4>La preuve prime sur la promesse</h4>
+      <p style="margin:0;">Sur un marché où la technologie est partagée avec d'autres adresses de la ville, la seule chose non copiable est l'expérience vécue et racontée par de vraies personnes. Le contenu produit par les clients vaut structurellement plus que le contenu produit par la marque.</p>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<section id="s7">
+  <div class="part-label">Partie II · La stratégie</div>
+  <h2 class="sec">Les trois cercles</h2>
+  <p class="lead">L'audience se construit de l'intérieur vers l'extérieur. Chaque cercle sert à alimenter le suivant. Inverser l'ordre, c'est parler dans le vide.</p>
+
+  <div class="card tint-beige" style="padding:30px 32px;">
+    <h4>Cercle 1 · Les soixante noms</h4>
+    <p><strong>Qui.</strong> Le carnet d'adresses réel des deux fondatrices : anciens clients fidèles, amis prescripteurs, professions de contact (avocats, agents immobiliers du 6e et du 7e, restaurateurs, dentistes, kinés, coiffeurs haut de gamme, galeristes), familles du triangle d'or, du Roucas Blanc, d'Endoume.</p>
+    <p><strong>Ce qu'on leur demande.</strong> Rien, au début. On leur montre. Puis on leur offre le premier soin, en amont de l'ouverture, en échange d'un retour franc.</p>
+    <p><strong>Comment.</strong> Un message individuel, écrit, jamais un envoi groupé. Formulation : « On ouvre quelque chose. J'aimerais que tu voies avant tout le monde. » L'exclusivité de l'information est le cadeau.</p>
+    <p style="margin-bottom:0;"><strong>Objectif chiffré.</strong> 60 messages envoyés en semaine S-6. 25 soins offerts en avant-première sur S-3 et S-2. 25 personnes qui parlent.</p>
+  </div>
+
+  <div class="card tint-creme" style="padding:30px 32px;">
+    <h4>Cercle 2 · Les prescripteurs d'influence</h4>
+    <p><strong>Qui.</strong> Trente à quarante comptes marseillais entre 3 000 et 40 000 abonnés, dont l'audience est locale et réelle. Le protocole complet est détaillé au chapitre suivant.</p>
+    <p><strong>Ce qu'on leur demande.</strong> Une visite, pas un post. La différence est stratégique et sera expliquée plus loin.</p>
+    <p style="margin-bottom:0;"><strong>Objectif chiffré.</strong> 12 visites entre S-3 et S+4, dont 8 donneront lieu à une publication spontanée.</p>
+  </div>
+
+  <div class="card tint-creme" style="padding:30px 32px;">
+    <h4>Cercle 3 · Le grand public qualifié</h4>
+    <p><strong>Qui.</strong> Les femmes et les hommes de 30 à 55 ans, résidents des 6e, 7e, 8e et 1er arrondissements, plus la clientèle de passage haut de gamme.</p>
+    <p><strong>Comment on les atteint.</strong> Recherche Google et Maps sur des intentions locales, Instagram géolocalisé, la vitrine elle-même, et surtout la recommandation venue des deux premiers cercles.</p>
+    <p style="margin-bottom:0;"><strong>Quand.</strong> Pas avant S+4. Ouvrir la porte au grand public avant d'avoir un socle de preuve, c'est diluer la perception de rareté au moment le plus fragile.</p>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<section id="s8">
+  <div class="part-label">Partie II · La stratégie</div>
+  <h2 class="sec">Les KOL,<br>protocole complet</h2>
+  <p class="lead">L'erreur classique consiste à acheter des posts. Elle produit un contenu que l'audience identifie en trois secondes comme publicitaire, et qui abîme précisément le capital de confidentialité qu'on cherche à construire. La méthode inverse coûte moins cher et fonctionne mieux.</p>
+
+  <h3>Le principe : on invite, sans brief</h3>
+  <div class="card tint-jaune">
+    <p style="margin:0;font-size:17px;">On offre une expérience réelle, sans contrepartie contractuelle, sans brief, sans obligation de publication et sans validation préalable. On dit explicitement : <em>« Vous ne devez rien. Si ça vous plaît et que vous avez envie d'en parler, faites-le comme vous voulez. Si ça ne vous plaît pas, dites-le nous, ça nous sera utile. »</em></p>
+  </div>
+  <p><strong>Pourquoi ça marche mieux.</strong> Le contenu produit est sincère donc performant. Il n'est pas soumis aux obligations de mention publicitaire, donc perçu comme une recommandation. Le taux de publication observé sur ce type de dispositif est plus faible que sur un partenariat payé, mais la valeur unitaire de chaque publication est nettement supérieure. Et le refus de payer construit lui-même le statut : une maison qui n'achète pas sa visibilité est une maison qu'on a envie de découvrir.</p>
+
+  <h3>La grille de sélection</h3>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Critère</th><th>Seuil retenu</th><th>Pourquoi</th></tr>
+    <tr><td>Taille</td><td>3 000 à 40 000 abonnés</td><td>En dessous, pas de portée. Au-dessus, audience nationale diluée et posture commerciale.</td></tr>
+    <tr><td>Ancrage local</td><td>Plus de 50 % d'audience Bouches-du-Rhône</td><td>Un client de Lille ne prendra jamais rendez-vous rue Paradis.</td></tr>
+    <tr><td>Engagement</td><td>Plus de 3 % en taux réel</td><td>Filtre principal contre les audiences achetées.</td></tr>
+    <tr><td>Densité publicitaire</td><td>Moins d'un post sponsorisé sur cinq</td><td>Un compte saturé de partenariats ne transfère plus de crédibilité.</td></tr>
+    <tr><td>Registre</td><td>Art de vivre, design, gastronomie, mode, sport</td><td>Volontairement pas les comptes beauté purs, trop attendus et déjà courtisés par la concurrence.</td></tr>
+    <tr><td>Cohérence</td><td>Le compte pourrait exister dans le lieu</td><td>Test subjectif mais décisif : est-ce que cette personne aurait sa place à la table du déjeuner d'ouverture.</td></tr>
+  </table>
+  </div>
+
+  <h3>Les six typologies à activer</h3>
+  <div class="grid3">
+    <div class="card"><h4>La table</h4><p style="margin:0;font-size:14px;">Comptes de restaurants et de tables marseillaises. Audience aisée, locale, habituée à payer pour une expérience.</p></div>
+    <div class="card"><h4>L'architecture d'intérieur</h4><p style="margin:0;font-size:14px;">Public sensible aux matières, à la lumière, au design. Notre lieu est leur sujet naturel.</p></div>
+    <div class="card"><h4>Le sport</h4><p style="margin:0;font-size:14px;">Pilates, yoga, natation, trail dans les Calanques. Rapport au corps sain, budget bien-être établi, communauté très locale.</p></div>
+    <div class="card"><h4>Le professionnel exposé</h4><p style="margin:0;font-size:14px;">Avocat, agent immobilier, chef, entrepreneur visible. Il sert la cible masculine, la plus rare et la moins adressée par la concurrence.</p></div>
+    <div class="card"><h4>Le parent prescripteur</h4><p style="margin:0;font-size:14px;">35 à 50 ans, communauté de quartier engagée. Le vrai moteur du bouche-à-oreille marseillais.</p></div>
+    <div class="card"><h4>La création locale</h4><p style="margin:0;font-size:14px;">Marque de mode, bijoux, céramique, parfum installée localement. Croisement d'univers, possibilité de collaboration ultérieure.</p></div>
+  </div>
+
+  <h3>Le message d'approche</h3>
+  <div class="copy">
+    <span class="tag">À envoyer en message privé, jamais par email d'agence</span>
+    <p>Bonjour [Prénom],</p>
+    <p>Je suis [Prénom], je viens d'ouvrir Halte, une maison de soin du visage rue [X]. On est deux, on reçoit peu, et on a passé un an à construire un endroit dont nous sommes fiers.</p>
+    <p>J'aimerais vous offrir un soin. Sans contrepartie et sans rien attendre : si vous avez envie d'en parler ensuite, tant mieux, si ce n'est pas le cas, ça ne changera rien pour nous. J'aimerais surtout avoir votre regard.</p>
+    <p>Est-ce que [jour] à [heure] vous irait ?</p>
+    <p>[Prénom]</p>
+  </div>
+  <p class="note">Envoyer par vagues de six, jamais tout d'un coup. Un compte qui voit trois de ses pairs poster la même adresse la même semaine identifie une campagne. Étaler sur huit semaines produit l'effet inverse : une adresse qui revient, doucement, partout.</p>
+
+  <h3>Le déroulé de la visite</h3>
+  <ol>
+    <li>Accueil par une fondatrice, jamais par un membre de l'équipe seul.</li>
+    <li>Aucun téléphone sorti par la maison. Aucun « on peut prendre une photo ». Aucune demande de story.</li>
+    <li>Le soin complet, au tarif normal de temps, sans version accélérée.</li>
+    <li>En partant : la bougie signature, dans son emballage, et le carton pour deux, sans commentaire.</li>
+    <li>Un message de remerciement le lendemain, sans relance et sans mention du sujet.</li>
+  </ol>
+  <p><strong>Le point de bascule.</strong> Le point 4 est le mécanisme central. On ne demande pas une publication, on donne une invitation à offrir. La personne entre dans un rôle de prescripteur, et la maison entre dans son cercle privé.</p>
+
+  <h3>La seule dépense payante à envisager</h3>
+  <p>Un budget d'amplification, non un budget d'influence : quand une publication spontanée fonctionne bien, demander l'autorisation de la sponsoriser depuis le compte Halte, géolocalisée sur Marseille et son agglomération. Le coût est faible, le contenu est déjà validé par l'audience, et le message reste une recommandation. C'est le meilleur rapport entre dépense et acquisition sur ce type de commerce.</p>
+</section>
+
+<div class="hr"></div>
+
+<section id="s9">
+  <div class="part-label">Partie II · La stratégie</div>
+  <h2 class="sec">Les lieux prescripteurs</h2>
+  <p class="lead">Le canal le plus sous-exploité et le plus adapté à une marque confidentielle. Il consiste à faire recommander la maison par d'autres lieux dont la clientèle est déjà la nôtre.</p>
+
+  <h3>Les quatre familles de partenaires</h3>
+  <div class="grid2">
+    <div class="card">
+      <h4>L'hôtellerie de caractère</h4>
+      <p>Les maisons marseillaises qui reçoivent une clientèle exigeante et cherchent des adresses à recommander : InterContinental Hôtel-Dieu, Les Bords de Mer, C2 Hôtel, Tuba Club, maisons d'hôtes du 7e. La conciergerie est le point d'entrée, pas la direction marketing.</p>
+      <p style="margin-bottom:0;" class="note">Liste à valider et compléter selon les contacts réels des fondatrices.</p>
+    </div>
+    <div class="card">
+      <h4>Les commerces d'art de vivre</h4>
+      <p style="margin-bottom:0;">Concept stores, fleuristes, cavistes, boutiques de créateurs, opticiens haut de gamme, marques marseillaises installées. Ils partagent notre clientèle et notre exigence de finition, sans jamais nous concurrencer.</p>
+    </div>
+    <div class="card">
+      <h4>Le corps et le mouvement</h4>
+      <p style="margin-bottom:0;">Studios de pilates et de yoga, coachs privés, kinés, ostéopathes, cabinets dentaires esthétiques. Clientèle déjà en dépense régulière sur elle-même, et prescripteurs naturels sur les sujets de peau.</p>
+    </div>
+    <div class="card">
+      <h4>Les métiers de l'image</h4>
+      <p style="margin-bottom:0;">Photographes de mariage, agences de mannequins, maisons de couture et de robes de mariée, salons de coiffure haut de gamme. La peau avant l'événement est un moment de dépense évident, mal adressé localement.</p>
+    </div>
+  </div>
+
+  <h3>Le format du partenariat</h3>
+  <p>Éviter la commission, qui transforme la recommandation en acte commercial et abîme les deux marques. Préférer trois mécaniques :</p>
+  <ul>
+    <li><strong>Le soin croisé.</strong> On offre un soin aux équipes du partenaire, qui parlent ensuite de ce qu'elles ont vécu. Une conciergerie qui a testé recommande dix fois mieux qu'une conciergerie qui a reçu une plaquette.</li>
+    <li><strong>Le carton chez eux.</strong> Une invitation nominative, en papier, remise par le partenaire à ses meilleurs clients. Pas un flyer en présentoir.</li>
+    <li><strong>L'événement à quatre mains.</strong> Deux fois par an, un moment commun : un petit-déjeuner chez le fleuriste, une soirée dans la boutique, un soin express lors d'un vernissage. C'est le contenu le plus performant de l'année et il ne coûte presque rien.</li>
+  </ul>
+  <p><strong>Objectif.</strong> Cinq partenaires signés avant S+8, dont au moins un hôtel et un studio de sport.</p>
+</section>
+
+<div class="hr"></div>
+
+<section id="s10">
+  <div class="part-label">Partie II · La stratégie</div>
+  <h2 class="sec">Instagram :<br>la méthode</h2>
+  <p class="lead">L'objectif du compte tient en une phrase : convaincre en onze secondes une personne qui vient de voir l'adresse dans une story, puis de la faire prendre rendez-vous. Tout le reste en découle.</p>
+
+  <h3>Les quatre règles de la grille</h3>
+  <div class="grid2">
+    <div class="card tint-creme">
+      <h4>Un compte se juge sur neuf cases</h4>
+      <p style="margin:0;">Personne ne fait défiler. La décision de suivre se prend sur le premier écran. Ces neuf cases doivent, ensemble, dire : le lieu est beau, la peau est belle, ce sont de vraies personnes. Toujours ces trois messages présents dans les neuf premières.</p>
+    </div>
+    <div class="card tint-creme">
+      <h4>La lumière avant le sujet</h4>
+      <p style="margin:0;">Aucune photo au flash, aucune photo en lumière froide, aucun fond blanc de laboratoire. On photographie l'après-midi. Les ombres portées, les textures et les dégradés sont la signature visuelle. Une photo mal éclairée n'est jamais publiée, même si le sujet est bon.</p>
+    </div>
+    <div class="card tint-creme">
+      <h4>Le visage, jamais le protocole seul</h4>
+      <p style="margin:0;">L'appareil est le sujet le plus ennuyeux et le plus copiable du secteur. Il n'apparaît qu'en fragment, en plan très serré, comme une matière. Ce qu'on montre, c'est une peau, une main, une lumière.</p>
+    </div>
+    <div class="card tint-creme">
+      <h4>Aucune promotion en feed</h4>
+      <p style="margin:0;">Jamais de prix, jamais de « -20 % », jamais de compte à rebours, jamais de carrousel de tarifs. Les offres, quand il y en a, passent par email et par message privé. Le feed reste un lieu de désir.</p>
+    </div>
+  </div>
+
+  <h3>Les six piliers de contenu</h3>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Pilier</th><th>Part</th><th>Ce que ça produit</th><th>Formats</th></tr>
+    <tr><td>Le lieu</td><td>20 %</td><td>Désir, envie de pousser la porte, partages en story</td><td>Photo, plan fixe, détails de matière</td></tr>
+    <tr><td>Le geste</td><td>25 %</td><td>Preuve d'expertise, hypnotique, forte rétention vidéo</td><td>Vidéo courte, macro, son réel sans musique</td></tr>
+    <tr><td>Les visages</td><td>20 %</td><td>Confiance, identification, sauvegardes</td><td>Portrait avant et après, témoignage à voix off</td></tr>
+    <tr><td>Les fondatrices</td><td>15 %</td><td>Attachement, différenciation, humanité</td><td>Portrait, prise de parole face caméra, coulisses</td></tr>
+    <tr><td>Le savoir</td><td>10 %</td><td>Autorité, enregistrements, réponse aux objections</td><td>Carrousel sobre, réponse à une vraie question reçue</td></tr>
+    <tr><td>Le Sud</td><td>10 %</td><td>Territoire de marque, respiration, ancrage local</td><td>Photo de lumière, mer, matière, olivier, abricot</td></tr>
+  </table>
+  </div>
+
+  <h3>Les sept leviers de croissance, par ordre d'efficacité</h3>
+  <ol>
+    <li><strong>Les stories des visiteurs.</strong> Chaque personne passée dans le lieu et qui identifie le compte apporte une portée qualifiée que rien n'achète. Rendre le lieu photogénique est un investissement marketing, pas un investissement décoratif : un coin où la lumière tombe bien, un miroir, une signalétique lisible en photo.</li>
+    <li><strong>Les repartages systématiques.</strong> Toute mention est repartagée en story dans l'heure, avec un mot personnel. C'est ce qui crée l'habitude de mentionner.</li>
+    <li><strong>La collaboration en publication commune.</strong> Publier un contenu en co-auteur avec un partenaire ou un visiteur expose le post à son audience entière. C'est le levier organique le plus puissant disponible aujourd'hui et il est gratuit.</li>
+    <li><strong>Les vidéos de geste.</strong> Le plan macro d'un soin retient l'attention plus longtemps que n'importe quel autre format du secteur. Une vidéo de vingt secondes, sans musique, avec le son réel, publiée deux fois par semaine.</li>
+    <li><strong>La géolocalisation stricte.</strong> Chaque publication géolocalisée sur Marseille, et sur le quartier quand la fonction existe. Ça alimente la découverte locale.</li>
+    <li><strong>Les réponses en message privé.</strong> Chaque conversation privée augmente le poids du compte auprès de l'algorithme et convertit directement. Répondre vite, à tout, y compris aux emojis.</li>
+    <li><strong>L'amplification payante de contenu validé.</strong> Uniquement sur des publications qui ont déjà bien fonctionné en organique, et uniquement sur un rayon local.</li>
+  </ol>
+
+  <h3>Ce qu'on ne publie jamais</h3>
+  <ul>
+    <li>Les tendances audio à la mode, les danses, les formats humoristiques. Ils rapportent de la portée non qualifiée et coûtent le positionnement.</li>
+    <li>Les avant et après retouchés ou trop spectaculaires. Ils déclenchent le doute et exposent réglementairement.</li>
+    <li>Les publications sur la concurrence, même implicites.</li>
+    <li>Les remerciements collectifs pour les abonnés. Ça fait compter les points.</li>
+  </ul>
+</section>
+
+<div class="hr"></div>
+
+<section id="s11">
+  <div class="part-label">Partie II · La stratégie</div>
+  <h2 class="sec">Quoi poster,<br>quand, pourquoi</h2>
+  <p class="lead">Un rythme tenable par une équipe de deux personnes qui ont une maison à faire tourner. Quatre publications et cinq séquences de stories par semaine, produites en une seule session de deux heures.</p>
+
+  <h3>La semaine type</h3>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Jour</th><th>Format</th><th>Contenu</th><th>Intention</th></tr>
+    <tr><td>Lundi</td><td>Story, 3 à 5 vues</td><td>Les disponibilités réelles de la semaine, écrites simplement</td><td>Remplir les créneaux creux et installer l'idée que ça se remplit</td></tr>
+    <tr><td>Mardi</td><td>Vidéo courte</td><td>Un geste en plan macro, son réel, 15 à 25 secondes</td><td>Portée et preuve d'expertise. C'est le poste d'acquisition.</td></tr>
+    <tr><td>Mercredi</td><td>Story</td><td>Une question reçue et sa réponse par une fondatrice, face caméra</td><td>Autorité et conversations privées</td></tr>
+    <tr><td>Jeudi</td><td>Photo ou carrousel</td><td>Le lieu, ou un portrait client avec son accord, ou une matière</td><td>Désir et cohérence de grille</td></tr>
+    <tr><td>Vendredi</td><td>Story</td><td>Coulisses du jour, une main, un reflet, une fin de journée</td><td>Attachement et régularité</td></tr>
+    <tr><td>Samedi</td><td>Vidéo ou photo</td><td>Le contenu le plus fort de la semaine, publié à 11h</td><td>Portée maximale, jour d'audience haute</td></tr>
+    <tr><td>Dimanche</td><td>Publication éditoriale</td><td>Un fragment du manifeste sur une image de lumière</td><td>Marque, mémorisation, repartages</td></tr>
+  </table>
+  </div>
+  <p class="note">Production : une session photo et vidéo de deux heures toutes les deux semaines suffit à couvrir l'ensemble. Le reste se capte au téléphone, dans la lumière de l'après-midi.</p>
+
+  <h3>Les rendez-vous récurrents à installer</h3>
+  <div class="grid3">
+    <div class="card tint-bleu">
+      <h4>La lumière de 16h</h4>
+      <p style="margin:0;font-size:14px;">Chaque semaine, une image du lieu à l'heure où la lumière est la plus belle. Rituel simple, immédiatement reconnaissable, coût de production nul.</p>
+    </div>
+    <div class="card tint-bleu">
+      <h4>Une question, une réponse</h4>
+      <p style="margin:0;font-size:14px;">Une vraie question reçue en message privé, répondue par une fondatrice. Alimente le savoir, humanise, et génère des conversations.</p>
+    </div>
+    <div class="card tint-bleu">
+      <h4>Le carnet de saison</h4>
+      <p style="margin:0;font-size:14px;">Quatre fois par an, ce que la saison fait à la peau. Septembre après le soleil, janvier après le froid, avril avant l'été, juillet pendant. Rythme naturel et pertinent commercialement.</p>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<section id="s12">
+  <div class="part-label">Partie II · La stratégie</div>
+  <h2 class="sec">Newsletter<br>&amp; emails automatiques</h2>
+  <p class="lead">C'est le canal le plus rentable et le plus négligé du secteur. Il est aussi le seul que la maison possède réellement. La charte le prévoit déjà : un dispositif qui reconnaît les habitudes et parle au bon moment.</p>
+
+  <h3>Le socle technique</h3>
+  <p>Un outil de réservation qui gère l'agenda, la fiche client et l'envoi automatique, connecté à un outil d'emailing. Trois données à collecter dès la première visite et à ne jamais négliger : la date du dernier soin, le protocole reçu, et une note libre sur la personne. Cette troisième colonne est celle qui produit l'attention, donc la fidélité.</p>
+
+  <h3>Les neuf automatisations à mettre en place</h3>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Déclencheur</th><th>Délai</th><th>Contenu</th><th>Objectif</th></tr>
+    <tr><td>Inscription à la lettre</td><td>Immédiat</td><td>Le manifeste, en un seul écran, sans offre</td><td>Poser la marque avant de vendre</td></tr>
+    <tr><td>Première réservation</td><td>Immédiat</td><td>Confirmation, ce qui va se passer, comment venir, quoi prévoir</td><td>Réduire l'appréhension du premier rendez-vous</td></tr>
+    <tr><td>Veille du rendez-vous</td><td>J-1, 18h</td><td>SMS court, ton chaleureux, conseil du visage démaquillé</td><td>Diviser l'absence par deux</td></tr>
+    <tr><td>Lendemain de la première visite</td><td>J+1</td><td>Les trois gestes des 48 heures, signé par la personne qui a réalisé le soin</td><td>Prolonger l'attention, obtenir un avis</td></tr>
+    <tr><td>Trois jours après</td><td>J+3</td><td>Demande d'avis Google, lien direct, formulation simple</td><td>Alimenter le référencement local</td></tr>
+    <tr><td>Fin de cycle du protocole</td><td>J+21 à J+28 selon le soin</td><td>Le bon moment pour la séance suivante, avec l'explication physiologique</td><td>Transformer une visite en abonnement de fait</td></tr>
+    <tr><td>Client dormant</td><td>J+75 sans visite</td><td>Un message personnel, sans offre, qui cite la dernière visite</td><td>Réactivation. Le levier le plus rentable du dispositif.</td></tr>
+    <tr><td>Anniversaire</td><td>Le jour même</td><td>Un mot, et un supplément offert lors du prochain soin</td><td>Attention pure, très fort en mémorisation</td></tr>
+    <tr><td>Après trois visites</td><td>À la troisième</td><td>Le carton pour deux : « offrez une halte à quelqu'un »</td><td>Fabriquer le parrainage sans le nommer</td></tr>
+  </table>
+  </div>
+
+  <h3>La lettre de Halte</h3>
+  <div class="card tint-beige">
+    <p><strong>Rythme.</strong> Une fois par mois, jamais plus. Envoyée le jeudi en fin de matinée.</p>
+    <p><strong>Format.</strong> Quatre blocs, toujours les mêmes, jamais plus d'un écran et demi.</p>
+    <ol style="margin-bottom:12px;">
+      <li>Un texte court d'une fondatrice, sur la saison, la peau, ou la maison.</li>
+      <li>Un geste à faire chez soi, précis et gratuit.</li>
+      <li>Une adresse marseillaise qu'on aime, sans contrepartie. C'est le bloc qui fait ouvrir la lettre.</li>
+      <li>Les disponibilités du mois, en une ligne, en bas.</li>
+    </ol>
+    <p style="margin-bottom:0;"><strong>Pourquoi ce format.</strong> Une lettre qui n'apporte que des offres se fait désabonner en trois envois. Une lettre qui recommande d'autres bonnes adresses se garde, se transfère, et positionne la maison comme un point de vue sur la ville. La troisième rubrique construit aussi le réseau des lieux prescripteurs.</p>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<section id="s13">
+  <div class="part-label">Partie II · La stratégie</div>
+  <h2 class="sec">Le lancement</h2>
+  <p class="lead">Un seul événement, tenu, plutôt que plusieurs moments tièdes. Une soirée d'ouverture qui réunit le premier cercle, les prescripteurs, les partenaires et le quartier au même moment.</p>
+
+  <h3>Le format retenu : la maison ouverte</h3>
+  <div class="grid2">
+    <div class="card">
+      <h4>Le déroulé</h4>
+      <p><strong>Horaire.</strong> 18h30 à 22h, en continu, pour que chacun passe quand il peut.</p>
+      <p><strong>Sur place.</strong> Pas de discours. La zone de soins ouverte en visite libre. Un soin express de dix minutes proposé à qui veut, sur inscription à l'entrée. Un traiteur marseillais, du vin blanc, la playlist de la maison.</p>
+      <p style="margin-bottom:0;"><strong>Le geste.</strong> Chaque invité repart avec la bougie signature et un carton pour deux, valable trois mois.</p>
+    </div>
+    <div class="card">
+      <h4>Qui on invite</h4>
+      <p><strong>Le premier cercle.</strong> Les soixante noms du carnet d'adresses, avec la mention « ce carton vaut pour deux » pour qu'ils amènent quelqu'un.</p>
+      <p><strong>Les prescripteurs.</strong> Les comptes déjà passés dans le lieu et ceux qu'on veut rencontrer.</p>
+      <p style="margin-bottom:0;"><strong>Le quartier et les partenaires.</strong> Commerçants de la rue, hôteliers, restaurateurs, studios de sport, professions du quartier. Les gens qui recommandent des adresses toute la journée. Un concierge qui a vu le lieu envoie des clients pendant dix ans.</p>
+    </div>
+  </div>
+
+  <h3>Les règles qui font la différence</h3>
+  <ul>
+    <li><strong>L'invitation est physique.</strong> Un carton imprimé, remis en main propre ou posté. C'est le premier objet de la marque qui entre chez les gens.</li>
+    <li><strong>Chaque invitation vaut pour deux.</strong> On demande explicitement à chacun d'amener quelqu'un qui ne connaît pas encore la maison. C'est le mécanisme qui élargit le cercle dès le premier soir.</li>
+    <li><strong>Un photographe de portrait.</strong> Quelqu'un dont le métier est la lumière et les visages. Les images de cette soirée alimenteront le compte pendant deux mois.</li>
+    <li><strong>Aucun discours, aucun ruban, aucune banderole.</strong> Les fondatrices circulent et parlent à chacun. C'est le contenu de la soirée.</li>
+    <li><strong>Le lendemain.</strong> Un message personnel à chaque invité, dans les 24 heures, avec une phrase qui cite un moment réel de la soirée. C'est le meilleur investissement de la semaine.</li>
+  </ul>
+
+  <h3>Les trois jours d'ouverture privée</h3>
+  <p>Avant l'ouverture publique, trois journées complètes réservées aux vingt-cinq personnes du premier cercle, à tarif offert ou fortement réduit. Objectifs : roder les protocoles en conditions réelles, produire les premières photos avant et après avec accord écrit, récolter les dix premiers avis Google, et créer le sentiment que la maison a déjà une histoire le jour de son ouverture.</p>
+</section>
+
+<section id="s14">
+  <div class="part-label">Partie II · La stratégie</div>
+  <h2 class="sec">Le socle invisible</h2>
+  <p class="lead">Ce qui ne se voit pas dans un plan de communication et qui apporte pourtant la moitié des rendez-vous d'un commerce local haut de gamme.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>La fiche Google</h4>
+      <p>Créée et complétée avant l'ouverture. Photos aux couleurs de la maison, horaires exacts, description reprenant la version courte du manifeste, catégorie choisie avec soin, lien de réservation direct. C'est le premier point de contact de la majorité des recherches locales.</p>
+      <p style="margin-bottom:0;"><strong>Objectif.</strong> 25 avis en 90 jours, à 4,9 de moyenne. La demande d'avis est automatisée à J+3 et reprise de vive voix en fin de soin.</p>
+    </div>
+    <div class="card">
+      <h4>Le site</h4>
+      <p>Une page suffit au départ, à condition qu'elle soit irréprochable : le manifeste, les soins avec leur durée et leur prix, les fondatrices, l'adresse, et la réservation en deux clics.</p>
+      <p style="margin-bottom:0;"><strong>Point critique.</strong> Le prix est affiché. Le masquer fait fuir la cible aisée, qui lit l'absence de prix comme un manque d'assurance, et attire les demandes non qualifiées.</p>
+    </div>
+    <div class="card">
+      <h4>La vitrine</h4>
+      <p style="margin-bottom:0;">Le média le moins cher et le plus qualifié de tous. Le logo, la baseline, et une lumière allumée le soir. Rien d'autre. Pas d'affiche de tarifs, pas d'autocollant de plateforme de réservation, pas de liste de prestations en lettrage adhésif.</p>
+    </div>
+    <div class="card">
+      <h4>Les avis, en continu</h4>
+      <p style="margin-bottom:0;">Chaque avis reçoit une réponse personnelle sous 48 heures, écrite dans le ton de la maison, signée d'un prénom. Un avis négatif reçoit une réponse plus longue que les autres, sans défense et sans justification, avec une proposition de rappel.</p>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<section id="s15">
+  <div class="part-label">Partie II · La stratégie</div>
+  <h2 class="sec">Rétroplanning<br>S-6 à S+8</h2>
+  <p class="lead">Construit sur une ouverture imminente, sous six semaines. Chaque semaine porte une seule priorité. Le reste est du remplissage et peut glisser.</p>
+
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Semaine</th><th>Priorité</th><th>Actions</th></tr>
+    <tr><td>S-6</td><td>Poser les fondations</td><td>Ouvrir le compte Instagram et le remplir de neuf publications avant toute annonce. Créer la fiche Google. Mettre en ligne la page unique. Écrire et valider les textes d'usage. Lister les 60 noms du premier cercle.</td></tr>
+    <tr><td>S-5</td><td>Le premier cercle</td><td>Envoyer les 60 messages personnels. Commander les cartons d'invitation et les bougies. Photographier le lieu en chantier, la lumière et les matières. Repérer et lister les 40 comptes prescripteurs.</td></tr>
+    <tr><td>S-4</td><td>Le teasing</td><td>Première publication publique : le manifeste sur une image de lumière, sans nommer l'adresse. Séquence de stories quotidienne sur le chantier. Envoyer les invitations papier du lancement. Premiers messages aux six premiers prescripteurs.</td></tr>
+    <tr><td>S-3</td><td>Les avant-premières</td><td>Trois jours d'ouverture privée avec le premier cercle. Récolter les dix premiers avis Google. Photographier les premiers résultats avec accord écrit. Paramétrer les neuf automatisations.</td></tr>
+    <tr><td>S-2</td><td>Monter la pression</td><td>Publier les premiers visages et les premiers gestes. Annoncer la date d'ouverture. Ouvrir les réservations aux inscrits de la lettre en avant-première, 48 heures avant tout le monde. Deuxième vague de six prescripteurs.</td></tr>
+    <tr><td>S-1</td><td>Le lancement</td><td>La soirée d'ouverture. Les messages personnels du lendemain. Publier deux images de la soirée, pas plus. Ouvrir les réservations à tous.</td></tr>
+    <tr><td>S+1 à S+2</td><td>Tenir la promesse</td><td>Rythme de publication normal. Chaque client repart avec le carton pour deux. Répondre à tous les avis. Troisième vague de prescripteurs. Premier rendez-vous partenaire hôtelier.</td></tr>
+    <tr><td>S+3 à S+4</td><td>Installer la preuve</td><td>Première lettre mensuelle. Publier les premiers avant et après validés. Amplifier en payant deux publications spontanées qui ont bien fonctionné. Ouvrir la communication au grand public.</td></tr>
+    <tr><td>S+5 à S+6</td><td>Fidéliser</td><td>Activer la relance de fin de cycle sur les premiers clients. Signer deux partenariats. Premier événement à quatre mains programmé. Analyser les créneaux creux et ajuster.</td></tr>
+    <tr><td>S+7 à S+8</td><td>Consolider</td><td>Bilan chiffré. Passer les cartes cadeaux en avant si la période s'y prête. Lancer le carnet de saison. Décider du budget d'amplification du trimestre suivant.</td></tr>
+  </table>
+  </div>
+</section>
+
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">HALTE</div>
+    <p>Agence ARKT · Stratégie de communication · Septembre 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>

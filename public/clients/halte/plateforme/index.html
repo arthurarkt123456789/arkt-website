@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halte · Plateforme de marque</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF5EA;
+    --cream-2:#F4E9D6;
+    --sand:#EADBC2;
+    --terracotta:#C0572F;
+    --terracotta-deep:#9F4322;
+    --ochre:#D89A4B;
+    --gold:#E2AE5E;
+    --olive:#4C5340;
+    --olive-deep:#3A4031;
+    --ink:#2B2520;
+    --ink-soft:#5A5048;
+    --line:#DCC9AB;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Jost',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    font-weight:300;
+    line-height:1.7;
+    font-size:16px;
+    letter-spacing:.01em;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 32px;}
+  h1,h2,h3,h4{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.12;margin:0;}
+  .serif{font-family:'Cormorant Garamond',Georgia,serif;}
+  .eyebrow{
+    font-family:'Jost',sans-serif;
+    font-weight:500;
+    text-transform:uppercase;
+    letter-spacing:.32em;
+    font-size:11.5px;
+    color:var(--terracotta);
+  }
+
+  /* ===== COVER ===== */
+  .cover{
+    min-height:100vh;
+    display:flex;flex-direction:column;justify-content:center;
+    background:
+      radial-gradient(120% 90% at 78% 18%, rgba(226,174,94,.55) 0%, rgba(226,174,94,0) 55%),
+      radial-gradient(120% 90% at 20% 88%, rgba(192,87,47,.30) 0%, rgba(192,87,47,0) 55%),
+      linear-gradient(160deg,#FBF5EA 0%,#F4E5CC 100%);
+    position:relative;overflow:hidden;
+  }
+  .sun{
+    position:absolute;top:-160px;right:-120px;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle,rgba(226,174,94,.85) 0%,rgba(216,154,75,.4) 40%,rgba(216,154,75,0) 70%);
+    filter:blur(6px);
+  }
+  .cover .wrap{position:relative;z-index:2;}
+  .cover .eyebrow{margin-bottom:28px;}
+  .cover h1{
+    font-size:clamp(54px,9vw,104px);
+    letter-spacing:-.01em;
+    line-height:.98;
+    color:var(--ink);
+  }
+  .cover h1 em{font-style:italic;color:var(--terracotta-deep);}
+  .cover .sub{
+    margin-top:30px;max-width:560px;font-size:19px;color:var(--ink-soft);font-weight:300;
+  }
+  .cover .meta{
+    margin-top:64px;display:flex;gap:48px;flex-wrap:wrap;font-size:13px;letter-spacing:.04em;color:var(--ink-soft);
+  }
+  .cover .meta b{display:block;font-weight:500;color:var(--ink);font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px;font-family:'Jost';}
+  .codename{
+    margin-top:18px;font-size:12.5px;color:var(--ink-soft);
+    border-left:2px solid var(--ochre);padding:8px 0 8px 16px;max-width:560px;font-style:italic;
+  }
+
+  /* ===== SECTION ===== */
+  section{padding:90px 0;border-top:1px solid var(--line);}
+  section:first-of-type{border-top:none;}
+  .section-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;}
+  .num{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--ochre);font-style:italic;}
+  h2{font-size:clamp(34px,5vw,52px);color:var(--ink);margin-bottom:8px;}
+  h2 em{font-style:italic;color:var(--terracotta-deep);}
+  .lead{font-size:20px;color:var(--ink-soft);max-width:680px;font-weight:300;}
+  p{margin:0 0 18px;}
+  .body p{max-width:680px;}
+  .body p:last-child{margin-bottom:0;}
+  strong{font-weight:500;color:var(--ink);}
+
+  /* statement blocks */
+  .statement{
+    background:linear-gradient(150deg,var(--olive) 0%,var(--olive-deep) 100%);
+    color:#F6EFE0;border-radius:6px;padding:46px 48px;margin:34px 0 0;
+  }
+  .statement .eyebrow{color:var(--gold);}
+  .statement p{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3.2vw,32px);line-height:1.32;margin:14px 0 0;max-width:none;color:#FBF5EA;font-weight:400;}
+  .statement p em{font-style:italic;color:var(--gold);}
+
+  .pull{
+    font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3.4vw,36px);
+    line-height:1.3;color:var(--terracotta-deep);font-style:italic;
+    border-left:3px solid var(--ochre);padding:6px 0 6px 26px;margin:30px 0;max-width:720px;
+  }
+
+  /* values grid */
+  .values{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:34px;}
+  .value{background:var(--cream);padding:30px 30px 32px;}
+  .value .vk{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ochre);font-weight:500;}
+  .value h3{font-size:27px;margin:8px 0 10px;color:var(--ink);}
+  .value p{font-size:15px;color:var(--ink-soft);margin:0;}
+  .value .proof{margin-top:14px;font-size:13.5px;color:var(--ink);border-top:1px dashed var(--line);padding-top:12px;}
+  .value .proof b{color:var(--terracotta);font-weight:500;}
+
+  /* positioning map */
+  .map{position:relative;border:1px solid var(--line);border-radius:6px;background:
+      linear-gradient(180deg,rgba(244,233,214,.5),rgba(251,245,234,.5));
+      aspect-ratio:1/.74;margin:34px 0 10px;padding:0;}
+  .map .axis-x,.map .axis-y{position:absolute;background:var(--line);}
+  .map .axis-x{left:8%;right:8%;top:50%;height:1px;}
+  .map .axis-y{top:8%;bottom:8%;left:50%;width:1px;}
+  .map .lab{position:absolute;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:500;}
+  .map .lab.top{top:3%;left:50%;transform:translateX(-50%);}
+  .map .lab.bottom{bottom:3%;left:50%;transform:translateX(-50%);}
+  .map .lab.left{left:3%;top:50%;transform:translateY(-50%) rotate(-90deg);transform-origin:left center;}
+  .map .lab.right{right:3%;top:50%;transform:translateY(-50%) rotate(90deg);transform-origin:right center;}
+  .dot{position:absolute;transform:translate(-50%,-50%);text-align:center;}
+  .dot .pin{width:16px;height:16px;border-radius:50%;margin:0 auto 8px;}
+  .dot .nm{font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.1;}
+  .dot .tg{font-size:11px;color:var(--ink-soft);letter-spacing:.04em;}
+  .dot.us .pin{background:var(--terracotta);box-shadow:0 0 0 6px rgba(192,87,47,.18);}
+  .dot.us .nm{color:var(--terracotta-deep);}
+  .dot.them .pin{background:var(--olive);}
+  .dot.them .nm{color:var(--olive-deep);}
+
+  /* personas */
+  .persona{border:1px solid var(--line);border-radius:6px;padding:28px 30px;margin-top:20px;background:var(--cream);display:grid;grid-template-columns:150px 1fr;gap:26px;}
+  .persona .who{}
+  .persona .who .tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ochre);font-weight:500;}
+  .persona .who h3{font-size:24px;margin:6px 0 0;color:var(--ink);}
+  .persona .who .age{font-size:13px;color:var(--ink-soft);margin-top:4px;}
+  .persona .det p{font-size:15px;margin:0 0 12px;color:var(--ink-soft);}
+  .persona .det p:last-child{margin:0;}
+  .persona .det b{color:var(--ink);font-weight:500;}
+
+  /* diff list */
+  .diff{margin-top:30px;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;}
+  .diff .row{background:var(--cream);padding:24px 28px;display:grid;grid-template-columns:48px 1fr;gap:20px;align-items:start;}
+  .diff .row .n{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:30px;color:var(--ochre);line-height:1;}
+  .diff .row h3{font-size:22px;margin:0 0 6px;color:var(--ink);}
+  .diff .row p{font-size:15px;margin:0;color:var(--ink-soft);}
+
+  /* tone principles */
+  .tone{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px;}
+  .tone .t{border:1px solid var(--line);border-radius:6px;padding:24px 26px;background:var(--cream);}
+  .tone .t h3{font-size:23px;color:var(--terracotta-deep);margin-bottom:8px;}
+  .tone .t p{font-size:14.5px;color:var(--ink-soft);margin:0;}
+
+  /* do/don't */
+  .dodont{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px;}
+  .col{border-radius:6px;padding:24px 26px;}
+  .col.do{background:rgba(76,83,64,.08);border:1px solid rgba(76,83,64,.25);}
+  .col.dont{background:rgba(192,87,47,.07);border:1px solid rgba(192,87,47,.22);}
+  .col h4{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-family:'Jost';font-weight:600;margin-bottom:14px;}
+  .col.do h4{color:var(--olive-deep);}
+  .col.dont h4{color:var(--terracotta-deep);}
+  .col ul{margin:0;padding:0;list-style:none;}
+  .col li{font-size:14.5px;color:var(--ink-soft);padding:7px 0 7px 22px;position:relative;border-top:1px dashed var(--line);}
+  .col li:first-child{border-top:none;}
+  .col li:before{position:absolute;left:0;top:7px;font-family:'Cormorant Garamond',serif;}
+  .col.do li:before{content:"+";color:var(--olive);font-weight:600;}
+  .col.dont li:before{content:"\00d7";color:var(--terracotta);font-weight:600;}
+
+  .lexique{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px;}
+  .lexique .box{border:1px solid var(--line);border-radius:6px;padding:22px 24px;background:var(--cream);}
+  .lexique .box h4{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-family:'Jost';font-weight:600;margin-bottom:12px;}
+  .lexique .yes h4{color:var(--olive-deep);}
+  .lexique .no h4{color:var(--terracotta-deep);}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{font-size:13px;padding:5px 12px;border-radius:40px;background:var(--cream-2);color:var(--ink);border:1px solid var(--line);}
+  .lexique .no .chip{color:var(--terracotta-deep);text-decoration:line-through;text-decoration-color:rgba(192,87,47,.5);}
+
+  .ba{margin-top:26px;border:1px solid var(--line);border-radius:6px;overflow:hidden;}
+  .ba .pair{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);}
+  .ba .pair:first-child{border-top:none;}
+  .ba .cell{padding:18px 22px;font-size:14.5px;}
+  .ba .cell.bad{background:rgba(192,87,47,.05);color:var(--ink-soft);}
+  .ba .cell.good{background:rgba(76,83,64,.06);color:var(--ink);border-left:1px solid var(--line);}
+  .ba .cell .mk{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;display:block;margin-bottom:6px;}
+  .ba .cell.bad .mk{color:var(--terracotta);}
+  .ba .cell.good .mk{color:var(--olive);}
+
+  /* synthesis pyramid */
+  .pyr{margin-top:32px;display:flex;flex-direction:column;gap:10px;}
+  .pyr .lvl{border-radius:6px;padding:22px 28px;text-align:center;}
+  .pyr .lvl .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;display:block;margin-bottom:6px;opacity:.8;}
+  .pyr .lvl .v{font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.3;}
+  .pyr .l1{background:var(--terracotta);color:#FBF5EA;width:60%;align-self:center;}
+  .pyr .l2{background:var(--ochre);color:var(--ink);width:75%;align-self:center;}
+  .pyr .l3{background:var(--sand);color:var(--ink);width:90%;align-self:center;}
+  .pyr .l4{background:var(--cream-2);color:var(--ink);border:1px solid var(--line);width:100%;}
+
+  footer{background:var(--olive-deep);color:#E9E0CF;padding:60px 0;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;}
+  footer h3{font-size:30px;color:#FBF5EA;}
+  footer .c{font-size:14px;line-height:1.9;}
+  footer a{color:var(--gold);text-decoration:none;}
+  footer .sig{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);}
+
+  @media (max-width:680px){
+    .values,.tone,.dodont,.lexique{grid-template-columns:1fr;}
+    .persona{grid-template-columns:1fr;gap:14px;}
+    .ba .pair{grid-template-columns:1fr;}
+    .ba .cell.good{border-left:none;border-top:1px solid var(--line);}
+    .cover .meta{gap:28px;}
+  }
+  @media print{
+    body{font-size:12px;}
+    .cover{min-height:auto;padding:60px 0;}
+    section{padding:34px 0;page-break-inside:avoid;}
+    .sun{display:none;}
+    a{color:inherit;}
+  }
+</style>
+</head>
+<body>
+<a href="../" style="position:fixed;top:16px;right:16px;z-index:50;background:rgba(27,25,23,.72);color:#FDF9F3;text-decoration:none;font:500 11px/1 Sora,Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:10px 14px;border-radius:999px;">&larr; Espace Halte</a>
+
+<!-- ============ COVER ============ -->
+<header class="cover">
+  <div class="sun"></div>
+  <div class="wrap">
+    <div class="eyebrow">Plateforme de marque &middot; Document stratégique</div>
+    <h1>Une maison<br>de soin<br><em>solaire.</em></h1>
+    <p class="sub">Le soin du visage d'exception, vécu comme une parenthèse de lumière. Fondations stratégiques de la marque : mission, vision, valeurs, promesse, positionnement, cibles et ton of voice.</p>
+    <div class="meta">
+      <div><b>Projet</b>Centre de soin technico-esthétique du visage</div>
+      <div><b>Lieu</b>Marseille &middot; vocation réseau</div>
+      <div><b>Préparé par</b>ARKT Conseil &middot; Avril 2026, mis à jour en décembre 2026</div>
+    </div>
+    <p class="codename">Le nom retenu est Halte. Cette plateforme a été écrite avant le choix du nom, sous le nom de travail « Maison Grignan ». Elle décrit les fondations de la marque Halte.</p>
+  </div>
+</header>
+
+<!-- ============ 01 CONTEXTE ============ -->
+<section>
+  <div class="wrap body">
+    <div class="section-head"><span class="num">01</span><div class="eyebrow">Le point de départ</div></div>
+    <h2>Donner une marque à <em>l'impalpable</em></h2>
+    <p class="lead">Une maison marseillaise consacrée au visage et au bien vieillir, pour les femmes et les hommes. La carte réunit Hydrafacial, OxyGeneo, luminothérapie, radiofréquence, Kobido et peeling, complétés pour le corps par l'épilation laser et la pressothérapie.</p>
+    <p>Les soins vendus ne portent pas de marque. La technologie est partagée par d'autres acteurs de la ville. La vraie valeur ne réside donc pas dans la machine, mais dans l'expérience qui l'entoure : la sensation, le lieu, le geste, l'émotion du moment. Tout l'enjeu consiste à rendre cette expérience visuellement et émotionnellement identifiable, à donner une signature à ce qui se ressent plus qu'il ne se montre.</p>
+    <p>Sur ce marché, à Marseille, l'acteur le plus visible occupe le registre de l'esthétique médicale : diagnostic, technologie de pointe, vocabulaire clinique. Un territoire entier reste libre : celui de la chaleur, de la lumière du Sud, de l'art de vivre et de l'hospitalité. C'est là que cette maison va s'installer.</p>
+    <p class="pull">On vient faire un soin du visage pour se sentir beau, et repartir en se sentant bien.</p>
+  </div>
+</section>
+
+<!-- ============ 02 MISSION ============ -->
+<section>
+  <div class="wrap body">
+    <div class="section-head"><span class="num">02</span><div class="eyebrow">Mission &middot; notre raison d'être</div></div>
+    <h2>Ce que nous <em>faisons</em>, et pourquoi</h2>
+    <p class="lead">La mission dit le métier et l'intention. Elle guide chaque décision, du recrutement au choix d'une bougie.</p>
+    <div class="statement">
+      <div class="eyebrow">Mission</div>
+      <p>Offrir à chacune et chacun le plus beau soin du visage de sa vie : la <em>précision</em> d'une expertise de pointe, vécue comme une <em>parenthèse solaire</em>, dans un lieu qui a la chaleur et la lumière du Sud.</p>
+    </div>
+    <p style="margin-top:34px;">Trois engagements portent cette mission au quotidien. Révéler l'éclat naturel de la peau par des gestes experts et mesurés, et l'accompagner à chaque âge. Faire du soin un moment d'art de vivre, sensoriel et généreux, dont on repart plus léger. Accueillir les femmes comme les hommes dans un lieu sans intimidation, où l'exigence technique se vit dans la douceur.</p>
+  </div>
+</section>
+
+<!-- ============ 03 VISION ============ -->
+<section>
+  <div class="wrap body">
+    <div class="section-head"><span class="num">03</span><div class="eyebrow">Vision &middot; notre horizon</div></div>
+    <h2>Là où nous <em>allons</em></h2>
+    <p class="lead">La vision fixe l'ambition à cinq ans. Elle est volontairement haute : ce lieu a vocation à essaimer.</p>
+    <div class="statement">
+      <div class="eyebrow">Vision</div>
+      <p>Devenir la référence du soin du visage d'exception en France : une <em>collection d'adresses confidentielles</em>, reconnaissables entre toutes, où la même signature de lumière et d'excellence se retrouve, de Marseille à chaque nouvelle ville.</p>
+    </div>
+    <p style="margin-top:34px;">Le modèle visé concilie deux exigences a priori opposées : l'exclusivité d'un lieu rare et la croissance d'un réseau. La réponse tient dans l'idée de <strong>maison</strong> : une signature forte, un standard d'excellence reproductible, et des adresses peu nombreuses, choisies, qui gardent partout le sentiment du privilège. Chaque ouverture enrichit la maison sans jamais la banaliser. La marque doit donc, dès aujourd'hui, se penser scalable et protégeable, bien au-delà de Marseille.</p>
+  </div>
+</section>
+
+<!-- ============ 04 VALEURS ============ -->
+<section>
+  <div class="wrap body">
+    <div class="section-head"><span class="num">04</span><div class="eyebrow">Valeurs &middot; notre tempérament</div></div>
+    <h2>Ce qui nous <em>anime</em></h2>
+    <p class="lead">Cinq valeurs héritées des fondatrices, traduites en attitudes concrètes que le client ressent à chaque visite.</p>
+    <div class="values">
+      <div class="value">
+        <div class="vk">Le travail bien fait</div>
+        <h3>L'exigence du geste</h3>
+        <p>Une expertise réelle, des protocoles maîtrisés, un résultat qui se voit sur la peau. L'excellence se prouve dans la justesse, sans esbroufe.</p>
+        <div class="proof"><b>Ça se voit :</b> formation continue, diagnostic soigné, finition irréprochable du lieu et du soin.</div>
+      </div>
+      <div class="value">
+        <div class="vk">La passion</div>
+        <h3>L'amour du métier</h3>
+        <p>On choisit ce métier par goût de la peau et du beau. Cette ferveur se transmet et se ressent dans chaque attention.</p>
+        <div class="proof"><b>Ça se voit :</b> conseils sincères, recommandations honnêtes, plaisir visible à recevoir.</div>
+      </div>
+      <div class="value">
+        <div class="vk">La bonne humeur</div>
+        <h3>La lumière en partage</h3>
+        <p>Les ondes positives du Sud. Un lieu qui réchauffe, où l'on sourit, où le soin rime avec légèreté.</p>
+        <div class="proof"><b>Ça se voit :</b> ambiance solaire, accueil chaleureux, ton enjoué et jamais guindé.</div>
+      </div>
+      <div class="value">
+        <div class="vk">Le partage &amp; la convivialité</div>
+        <h3>L'hospitalité méridionale</h3>
+        <p>Recevoir comme on reçoit chez soi, dans le Sud : avec générosité, attention et le sens du bon moment.</p>
+        <div class="proof"><b>Ça se voit :</b> rituel d'accueil, petites attentions, le client appelé par son prénom.</div>
+      </div>
+      <div class="value" style="grid-column:1 / -1;">
+        <div class="vk">Le fil conducteur</div>
+        <h3>Chic, mais jamais cliché</h3>
+        <p>Le Sud avec élégance et retenue. On évoque la lumière, la chaleur et l'art de vivre par la finesse plutôt que par les clichés provençaux faciles. L'exclusivité se dit à voix basse.</p>
+        <div class="proof"><b>Ça se voit :</b> esthétique épurée, palette solaire maîtrisée, aucun folklore appuyé.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 PROMESSE ============ -->
+<section>
+  <div class="wrap body">
+    <div class="section-head"><span class="num">05</span><div class="eyebrow">Promesse &middot; notre engagement client</div></div>
+    <h2>Ce que nous <em>promettons</em></h2>
+    <p class="lead">La promesse relie le bénéfice concret (la peau) au bénéfice émotionnel (l'humeur). C'est le contrat tacite avec le client.</p>
+    <div class="statement">
+      <div class="eyebrow">Promesse de marque</div>
+      <p>À chaque visite, la peau plus belle et l'esprit plus léger. La <em>précision</em> d'une expertise de pointe, la <em>douceur</em> d'un moment de lumière.</p>
+    </div>
+    <p style="margin-top:34px;">La promesse fonctionne sur deux registres complémentaires. Le registre rationnel rassure : un résultat visible, une expertise sérieuse, une technologie de premier plan. Le registre émotionnel séduit : une parenthèse sensorielle, une chaleur humaine, le plaisir de prendre soin de soi. C'est l'alliance des deux qui distingue la maison et justifie son positionnement haut de gamme.</p>
+  </div>
+</section>
+
+<!-- ============ 06 POSITIONNEMENT ============ -->
+<section>
+  <div class="wrap body">
+    <div class="section-head"><span class="num">06</span><div class="eyebrow">Positionnement</div></div>
+    <h2>La place que nous <em>occupons</em></h2>
+    <p class="lead">Un énoncé de positionnement, et la cartographie qui montre l'espace libre à conquérir.</p>
+    <div class="statement" style="background:linear-gradient(150deg,var(--terracotta) 0%,var(--terracotta-deep) 100%);">
+      <div class="eyebrow" style="color:#FBE6C9;">Énoncé de positionnement</div>
+      <p>Pour les femmes et les hommes exigeants qui veulent un soin du visage à la fois efficace et désirable, la maison est l'adresse confidentielle où l'<em>expertise technique de pointe</em> se vit dans la <em>chaleur et la lumière du Sud</em>. Là où d'autres traitent la peau comme un acte, nous en faisons un art de vivre.</p>
+    </div>
+
+    <h3 style="font-size:26px;margin:46px 0 4px;">L'espace de différenciation</h3>
+    <p>Deux axes structurent le marché local. L'axe horizontal oppose un registre clinique et expert à un registre sensoriel et art de vivre. L'axe vertical oppose une offre accessible et standardisée à une offre exclusive et confidentielle. Le concurrent le plus direct occupe le quart clinique. Le quart sensoriel et exclusif reste à prendre.</p>
+    <div class="map">
+      <div class="axis-x"></div><div class="axis-y"></div>
+      <div class="lab top">Exclusif &middot; confidentiel</div>
+      <div class="lab bottom">Accessible &middot; standardisé</div>
+      <div class="lab left">Sensoriel &middot; art de vivre</div>
+      <div class="lab right">Clinique &middot; médical</div>
+      <div class="dot us" style="left:27%;top:24%;">
+        <div class="pin"></div>
+        <div class="nm">Notre maison</div>
+        <div class="tg">Solaire &middot; haut de gamme</div>
+      </div>
+      <div class="dot them" style="left:74%;top:40%;">
+        <div class="pin"></div>
+        <div class="nm">Esthétique médicale</div>
+        <div class="tg">Type Innerskin</div>
+      </div>
+      <div class="dot them" style="left:62%;top:78%;">
+        <div class="pin" style="background:#A9967A;"></div>
+        <div class="nm" style="color:var(--ink-soft);">Instituts classiques</div>
+        <div class="tg">Offre généraliste</div>
+      </div>
+    </div>
+    <p style="font-size:13.5px;color:var(--ink-soft);margin-top:8px;">Lecture : la maison se place dans le quart haut-gauche, là où personne ne se tient à Marseille. Elle revendique le même niveau d'expertise que l'esthétique médicale, mais sur un terrain émotionnel inverse.</p>
+  </div>
+</section>
+
+<!-- ============ 07 CIBLES ============ -->
+<section>
+  <div class="wrap body">
+    <div class="section-head"><span class="num">07</span><div class="eyebrow">Cibles prioritaires</div></div>
+    <h2>À qui nous nous <em>adressons</em></h2>
+    <p class="lead">Trois cibles principales, réunies par un même profil : un pouvoir d'achat élevé et l'envie d'un beau qui se vit, pas seulement qui se consomme.</p>
+
+    <div class="persona">
+      <div class="who">
+        <div class="tag">Cible n°1</div>
+        <h3>La fidèle du beau</h3>
+        <div class="age">Femme &middot; 35-55 ans &middot; CSP++</div>
+      </div>
+      <div class="det">
+        <p>Active aisée du triangle d'or marseillais. Elle prend soin d'elle régulièrement et sait reconnaître la qualité d'un soin. <b>Elle veut le résultat ET l'expérience</b> : une peau visiblement plus belle, dans un lieu où elle se sent reçue et choyée.</p>
+        <p>Sensible à la confidentialité, à l'esthétique du lieu, au conseil personnalisé. Prescriptrice naturelle auprès de son cercle.</p>
+      </div>
+    </div>
+
+    <div class="persona">
+      <div class="who">
+        <div class="tag">Cible n°2</div>
+        <h3>L'homme soigné</h3>
+        <div class="age">Homme &middot; 35-55 ans &middot; CSP++</div>
+      </div>
+      <div class="det">
+        <p>Cadre, dirigeant ou indépendant qui prend soin de lui sans vouloir l'afficher. <b>Il cherche l'efficacité et la discrétion</b>, dans un lieu non genré, élégant et rassurant, loin des codes féminins de l'institut classique.</p>
+        <p>Il vient pour un résultat net (teint, fermeté, fatigue) et reste pour l'attention et le calme. Cible à fort potentiel, encore peu adressée par la concurrence.</p>
+      </div>
+    </div>
+
+    <div class="persona">
+      <div class="who">
+        <div class="tag">Cible n°3</div>
+        <h3>La jeune prescriptrice</h3>
+        <div class="age">28-40 ans &middot; urbaine connectée</div>
+      </div>
+      <div class="det">
+        <p>Active urbaine influente sur les réseaux. <b>Elle choisit aussi le lieu pour ce qu'il raconte</b> : un cadre photogénique, une expérience qu'on a envie de partager, une marque désirable.</p>
+        <p>Moteur de visibilité et de bouche-à-oreille. C'est elle qui transforme l'expérience en contenu et la maison en adresse que l'on s'échange.</p>
+      </div>
+    </div>
+
+    <p style="margin-top:24px;font-size:14.5px;color:var(--ink-soft);">Cibles secondaires : le cadeau d'exception (offrir un soin signature), la clientèle de passage haut de gamme (hôtellerie, événements), et à terme les futurs franchisés séduits par la force de la marque.</p>
+  </div>
+</section>
+
+<!-- ============ 08 DIFFÉRENCIATION ============ -->
+<section>
+  <div class="wrap body">
+    <div class="section-head"><span class="num">08</span><div class="eyebrow">Axes de différenciation</div></div>
+    <h2>Ce qui nous rend <em>unique</em></h2>
+    <p class="lead">Cinq partis pris qui, ensemble, rendent la maison difficilement copiable.</p>
+    <div class="diff">
+      <div class="row"><div class="n">1</div><div><h3>L'expertise sans la blouse</h3><p>Le même sérieux technique que l'esthétique médicale, exprimé dans un vocabulaire sensoriel et chaleureux. La compétence se prouve par la justesse, pas par le jargon clinique.</p></div></div>
+      <div class="row"><div class="n">2</div><div><h3>L'expérience comme produit</h3><p>Puisque le soin ne porte pas de marque, c'est l'expérience qui devient le produit : une signature sensorielle complète (lumière, son, parfum, geste) que l'on ne trouve nulle part ailleurs.</p></div></div>
+      <div class="row"><div class="n">3</div><div><h3>La lumière du Sud</h3><p>Un territoire émotionnel propre : la Provence, l'art de vivre, les souvenirs d'enfance, la chaleur. Un imaginaire que la concurrence clinique ne peut pas revendiquer.</p></div></div>
+      <div class="row"><div class="n">4</div><div><h3>L'exclusivité réplicable</h3><p>Le modèle de la collection d'adresses confidentielles : rare partout, présent dans plusieurs villes. Le privilège conservé à grande échelle.</p></div></div>
+      <div class="row"><div class="n">5</div><div><h3>La mixité assumée</h3><p>Un lieu pensé pour les femmes comme pour les hommes, sans codes excluants. Un espace neutre et élégant qui élargit naturellement la clientèle.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 TON OF VOICE ============ -->
+<section>
+  <div class="wrap body">
+    <div class="section-head"><span class="num">09</span><div class="eyebrow">Ton of voice</div></div>
+    <h2>Comment nous <em>parlons</em></h2>
+    <p class="lead">Une voix de marque qui dit l'expertise sans froideur et la chaleur sans naïveté. Quatre principes, puis les règles concrètes.</p>
+
+    <div class="tone">
+      <div class="t"><h3>Solaire</h3><p>Chaleureux, lumineux, généreux. On réchauffe le ton, on évite tout ce qui sonne froid, médical ou impersonnel.</p></div>
+      <div class="t"><h3>Expert</h3><p>Précis et sûr de lui. On affirme la maîtrise par des mots justes et concrets, jamais par l'accumulation de termes techniques.</p></div>
+      <div class="t"><h3>Sensoriel</h3><p>On fait ressentir avant d'expliquer. On évoque la peau, la lumière, la texture, l'instant. La marque se vit, donc elle se raconte.</p></div>
+      <div class="t"><h3>Élégant</h3><p>Épuré et retenu. Des phrases simples, une économie de mots. Le luxe parle à voix basse et ne sur-promet jamais.</p></div>
+    </div>
+
+    <div class="dodont">
+      <div class="col do">
+        <h4>À faire</h4>
+        <ul>
+          <li>Parler de soin, de geste, de rituel, d'éclat, de lumière</li>
+          <li>Mettre la sensation et le résultat avant la machine</li>
+          <li>Tutoyer le plaisir, garder un sourire dans la voix</li>
+          <li>Évoquer le Sud par touches fines et sensorielles</li>
+          <li>Affirmer l'expertise avec calme et précision</li>
+        </ul>
+      </div>
+      <div class="col dont">
+        <h4>À éviter</h4>
+        <ul>
+          <li>Le champ lexical médical : traitement, patient, acte, diagnostic clinique</li>
+          <li>Le mot « studio » (générique et déjà occupé par la concurrence)</li>
+          <li>Les clichés provençaux appuyés (cigale, lavande, pastis, accent)</li>
+          <li>La surenchère promotionnelle et les superlatifs creux</li>
+          <li>Le jargon technique non traduit pour le client</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lexique">
+      <div class="box yes">
+        <h4>Notre vocabulaire</h4>
+        <div class="chips">
+          <span class="chip">éclat</span><span class="chip">lumière</span><span class="chip">peau</span><span class="chip">soin</span><span class="chip">geste</span><span class="chip">rituel</span><span class="chip">parenthèse</span><span class="chip">révéler</span><span class="chip">sublimer</span><span class="chip">maison</span><span class="chip">Sud</span><span class="chip">chaleur</span><span class="chip">signature</span><span class="chip">expertise</span><span class="chip">précision</span>
+        </div>
+      </div>
+      <div class="box no">
+        <h4>Les mots qu'on s'interdit</h4>
+        <div class="chips">
+          <span class="chip">traitement</span><span class="chip">patient</span><span class="chip">acte</span><span class="chip">clinique</span><span class="chip">studio</span><span class="chip">cabinet</span><span class="chip">machine</span><span class="chip">anti-âge</span><span class="chip">low cost</span><span class="chip">promo</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size:24px;margin:42px 0 0;">La voix en action</h3>
+    <div class="ba">
+      <div class="pair">
+        <div class="cell bad"><span class="mk">Trop clinique</span>« Nos traitements anti-âge ciblent le relâchement cutané grâce à une technologie médicale. »</div>
+        <div class="cell good"><span class="mk">Notre voix</span>« Un geste expert pour réveiller l'éclat de votre peau et lui rendre sa lumière. »</div>
+      </div>
+      <div class="pair">
+        <div class="cell bad"><span class="mk">Trop cliché</span>« Sous le soleil de Provence, venez profiter de la dolce vita dans notre studio beauté. »</div>
+        <div class="cell good"><span class="mk">Notre voix</span>« Une parenthèse de lumière au cœur de Marseille. Le temps d'un soin, le Sud sur la peau. »</div>
+      </div>
+      <div class="pair">
+        <div class="cell bad"><span class="mk">Trop plat</span>« Prenez rendez-vous pour votre soin du visage. Résultats garantis. »</div>
+        <div class="cell good"><span class="mk">Notre voix</span>« Offrez-vous le plus beau soin du visage de votre vie. On vous attend. »</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 SYNTHÈSE ============ -->
+<section>
+  <div class="wrap body">
+    <div class="section-head"><span class="num">10</span><div class="eyebrow">Synthèse</div></div>
+    <h2>La plateforme en <em>une page</em></h2>
+    <p class="lead">L'essentiel à garder en tête, du cœur de la marque à son expression visible.</p>
+    <div class="pyr">
+      <div class="lvl l1"><span class="k">Raison d'être</span><span class="v">Le plus beau soin du visage de sa vie, vécu comme une parenthèse solaire.</span></div>
+      <div class="lvl l2"><span class="k">Promesse</span><span class="v">La peau plus belle, l'esprit plus léger. Expertise de pointe, douceur du Sud.</span></div>
+      <div class="lvl l3"><span class="k">Positionnement</span><span class="v">L'adresse confidentielle où l'expertise se vit dans la chaleur et la lumière.</span></div>
+      <div class="lvl l4"><span class="k">Valeurs</span><span class="v">Exigence du geste &middot; Amour du métier &middot; Lumière en partage &middot; Hospitalité &middot; Chic sans cliché</span></div>
+      <div class="lvl l4"><span class="k">Ton of voice</span><span class="v">Solaire &middot; Expert &middot; Sensoriel &middot; Élégant</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="sig">ARKT Conseil</div>
+      <h3>Donnons une marque à la lumière.</h3>
+    </div>
+    <div class="c">
+      Arthur Barret<br>
+      <a href="mailto:arthur@arkt-conseil.com">arthur@arkt-conseil.com</a><br>
+      <a href="https://www.arkt-conseil.com">www.arkt-conseil.com</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
