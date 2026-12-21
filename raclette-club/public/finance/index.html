@@ -210,18 +210,19 @@
   function renderReglement(R, site, p) {
     const row = (l, v, cls) => `<tr class="${cls || ''}"><td>${l}</td><td class="num">${eur(v)}</td></tr>`;
     const onsite = R.onsite_cents;
-    const S = site + onsite, base = Math.round(S / (1 + p.vat_rate)), vat = S - base;
+    const S = site + onsite, base = Math.round(S / (1 + p.vat_rate));
+    const siteHt = Math.round(site / (1 + p.vat_rate)), siteVat = site - siteHt;
     const lic = Math.round(base * p.licence_share), fee = Math.round(base * p.platform_share), lmHt = lic + fee, lmVat = Math.round(lmHt * p.vat_services), lmTtc = lmHt + lmVat;
     return `<h2 class="sec">Règlement La Fine Équipe <small>services du ${dm(R.from)} au ${dm(R.until)} inclus</small></h2>
     <div class="grid g3">
       <div class="card"><div class="lbl">Site La Meulerie (encaissé)</div><div class="val">${eur(site)}</div><div class="sub">TTC</div></div>
       <div class="card"><div class="lbl">C.A. sur place La Fine Équipe</div><div class="val">${eur(onsite)}</div><div class="sub">TTC · transmis par Adrien</div></div>
-      <div class="card y"><div class="lbl">Total</div><div class="val">${eur(S)}</div><div class="sub">TTC · ${eur(base)} HT</div></div>
+      <div class="card y"><div class="lbl">Total (base des commissions)</div><div class="val">${eur(S)}</div><div class="sub">TTC · ${eur(base)} HT</div></div>
     </div>
     <div class="grid g3" style="margin-top:12px">
-      <div class="card"><div class="lbl">La Fine Équipe facture La Meulerie (100 %)</div><table class="inv" style="margin-top:8px"><tbody>${row('Base HT', base) + row(`TVA ${pct(p.vat_rate)}`, vat) + row('Total TTC', S, 'tot')}</tbody></table></div>
-      <div class="card"><div class="lbl">La Meulerie facture La Fine Équipe (${pct(p.licence_share)} + ${pct(p.platform_share)})</div><table class="inv" style="margin-top:8px"><tbody>${row(`Licence ${pct(p.licence_share)} du HT`, lic) + row(`Refacturation frais paiement ${pct(p.platform_share)} du HT`, fee) + row('Sous-total HT', lmHt) + row(`TVA ${pct(p.vat_services)}`, lmVat) + row('Total TTC', lmTtc, 'tot')}</tbody></table></div>
-      <div class="card b"><div class="lbl">Solde dû à La Fine Équipe (90 %)</div><table class="inv" style="margin-top:8px"><tbody>${row(`${eur(S)} − ${eur(lmTtc)}`, S - lmTtc) + row('Déjà encaissé sur place', -onsite) + row('Virement TTC', S - lmTtc - onsite, 'tot')}</tbody></table></div>
+      <div class="card"><div class="lbl">La Fine Équipe facture La Meulerie (encaissé site)</div><table class="inv" style="margin-top:8px"><tbody>${row('Base HT', siteHt) + row(`TVA ${pct(p.vat_rate)}`, siteVat) + row('Total TTC', site, 'tot')}</tbody></table></div>
+      <div class="card"><div class="lbl">La Meulerie facture La Fine Équipe (${pct(p.licence_share)} + ${pct(p.platform_share)} du total HT)</div><table class="inv" style="margin-top:8px"><tbody>${row(`Licence ${pct(p.licence_share)} du HT`, lic) + row(`Refacturation frais paiement ${pct(p.platform_share)} du HT`, fee) + row('Sous-total HT', lmHt) + row(`TVA ${pct(p.vat_services)}`, lmVat) + row('Total TTC', lmTtc, 'tot')}</tbody></table></div>
+      <div class="card b"><div class="lbl">Virement à La Fine Équipe</div><table class="inv" style="margin-top:8px"><tbody>${row('Facture La Fine Équipe TTC', site) + row('Facture La Meulerie TTC', -lmTtc) + row('Virement TTC', site - lmTtc, 'tot')}</tbody></table></div>
     </div>`;
   }
   function renderInvoices(which) {
