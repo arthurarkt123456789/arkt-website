@@ -1056,3 +1056,14 @@ body, .page { color: #3A2A20; }
 .g-well .soin-card__cat { color: rgba(255,243,218,.92); }
 @media (max-width: 1100px) { .soins__grid--all { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .soins__grid--all { grid-template-columns: 1fr; } }
+
+/* ---------- Largeur de contenu : 1240 px maximum, centré, marges égales ---------- */
+:root { --contenu: min(1240px, calc(100vw - 2 * clamp(20px, 4vw, 56px))); }
+.s-concerns__head, .s-concerns__cta, .needs, .soins__head, .soins__grid--all, .soins__note {
+  width: var(--contenu); max-width: none; margin-left: auto; margin-right: auto; padding-left: 0; padding-right: 0; box-sizing: border-box;
+}
+.soins__head { margin-bottom: clamp(36px,5vw,64px); }
+.s-soins { padding-left: 0; padding-right: 0; }
+.needs__list { width: calc(46% - 12px); }
+.need__body { left: calc(46% + 40px); right: 0; }
+@media (max-width: 819px) { .needs__list { width: 100%; } }
