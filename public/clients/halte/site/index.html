@@ -193,69 +193,79 @@
       <div class="s-concerns__head" data-reveal>
         <p class="eyebrow">Ce qui vous amène</p>
       </div>
-      <div class="s-concerns__track-wrap" id="concerns-track-wrap">
-        <div class="s-concerns__track">
-          <div class="concern">
-            <span class="concern__num">01 · Éclat</span>
-            <h3 class="concern__title">Le teint terne</h3>
-            <p class="concern__text">Votre peau a perdu sa lumière sans que vous sachiez vraiment quand. On lui redonne de l’éclat, et il revient au fil des séances.</p>
-            <span class="concern__tags"><span class="concern__tag">Hydrafacial</span><span class="concern__tag">OxyGeneo</span><span class="concern__tag">Luminothérapie</span></span>
-          </div>
-          <div class="concern">
-            <span class="concern__num">02 · Éclat</span>
-            <h3 class="concern__title">La peau qui tire</h3>
-            <p class="concern__text">Tiraillements, inconfort, une peau qui a soif. Le soin l’hydrate en profondeur. Vous la sentez plus souple et plus confortable.</p>
-            <span class="concern__tags"><span class="concern__tag">Hydrafacial</span><span class="concern__tag">OxyGeneo</span></span>
-          </div>
-          <div class="concern">
-            <span class="concern__num">03 · Peau nette</span>
-            <h3 class="concern__title">Les pores dilatés</h3>
-            <p class="concern__text">Des pores plus visibles, un grain de peau irrégulier. La peau est nettoyée en profondeur, tout en douceur, et le grain s’affine progressivement.</p>
-            <span class="concern__tags"><span class="concern__tag">Hydrafacial</span><span class="concern__tag">Peeling</span></span>
-          </div>
-          <div class="concern">
-            <span class="concern__num">04 · Peau nette</span>
-            <h3 class="concern__title">Les taches</h3>
-            <p class="concern__text">Marques, teint irrégulier. Le peeling renouvelle la surface de la peau et le teint s’unifie au fil des séances. Lisa ou Barbara vous dit comment la protéger du soleil ensuite.</p>
-            <span class="concern__tags"><span class="concern__tag">Peeling</span></span>
-          </div>
-          <div class="concern">
-            <span class="concern__num">05 · Peau nette</span>
-            <h3 class="concern__title">La peau réactive</h3>
-            <p class="concern__text">Rougeurs, petits inconforts, une peau qui réagit vite. La luminothérapie l’apaise en douceur.</p>
-            <span class="concern__tags"><span class="concern__tag">Luminothérapie</span></span>
-          </div>
-          <div class="concern">
-            <span class="concern__num">06 · Bien vieillir</span>
-            <h3 class="concern__title">L’air fatigué</h3>
-            <p class="concern__text">Les traits tirés, la mine grise des semaines trop longues. Le Kobido détend le visage et vous repartez la mine reposée.</p>
-            <span class="concern__tags"><span class="concern__tag">Kobido</span><span class="concern__tag">OxyGeneo</span></span>
-          </div>
-          <div class="concern">
-            <span class="concern__num">07 · Bien vieillir</span>
-            <h3 class="concern__title">Les premiers signes de l’âge</h3>
-            <p class="concern__text">Une ride d’expression qui s’installe, un contour un peu moins net. On accompagne votre peau pour qu’elle vieillisse bien, à votre rythme.</p>
-            <span class="concern__tags"><span class="concern__tag">Radiofréquence</span><span class="concern__tag">Kobido</span></span>
-          </div>
-          <div class="concern">
-            <span class="concern__num">08 · Bien vieillir</span>
-            <h3 class="concern__title">La perte de fermeté</h3>
-            <p class="concern__text">L’ovale du visage se relâche un peu. La radiofréquence travaille la fermeté, et la qualité de peau s’améliore progressivement.</p>
-            <span class="concern__tags"><span class="concern__tag">Radiofréquence</span></span>
-          </div>
-          <div class="concern">
-            <span class="concern__num">09 · Le corps</span>
-            <h3 class="concern__title">Les jambes lourdes</h3>
-            <p class="concern__text">Une journée debout, des jambes qui pèsent le soir. La pressothérapie les draine en douceur et elles retrouvent de la légèreté.</p>
-            <span class="concern__tags"><span class="concern__tag">Pressothérapie</span></span>
-          </div>
-          <div class="concern">
-            <span class="concern__num">10 · Le corps</span>
-            <h3 class="concern__title">Les poils</h3>
-            <p class="concern__text">Le rasoir, la cire, la repousse. L’épilation laser vous en libère peu à peu, séance après séance.</p>
-            <span class="concern__tags"><span class="concern__tag">Épilation laser</span></span>
-          </div>
-        </div>
+      <div class="needs" id="needs">
+        <ul class="needs__list" role="tablist">
+          <li class="need is-active">
+            <button class="need__btn" type="button" role="tab" aria-selected="true"><span class="need__cat">Éclat</span><span class="need__title">Le teint terne</span><span class="need__plus" aria-hidden="true"></span></button>
+            <div class="need__body" role="tabpanel">
+              <p class="need__text">Votre peau a perdu sa lumière sans que vous sachiez vraiment quand. On lui redonne de l’éclat, et il revient au fil des séances.</p>
+              <p class="need__soins"><span>Les soins</span><a href="#prestations">Hydrafacial</a><a href="#prestations">OxyGeneo</a><a href="#prestations">Luminothérapie</a></p>
+            </div>
+          </li>
+          <li class="need">
+            <button class="need__btn" type="button" role="tab" aria-selected="false"><span class="need__cat">Éclat</span><span class="need__title">La peau qui tire</span><span class="need__plus" aria-hidden="true"></span></button>
+            <div class="need__body" role="tabpanel">
+              <p class="need__text">Tiraillements, inconfort, une peau qui a soif. Le soin l’hydrate en profondeur. Vous la sentez plus souple et plus confortable.</p>
+              <p class="need__soins"><span>Les soins</span><a href="#prestations">Hydrafacial</a><a href="#prestations">OxyGeneo</a></p>
+            </div>
+          </li>
+          <li class="need">
+            <button class="need__btn" type="button" role="tab" aria-selected="false"><span class="need__cat">Peau nette</span><span class="need__title">Les pores dilatés</span><span class="need__plus" aria-hidden="true"></span></button>
+            <div class="need__body" role="tabpanel">
+              <p class="need__text">Des pores plus visibles, un grain de peau irrégulier. La peau est nettoyée en profondeur, tout en douceur, et le grain s’affine progressivement.</p>
+              <p class="need__soins"><span>Les soins</span><a href="#prestations">Hydrafacial</a><a href="#prestations">Peeling</a></p>
+            </div>
+          </li>
+          <li class="need">
+            <button class="need__btn" type="button" role="tab" aria-selected="false"><span class="need__cat">Peau nette</span><span class="need__title">Les taches</span><span class="need__plus" aria-hidden="true"></span></button>
+            <div class="need__body" role="tabpanel">
+              <p class="need__text">Marques, teint irrégulier. Le peeling renouvelle la surface de la peau et le teint s’unifie au fil des séances. Lisa ou Barbara vous dit comment la protéger du soleil ensuite.</p>
+              <p class="need__soins"><span>Les soins</span><a href="#prestations">Peeling</a></p>
+            </div>
+          </li>
+          <li class="need">
+            <button class="need__btn" type="button" role="tab" aria-selected="false"><span class="need__cat">Peau nette</span><span class="need__title">La peau réactive</span><span class="need__plus" aria-hidden="true"></span></button>
+            <div class="need__body" role="tabpanel">
+              <p class="need__text">Rougeurs, petits inconforts, une peau qui réagit vite. La luminothérapie l’apaise en douceur.</p>
+              <p class="need__soins"><span>Les soins</span><a href="#prestations">Luminothérapie</a></p>
+            </div>
+          </li>
+          <li class="need">
+            <button class="need__btn" type="button" role="tab" aria-selected="false"><span class="need__cat">Bien vieillir</span><span class="need__title">L’air fatigué</span><span class="need__plus" aria-hidden="true"></span></button>
+            <div class="need__body" role="tabpanel">
+              <p class="need__text">Les traits tirés, la mine grise des semaines trop longues. Le Kobido détend le visage et vous repartez la mine reposée.</p>
+              <p class="need__soins"><span>Les soins</span><a href="#prestations">Kobido</a><a href="#prestations">OxyGeneo</a></p>
+            </div>
+          </li>
+          <li class="need">
+            <button class="need__btn" type="button" role="tab" aria-selected="false"><span class="need__cat">Bien vieillir</span><span class="need__title">Les premiers signes de l’âge</span><span class="need__plus" aria-hidden="true"></span></button>
+            <div class="need__body" role="tabpanel">
+              <p class="need__text">Une ride d’expression qui s’installe, un contour un peu moins net. On accompagne votre peau pour qu’elle vieillisse bien, à votre rythme.</p>
+              <p class="need__soins"><span>Les soins</span><a href="#prestations">Radiofréquence</a><a href="#prestations">Kobido</a></p>
+            </div>
+          </li>
+          <li class="need">
+            <button class="need__btn" type="button" role="tab" aria-selected="false"><span class="need__cat">Bien vieillir</span><span class="need__title">La perte de fermeté</span><span class="need__plus" aria-hidden="true"></span></button>
+            <div class="need__body" role="tabpanel">
+              <p class="need__text">L’ovale du visage se relâche un peu. La radiofréquence travaille la fermeté, et la qualité de peau s’améliore progressivement.</p>
+              <p class="need__soins"><span>Les soins</span><a href="#prestations">Radiofréquence</a></p>
+            </div>
+          </li>
+          <li class="need">
+            <button class="need__btn" type="button" role="tab" aria-selected="false"><span class="need__cat">Le corps</span><span class="need__title">Les jambes lourdes</span><span class="need__plus" aria-hidden="true"></span></button>
+            <div class="need__body" role="tabpanel">
+              <p class="need__text">Une journée debout, des jambes qui pèsent le soir. La pressothérapie les draine en douceur et elles retrouvent de la légèreté.</p>
+              <p class="need__soins"><span>Les soins</span><a href="#prestations">Pressothérapie</a></p>
+            </div>
+          </li>
+          <li class="need">
+            <button class="need__btn" type="button" role="tab" aria-selected="false"><span class="need__cat">Le corps</span><span class="need__title">Les poils</span><span class="need__plus" aria-hidden="true"></span></button>
+            <div class="need__body" role="tabpanel">
+              <p class="need__text">Le rasoir, la cire, la repousse. L’épilation laser vous en libère peu à peu, séance après séance.</p>
+              <p class="need__soins"><span>Les soins</span><a href="#prestations">Épilation laser</a></p>
+            </div>
+          </li>
+        </ul>
       </div>
       <div class="s-concerns__cta" data-reveal>
         <a class="cta--link" href="#reserver">Vous vous reconnaissez ? Prenez rendez-vous <span>→</span></a>
@@ -263,68 +273,63 @@
     </section>
 
     <!-- ===================== HALTE / PRESTATIONS ===================== -->
-    <section class="s-presta" id="prestations" data-screen-label="Halte / Prestations">
-      <div class="presta-stage">
-        <figure class="presta-photo">
-          <img src="assets/skin.png" alt="Portrait, peau lumineuse" />
-        </figure>
-
-        <div class="presta-intro">
-          <p class="eyebrow eyebrow--muted">Ce qu’est Halte</p>
-          <h3 class="s-presta__h">Une maison consacrée au visage et au bien vieillir.</h3>
-          <p class="s-presta__p">Des soins choisis pour ce qu’ils changent sur votre peau, classés selon ce dont elle a besoin. L’épilation laser et la pressothérapie complètent la carte pour le corps. Peu de rendez-vous chaque jour, pour que ce moment soit vraiment le vôtre.</p>
-        </div>
-
-        <div class="presta-list">
-          <p class="eyebrow eyebrow--muted-mb">Les soins</p>
-          <p class="presta__group">Éclat et hydratation</p>
-          <a class="presta" href="#reserver">
-            <span class="presta__num">01</span>
-            <span class="presta__body"><span class="presta__name">Hydrafacial</span></span>
-            <span class="presta__dur">à partir de 00 €</span>
-          </a>
-          <a class="presta" href="#reserver">
-            <span class="presta__num">02</span>
-            <span class="presta__body"><span class="presta__name">Oxygénant · OxyGeneo</span></span>
-            <span class="presta__dur">à partir de 00 €</span>
-          </a>
-          <a class="presta" href="#reserver">
-            <span class="presta__num">03</span>
-            <span class="presta__body"><span class="presta__name">Luminothérapie</span></span>
-            <span class="presta__dur">00 €</span>
-          </a>
-          <p class="presta__group">Grain de peau et taches</p>
-          <a class="presta" href="#reserver">
-            <span class="presta__num">04</span>
-            <span class="presta__body"><span class="presta__name">Peeling</span></span>
-            <span class="presta__dur">à partir de 00 €</span>
-          </a>
-          <p class="presta__group">Bien vieillir · wellaging</p>
-          <a class="presta" href="#reserver">
-            <span class="presta__num">05</span>
-            <span class="presta__body"><span class="presta__name">Radiofréquence</span></span>
-            <span class="presta__dur">à partir de 00 €</span>
-          </a>
-          <a class="presta" href="#reserver">
-            <span class="presta__num">06</span>
-            <span class="presta__body"><span class="presta__name">Kobido</span></span>
-            <span class="presta__dur">00 €</span>
-          </a>
-          <p class="presta__group">Le corps</p>
-          <a class="presta" href="#reserver">
-            <span class="presta__num">07</span>
-            <span class="presta__body"><span class="presta__name">Épilation laser</span></span>
-            <span class="presta__dur">à partir de 00 €</span>
-          </a>
-          <a class="presta" href="#reserver">
-            <span class="presta__num">08</span>
-            <span class="presta__body"><span class="presta__name">Pressothérapie</span></span>
-            <span class="presta__dur">00 €</span>
-          </a>
-
-          <p class="presta__foot">Le détail des soins et des tarifs sur ce site ou en boutique · Chaque premier soin commence par un diagnostic</p>
-        </div>
+    <section class="s-presta s-soins" id="prestations" data-screen-label="Les soins">
+      <div class="soins__head" data-reveal>
+        <p class="eyebrow eyebrow--muted">Les soins</p>
+        <h3 class="s-presta__h">Une maison consacrée au visage et au bien vieillir.</h3>
+        <p class="s-presta__p">Des soins choisis pour ce qu’ils changent sur votre peau, classés selon ce dont elle a besoin. L’épilation laser et la pressothérapie complètent la carte pour le corps.</p>
       </div>
+      <div class="soins__grid soins__grid--all" data-reveal>
+          <a class="soin-card g-eclat" href="#reserver">
+            <span class="soin-card__band"><span class="soin-card__cat">Éclat et hydratation</span></span>
+            <span class="soin-card__name">Hydrafacial</span>
+            <span class="soin-card__why">Pour une peau nette, hydratée et un teint éclatant.</span>
+            <span class="soin-card__foot"><span class="soin-card__price">à partir de 00 €</span><span class="soin-card__go">Réserver →</span></span>
+          </a>
+          <a class="soin-card g-eclat" href="#reserver">
+            <span class="soin-card__band"><span class="soin-card__cat">Éclat et hydratation</span></span>
+            <span class="soin-card__name">Oxygénant · OxyGeneo</span>
+            <span class="soin-card__why">Pour oxygéner la peau et raviver un teint fatigué.</span>
+            <span class="soin-card__foot"><span class="soin-card__price">à partir de 00 €</span><span class="soin-card__go">Réserver →</span></span>
+          </a>
+          <a class="soin-card g-eclat" href="#reserver">
+            <span class="soin-card__band"><span class="soin-card__cat">Éclat et hydratation</span></span>
+            <span class="soin-card__name">Luminothérapie</span>
+            <span class="soin-card__why">Pour apaiser la peau et lui rendre sa lumière.</span>
+            <span class="soin-card__foot"><span class="soin-card__price">00 €</span><span class="soin-card__go">Réserver →</span></span>
+          </a>
+          <a class="soin-card g-grain" href="#reserver">
+            <span class="soin-card__band"><span class="soin-card__cat">Grain de peau et taches</span></span>
+            <span class="soin-card__name">Peeling</span>
+            <span class="soin-card__why">Pour affiner le grain de peau et unifier le teint.</span>
+            <span class="soin-card__foot"><span class="soin-card__price">à partir de 00 €</span><span class="soin-card__go">Réserver →</span></span>
+          </a>
+          <a class="soin-card g-well" href="#reserver">
+            <span class="soin-card__band"><span class="soin-card__cat">Bien vieillir · wellaging</span></span>
+            <span class="soin-card__name">Radiofréquence</span>
+            <span class="soin-card__why">Pour une peau plus ferme et plus tonique.</span>
+            <span class="soin-card__foot"><span class="soin-card__price">à partir de 00 €</span><span class="soin-card__go">Réserver →</span></span>
+          </a>
+          <a class="soin-card g-well" href="#reserver">
+            <span class="soin-card__band"><span class="soin-card__cat">Bien vieillir · wellaging</span></span>
+            <span class="soin-card__name">Kobido</span>
+            <span class="soin-card__why">Pour détendre les traits et tonifier le visage.</span>
+            <span class="soin-card__foot"><span class="soin-card__price">00 €</span><span class="soin-card__go">Réserver →</span></span>
+          </a>
+          <a class="soin-card g-corps" href="#reserver">
+            <span class="soin-card__band"><span class="soin-card__cat">Le corps</span></span>
+            <span class="soin-card__name">Épilation laser</span>
+            <span class="soin-card__why">Pour une peau nette, libérée du rasoir et de la cire.</span>
+            <span class="soin-card__foot"><span class="soin-card__price">à partir de 00 €</span><span class="soin-card__go">Réserver →</span></span>
+          </a>
+          <a class="soin-card g-corps" href="#reserver">
+            <span class="soin-card__band"><span class="soin-card__cat">Le corps</span></span>
+            <span class="soin-card__name">Pressothérapie</span>
+            <span class="soin-card__why">Pour des jambes légères et un vrai moment de détente.</span>
+            <span class="soin-card__foot"><span class="soin-card__price">00 €</span><span class="soin-card__go">Réserver →</span></span>
+          </a>
+      </div>
+      <p class="soins__note">Le détail des soins et des tarifs sur ce site ou en boutique · Chaque premier soin commence par un diagnostic</p>
     </section>
 
     <!-- ===================== DIAGNOSTIC ===================== -->

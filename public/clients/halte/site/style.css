@@ -985,3 +985,74 @@ body, .page { color: #3A2A20; }
 }
 .gate__sub { margin: -10px 0 0; font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: #FFED9F; opacity: .85; }
 .hero__base { flex-basis: 100%; text-align: center; color: #F3EDE0; letter-spacing: .3em; }
+
+/* ---------- Les soins : cartes par besoin (remplace la séquence épinglée) ---------- */
+.s-soins { padding: clamp(70px,9vw,130px) clamp(20px,4vw,56px); }
+.soins__head { max-width: 760px; margin-bottom: clamp(36px,5vw,64px); display: flex; flex-direction: column; gap: 18px; }
+.soins__group { margin-bottom: clamp(30px,4vw,48px); }
+.soins__label { margin: 0 0 14px; font-family: Sora, Helvetica, sans-serif; font-weight: 500; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #AE3D14; }
+.soins__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: clamp(12px,1.4vw,20px); }
+.soin-card {
+  display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: #3A2A20;
+  background: #FDF9F3; border-radius: 14px; overflow: hidden; padding: 0 22px 20px;
+  box-shadow: 0 1px 0 rgba(58,42,32,.06), 0 18px 40px -28px rgba(174,61,20,.45);
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease;
+}
+.soin-card:hover { transform: translateY(-4px); box-shadow: 0 1px 0 rgba(58,42,32,.06), 0 26px 50px -26px rgba(174,61,20,.55); }
+.soin-card__band { display: block; height: 92px; margin: 0 -22px 6px; }
+.g-eclat .soin-card__band { background: linear-gradient(120deg, #FFED9F 0%, #E3B178 55%, #DD7C3E 100%); }
+.g-grain .soin-card__band { background: linear-gradient(120deg, #EDD6B0 0%, #DD7C3E 100%); }
+.g-well  .soin-card__band { background: linear-gradient(120deg, #E3B178 0%, #DD7C3E 45%, #AE3D14 100%); }
+.g-corps .soin-card__band { background: linear-gradient(120deg, #D2E5E8 0%, #FFED9F 100%); }
+.soin-card__name { font-family: Sora, Helvetica, sans-serif; font-weight: 500; font-size: clamp(20px,1.7vw,25px); line-height: 1.15; color: #AE3D14; }
+.soin-card__why { font-family: Sora, Helvetica, sans-serif; font-weight: 400; font-size: 15px; line-height: 1.55; color: #4A372A; flex: 1; }
+.soin-card__foot { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-top: 12px; border-top: 1px solid rgba(174,61,20,.18);
+  font-family: Sora, Helvetica, sans-serif; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; }
+.soin-card__price { color: #3A2A20; }
+.soin-card__go { color: #AE3D14; font-weight: 500; }
+.soins__note { margin: clamp(10px,2vw,24px) 0 0; font-family: Sora, Helvetica, sans-serif; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: #AE3D14; opacity: .75; line-height: 1.7; }
+
+/* ---------- Ce qui vous amène : présentation en liste, panneau qui s'ouvre en fondu ---------- */
+.needs { position: relative; padding: 0 var(--gouttiere); min-height: clamp(440px, 46vw, 560px); }
+.needs__list { list-style: none; margin: 0; padding: 0; width: calc(48% - var(--gouttiere)); border-top: 1px solid rgba(174,61,20,.18); }
+.need { border-bottom: 1px solid rgba(174,61,20,.18); }
+.need__btn { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 110px 1fr 18px; align-items: baseline; gap: 14px; padding: 15px 0; }
+.need__cat { font-family: Sora, Helvetica, sans-serif; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: #9F9459; }
+.need__title { font-family: Sora, Helvetica, sans-serif; font-weight: 400; font-size: clamp(18px,1.6vw,23px); color: #3A2A20; transition: color .3s ease, transform .4s cubic-bezier(.2,.7,.2,1); }
+.need__plus { width: 12px; height: 12px; position: relative; align-self: center; }
+.need__plus::before, .need__plus::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #AE3D14; transition: transform .35s ease; }
+.need__plus::after { transform: rotate(90deg); }
+.need.is-active .need__title { color: #AE3D14; transform: translateX(6px); }
+.need.is-active .need__plus::after { transform: rotate(0deg); }
+.need__btn:focus-visible { outline: 2px solid #AE3D14; outline-offset: 4px; }
+.need__body {
+  position: absolute; top: 0; left: 52%; right: var(--gouttiere);
+  min-height: 100%; box-sizing: border-box;
+  padding: clamp(28px,3.4vw,52px); border-radius: 18px; color: #3A2A20;
+  background: linear-gradient(150deg, #FFF3D6 0%, #FBE1BF 45%, #F5C79B 100%);
+  opacity: 0; visibility: hidden; transform: translateY(14px);
+  transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1), visibility 0s linear .5s;
+  display: flex; flex-direction: column; justify-content: center; gap: 28px;
+}
+.need.is-active .need__body { opacity: 1; visibility: visible; transform: none; transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.need__text { margin: 0; font-family: Sora, Helvetica, sans-serif; font-weight: 400; font-size: clamp(19px,1.8vw,26px); line-height: 1.45; max-width: 30ch; }
+.need__soins { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.need__soins span { font-family: Sora, Helvetica, sans-serif; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: #9F9459; margin-right: 6px; }
+.need__soins a { font-family: Sora, Helvetica, sans-serif; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #AE3D14; text-decoration: none; border: 1px solid rgba(174,61,20,.35); border-radius: 99px; padding: 8px 14px; background: rgba(255,255,255,.4); transition: background .25s ease; }
+.need__soins a:hover { background: #fff; }
+@media (max-width: 819px) {
+  .needs { min-height: 0; }
+  .needs__list { width: 100%; }
+  .need__btn { grid-template-columns: 1fr 18px; }
+  .need__cat { grid-column: 1 / -1; }
+  .need__body { position: static; display: none; opacity: 1; visibility: visible; transform: none; margin: 0 0 16px; padding: 24px; }
+  .need.is-active .need__body { display: flex; }
+}
+
+/* ---------- Les soins : une grille de huit cartes ---------- */
+.soins__grid--all { grid-template-columns: repeat(4, 1fr); margin-bottom: clamp(20px,3vw,36px); }
+.soins__grid--all .soin-card__band { height: 74px; position: relative; }
+.soin-card__cat { position: absolute; left: 22px; bottom: 10px; font-family: Sora, Helvetica, sans-serif; font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; color: rgba(58,42,32,.7); }
+.g-well .soin-card__cat { color: rgba(255,243,218,.92); }
+@media (max-width: 1100px) { .soins__grid--all { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .soins__grid--all { grid-template-columns: 1fr; } }

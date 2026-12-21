@@ -47,11 +47,6 @@
         if (!id || id.length <= 1) return;
         // « Prestations » : on va directement à l'état FINAL de la slide épinglée
         // (tout affiché), au lieu de son début. Sur mobile (pas d'épinglage), comportement normal.
-        if (id === "#prestations" && window.__prestaST) {
-          e.preventDefault();
-          lenis.scrollTo(window.__prestaST.end, { offset: 0 });
-          return;
-        }
         var target = document.querySelector(id);
         if (target) { e.preventDefault(); lenis.scrollTo(target); }
       });
@@ -143,39 +138,6 @@
           el.style.filter = ""; el.style.transform = ""; el.style.opacity = ""; el.style.zIndex = "";
         });
         gsap.set(track, { clearProps: "x" });
-      };
-    });
-
-    /* « Ce qu'est Halte » — séquence épinglée en 3 temps (desktop). */
-    mm.add("(min-width: 820px)", function () {
-      var section = document.querySelector(".s-presta");
-      var photo = document.querySelector(".presta-photo");
-      var intro = document.querySelector(".presta-intro");
-      var list = document.querySelector(".presta-list");
-      if (!section || !photo || !intro || !list) return;
-
-      section.classList.add("is-anim");
-      gsap.set(list, { autoAlpha: 0, x: 40 });
-
-      var tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section, start: "top top", end: "+=75%",
-          pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
-          refreshPriority: 2
-        }
-      });
-      // En un seul scroll : la photo s'estompe, le texte glisse sur le visage
-      // ET les prestations apparaissent — tout en même temps.
-      tl.to(photo, { autoAlpha: 0.15, ease: "none", duration: 1 }, 0)
-        .to(intro, { x: function () { return -(window.innerWidth * 0.48); }, ease: "none", duration: 1 }, 0)
-        .fromTo(list, { autoAlpha: 0, x: 40 }, { autoAlpha: 1, x: 0, ease: "power2.out", duration: 1 }, 0);
-
-      window.__prestaST = tl.scrollTrigger; // repère pour le lien « Prestations » (viser l'état final)
-      ScrollTrigger.refresh();
-      return function () {
-        window.__prestaST = null;
-        section.classList.remove("is-anim");
-        [photo, intro, list].forEach(function (el) { gsap.set(el, { clearProps: "all" }); });
       };
     });
 
@@ -503,20 +465,23 @@
   videos[0].play().catch(function () {});
 })();
 
-/* ---------- Concerns slider — drag to scroll ---------- */
+/* ---------- Ce qui vous amène : liste de besoins, un seul panneau ouvert ---------- */
 (function () {
-  var wrap = document.getElementById('concerns-track-wrap');
-  if (!wrap) return;
-  var down = false, startX = 0, scrollLeft = 0;
-
-  wrap.addEventListener('mousedown', function (e) {
-    down = true; startX = e.pageX - wrap.offsetLeft; scrollLeft = wrap.scrollLeft;
-  });
-  document.addEventListener('mouseup', function () { down = false; });
-  wrap.addEventListener('mouseleave', function () { down = false; });
-  wrap.addEventListener('mousemove', function (e) {
-    if (!down) return;
-    e.preventDefault();
-    wrap.scrollLeft = scrollLeft - (e.pageX - wrap.offsetLeft - startX) * 1.4;
+  var root = document.getElementById('needs');
+  if (!root) return;
+  var items = root.querySelectorAll('.need');
+  function open(item) {
+    items.forEach(function (it) {
+      var on = it === item;
+      it.classList.toggle('is-active', on);
+      it.querySelector('.need__btn').setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  var desktop = window.matchMedia('(min-width: 820px)');
+  items.forEach(function (it) {
+    var btn = it.querySelector('.need__btn');
+    btn.addEventListener('click', function () { open(it); });
+    btn.addEventListener('mouseenter', function () { if (desktop.matches) open(it); });
+    btn.addEventListener('focus', function () { if (desktop.matches) open(it); });
   });
 })();
