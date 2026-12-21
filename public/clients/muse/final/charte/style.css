@@ -319,3 +319,5 @@ section{padding:clamp(88px,11vw,150px) 0;position:relative}
 
 /* DA finale : sans arche */
 .arch,.archf{border-radius:0!important}
+
+.candles{display:block!important;height:12px!important;background:linear-gradient(90deg,#0E0806,#7A3A1C 25%,#C8622A 50%,#E7A867 75%,#F6D7A6)!important}.candles i{display:none!important}
