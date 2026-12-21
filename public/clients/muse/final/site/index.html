@@ -274,7 +274,7 @@ body{background:var(--beige)}
 <section class="crs" id="cours">
   <div class="wrap">
     <div class="head"><div><span class="k" data-r>Les cours</span><h2 data-r style="--i:1">Choisissez <em>votre cours</em></h2></div>
-    <p class="intro" data-r style="--i:2">Chaque cours a son nom Muse. La couleur dit la discipline, les flammes l’intensité, le pictogramme le public.</p></div>
+    <p class="intro" data-r style="--i:2">Chaque cours a son nom Muse. La couleur dit la discipline, les flammes l’intensité, la mention le public.</p></div>
     <div class="flt">
       <div class="g" data-f="sup"><span class="lb">Support</span><button class="chip" data-v="all" aria-pressed="true">Tous</button><button class="chip" data-v="ref" aria-pressed="false">Reformer</button><button class="chip" data-v="tap" aria-pressed="false">Tapis</button><button class="chip" data-v="yog" aria-pressed="false">Yoga</button></div>
       <div class="g" data-f="int"><span class="lb">Intensité</span><button class="chip" data-v="all" aria-pressed="true">Toutes</button><button class="chip" data-v="1" aria-pressed="false" id="i1"></button><button class="chip" data-v="2" aria-pressed="false" id="i2"></button><button class="chip" data-v="3" aria-pressed="false" id="i3"></button></div>
@@ -412,9 +412,9 @@ var C=[
  {id:'yy',n:'Foyer',d:'Dynamique',s:'yog',i:3,w:'Enchaînements rapides, gainage, chaleur.',p:'Pratiquants réguliers',img:'07-duo'}];
 var by={};C.forEach(function(c){by[c.id]=c;});
 d.getElementById('i1').innerHTML=fl(1,'currentColor');d.getElementById('i2').innerHTML=fl(2,'currentColor');d.getElementById('i3').innerHTML=fl(3,'currentColor');
-d.getElementById('beg').insertAdjacentHTML('afterbegin',ic('beg',13));
+
 var list=d.getElementById('list');
-list.innerHTML=C.map(function(c){return '<div class="row" data-s="'+c.s+'" data-i="'+c.i+'" data-b="'+(c.b||0)+'"><div class="nmc"><h4>'+c.n+'</h4><div class="tgl"><span class="tg tg-'+c.s+'">'+SUP[c.s]+'</span><span class="sub">'+c.d+'</span></div></div><div class="w">'+c.w+'<span class="p">Pour : '+c.p+'</span></div>'+fl(c.i)+'<div class="pub">'+(c.b?'<span class="pb">'+ic('beg',14)+'Débutants</span>':'')+'<span class="pb">'+ic('mix',14)+'Mixte</span>'+(c.f?'<span class="pb fem">'+ic('fem',14)+'Créneaux Femmes</span>':'')+'</div><a class="go" href="#planning">Voir les dates</a><div class="pv"><img src="../img/muse-flash-'+c.img+'.jpg" alt=""></div></div>';}).join('');
+list.innerHTML=C.map(function(c){return '<div class="row" data-s="'+c.s+'" data-i="'+c.i+'" data-b="'+(c.b||0)+'"><div class="nmc"><h4>'+c.n+'</h4><div class="tgl"><span class="tg tg-'+c.s+'">'+SUP[c.s]+'</span><span class="sub">'+c.d+'</span></div></div><div class="w">'+c.w+'<span class="p">Pour : '+c.p+'</span></div>'+fl(c.i)+'<div class="pub">'+(c.b?'<span class="pb">'+'Débutants</span>':'')+'<span class="pb">'+'Mixte</span>'+(c.f?'<span class="pb fem">'+'Créneaux Femmes</span>':'')+'</div><a class="go" href="#planning">Voir les dates</a><div class="pv"><img src="../img/muse-flash-'+c.img+'.jpg" alt=""></div></div>';}).join('');
 var f={sup:'all',int:'all',beg:false};
 [].forEach.call(d.querySelectorAll('.flt .g'),function(g){var k=g.getAttribute('data-f');[].forEach.call(g.querySelectorAll('.chip'),function(b){b.addEventListener('click',function(){
  if(k==='beg'){f.beg=!f.beg;b.setAttribute('aria-pressed',f.beg);}else{[].forEach.call(g.querySelectorAll('.chip'),function(x){x.setAttribute('aria-pressed',x===b);});f[k]=b.getAttribute('data-v');}
@@ -433,7 +433,7 @@ var base=new Date(),dow=(base.getDay()+6)%7;base.setDate(base.getDate()-dow);
 var days=d.getElementById('days'),slots=d.getElementById('slots'),cur=dow,only=false;
 days.innerHTML=J.map(function(j,i){var dt=new Date(base);dt.setDate(base.getDate()+i);return '<button data-d="'+i+'" aria-pressed="'+(i===cur)+'"><b>'+j+'</b><span>'+dt.getDate()+'</span></button>';}).join('');
 function draw(){var L=P[cur].filter(function(s){return !only||s[4];});
- slots.innerHTML=L.length?L.map(function(s){var c=by[s[1]],full=s[3]===0;return '<div class="s'+(full?' full':'')+'"><span class="h">'+s[0].replace(':',' h ')+'</span><div><h4>'+c.n+' <span class="tg tg-'+c.s+'">'+SUP[c.s]+'</span></h4><span class="rm">'+c.d+' · '+s[2]+'</span></div>'+fl(c.i)+'<span class="pb x'+(s[4]?' fem':'')+'" style="justify-self:start">'+ic(s[4]?'fem':'mix')+(s[4]?'Femmes':'Mixte')+'</span><span class="pl x">'+(full?'Complet, liste d’attente':s[3]+' place'+(s[3]>1?'s':'')+' sur 8')+'</span><a class="btn bk'+(full?'':' full')+'" href="#" style="padding:13px 16px 12px">'+(full?'Liste d’attente':'Réserver')+'</a></div>';}).join(''):'<p class="small" style="padding:30px 0">Pas de créneau Femmes ce jour-là.</p>';}
+ slots.innerHTML=L.length?L.map(function(s){var c=by[s[1]],full=s[3]===0;return '<div class="s'+(full?' full':'')+'"><span class="h">'+s[0].replace(':',' h ')+'</span><div><h4>'+c.n+' <span class="tg tg-'+c.s+'">'+SUP[c.s]+'</span></h4><span class="rm">'+c.d+' · '+s[2]+'</span></div>'+fl(c.i)+'<span class="pb x'+(s[4]?' fem':'')+'" style="justify-self:start">'+(s[4]?'Femmes':'Mixte')+'</span><span class="pl x">'+(full?'Complet, liste d’attente':s[3]+' place'+(s[3]>1?'s':'')+' sur 8')+'</span><a class="btn bk'+(full?'':' full')+'" href="#" style="padding:13px 16px 12px">'+(full?'Liste d’attente':'Réserver')+'</a></div>';}).join(''):'<p class="small" style="padding:30px 0">Pas de créneau Femmes ce jour-là.</p>';}
 days.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=+b.dataset.d;[].forEach.call(days.children,function(x){x.setAttribute('aria-pressed',x===b);});draw();});
 d.getElementById('only').addEventListener('click',function(){only=!only;this.setAttribute('aria-pressed',only);draw();});draw();
 /* rituel */
