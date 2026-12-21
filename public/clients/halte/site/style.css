@@ -969,3 +969,19 @@ body, .page { color: #3A2A20; }
 .s-well .s-diag__p + .s-diag__p { margin-top: calc(-1 * clamp(8px,1.4vw,20px)); }
 .s-well .eyebrow { color: #AE3D14; opacity: .8; }
 .s-well .s-diag__p { max-width: 52ch; }
+
+/* ---------- Logotype : le vrai logo en masque, jamais une typo de remplacement ---------- */
+.gate__mark, .footer__mark {
+  display: block; aspect-ratio: 1462 / 244; height: auto;
+  -webkit-mask: url('assets/logo-mask.png') center / contain no-repeat;
+  mask: url('assets/logo-mask.png') center / contain no-repeat;
+  font-size: 0; letter-spacing: 0; text-indent: 0;
+}
+.gate__mark { width: min(340px, 72vw); background: #F4EFDF; }
+.footer__mark {
+  width: min(760px, 70vw); opacity: .95;
+  background-image: url('assets/olive-wall.jpg'); background-size: cover; background-position: center 0%;
+  -webkit-background-clip: border-box; background-clip: border-box;
+}
+.gate__sub { margin: -10px 0 0; font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: #FFED9F; opacity: .85; }
+.hero__base { flex-basis: 100%; text-align: center; color: #F3EDE0; letter-spacing: .3em; }
