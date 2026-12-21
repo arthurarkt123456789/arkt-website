@@ -912,7 +912,7 @@ body, .page { color: #3A2A20; }
     linear-gradient(180deg, rgba(120,50,15,.22) 0%, rgba(120,50,15,0) 38%, rgba(70,32,12,.42) 100%),
     linear-gradient(135deg, rgba(221,124,62,.16), rgba(255,237,159,.06));
 }
-.s-title { background: linear-gradient(135deg, #AE3D14 0%, #DD7C3E 48%, #E3B178 100%); }
+.s-title { background-color: #C9562A; }
 .s-title__h, .s-title__h em, .s-title__lead, .s-title__sig, .s-title .cta--link { color: #FFF8E9; }
 .s-presta { background: #F7EBDC; color: #3A2A20; }
 .s-team { background: linear-gradient(180deg, #F6E3CC 0%, #F1D6B8 100%); color: #3A2A20; }
@@ -1058,7 +1058,7 @@ body, .page { color: #3A2A20; }
 @media (max-width: 560px) { .soins__grid--all { grid-template-columns: 1fr; } }
 
 /* ---------- Largeur de contenu : 1240 px maximum, centré, marges égales ---------- */
-:root { --contenu: min(1240px, calc(100vw - 2 * clamp(20px, 4vw, 56px))); }
+:root { --contenu: calc(100% - 2 * var(--gouttiere)); } /* mêmes marges que le reste du site */
 .s-concerns__head, .s-concerns__cta, .needs, .soins__head, .soins__grid--all, .soins__note {
   width: var(--contenu); max-width: none; margin-left: auto; margin-right: auto; padding-left: 0; padding-right: 0; box-sizing: border-box;
 }
@@ -1078,3 +1078,54 @@ body, .page { color: #3A2A20; }
 @media (max-width: 700px) { .s-place__rendus { grid-template-columns: 1fr; } }
 
 /* ---------- Titre « Le temps de se retrouver » : dégradé orangé au lieu de l'aplat olive ---------- */
+
+/* ---------- « Le temps de se retrouver » : le dégradé de la charte, avec son grain ----------
+   Deux coupes de la même image : le haut (rouille vers orange) porte le texte,
+   le bas (bande orange, or, crème) se fond dans la section suivante. Un grain en tuile couvre le tout. */
+.s-title {
+  --fondu: clamp(150px, 17vw, 260px);
+  background:
+    url('assets/grain.png') 0 0 / 150px 150px repeat,
+    url('assets/degrade-bas.jpg') left bottom / 100% var(--fondu) no-repeat,
+    url('assets/degrade-haut.jpg') left top / 100% calc(100% - var(--fondu) + 1px) no-repeat,
+    #C9562A;
+  padding-bottom: calc(var(--fondu) + clamp(28px, 5vh, 64px));
+}
+
+/* ---------- Cartes des soins : un seul style pour les huit, sans bandeau de couleur ---------- */
+.soins__grid--all .soin-card {
+  padding: 26px 24px 22px; gap: 12px; background: #FFFBF4;
+  border: 1px solid rgba(174,61,20,.14);
+  box-shadow: 0 16px 36px -30px rgba(174,61,20,.5);
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .3s ease, background .3s ease, box-shadow .35s ease;
+}
+.soins__grid--all .soin-card:hover { transform: translateY(-4px); background: #FFF5E0; border-color: rgba(174,61,20,.45); box-shadow: 0 24px 44px -28px rgba(174,61,20,.55); }
+.soins__grid--all .soin-card__cat { position: static; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: #9F9459; }
+.soins__grid--all .soin-card__name { margin-top: 2px; }
+
+/* ---------- Le lieu : les rendus sur un fond terracotta (accord bleu ciel et terracotta de la charte) ---------- */
+.s-place { padding-bottom: 0; }
+.s-place .eyebrow--light { color: #AE3D14; }
+.s-place__band {
+  margin-top: clamp(48px,6vw,88px);
+  padding: clamp(44px,5.5vw,88px) 0 clamp(52px,6.5vw,100px);
+  background:
+    url('assets/grain.png') 0 0 / 150px 150px repeat,
+    url('assets/degrade-terracotta.jpg') center / 100% 100% no-repeat,
+    #AE3D14;
+}
+.s-place__band .s-place__rendus { gap: clamp(10px,1.2vw,18px); }
+.s-place__band .s-place__note { color: rgba(255,243,218,.85); margin-top: 16px; }
+.s-place__band .s-place__cta { width: var(--contenu); margin: clamp(28px,3.5vw,48px) auto 0; padding: 0; }
+.s-place__band .cta { background: #FFED9F; color: #AE3D14; }
+.s-place__band .cta::before { background: #FFF8DC; }
+.s-place__band .cta:hover { color: #8F2F0D; }
+
+/* ---------- Panneau des besoins : la matière du dégradé de la charte, avec son grain ---------- */
+.need__body {
+  background:
+    url('assets/grain.png') 0 0 / 150px 150px repeat,
+    url('assets/degrade-clair.jpg') center / 100% 100% no-repeat,
+    #F5D9B0;
+}
+.need__soins span { color: #8F2F0D; opacity: .8; }
