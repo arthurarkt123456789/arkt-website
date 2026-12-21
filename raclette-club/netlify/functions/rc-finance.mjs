@@ -80,13 +80,16 @@ export const handler = async (event) => {
     const q = event.queryStringParameters || {};
     if (q.action === "ledger") {
       // Vue du compte Stripe entier depuis le 1er novembre : paiements, mouvements de solde, virements
-      const [charges, bts, payouts, balance] = await Promise.all([
+      const [charges, bts, payouts, balance, account] = await Promise.all([
         stripeAll("/charges", { created: { gte: STRIPE_SINCE }, expand: ["data.balance_transaction"] }),
         stripeAll("/balance_transactions", { created: { gte: STRIPE_SINCE } }),
         stripeAll("/payouts", { created: { gte: STRIPE_SINCE } }),
         stripe("GET", "/balance"),
+        stripe("GET", "/account").catch(() => null),
       ]);
+      const ext = account?.external_accounts?.data || [];
       return json(200, {
+        account: account ? { name: account.business_profile?.name || account.settings?.dashboard?.display_name || "", company: account.company?.name || "", banks: ext.map((e) => ({ id: e.id, bank: e.bank_name || "", last4: e.last4 || "", holder: e.account_holder_name || "", default: e.default_for_currency })) } : null,
         charges: charges.map((c) => ({ id: c.id, created: c.created, amount: c.amount, refunded: c.amount_refunded, paid: c.paid, status: c.status, currency: c.currency,
           fee: c.balance_transaction && typeof c.balance_transaction === "object" ? c.balance_transaction.fee : null,
           description: c.description || "", metadata: c.metadata || {}, descriptor: c.calculated_statement_descriptor || "", payment_intent: c.payment_intent || "", application: c.application || "" })),
