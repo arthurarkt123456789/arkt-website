@@ -155,13 +155,42 @@
 #marque{background:var(--beige)}
 .gr4{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}.gt{aspect-ratio:.72;padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between}.gt .gk{font:300 clamp(28px,2.6vw,40px)/1 var(--texte)}.gt p{font:300 15px/1.5 var(--texte);margin-top:12px;opacity:.9;flex:1}.gt code{font:400 9px/1.6 var(--titre);letter-spacing:.12em;opacity:.85}.gt .gdl{display:flex;gap:14px;margin-top:14px}.gt .gdl a{font:400 9.5px/1 var(--titre);letter-spacing:.15em;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px;color:inherit}@media(max-width:900px){.gr4{grid-template-columns:1fr 1fr}}
 #degrades .intro{color:#F6EBDD}
+
+.ini-main{display:grid;grid-template-columns:1fr 1.1fr;background:var(--g-braise);min-height:560px}
+.ini-main .im{overflow:hidden}.ini-main .im img,.ini .im img{width:100%;height:100%;object-fit:cover;display:block}
+.ini-main .tx{padding:clamp(34px,4.5vw,64px);display:flex;flex-direction:column;justify-content:center}
+.rt{font:400 10.5px/1.4 var(--titre);letter-spacing:.15em;text-transform:uppercase;color:var(--flamme)}
+.ini-main h3{font:300 clamp(44px,5vw,76px)/1 var(--texte);color:var(--beige);margin-top:16px}
+.ini-main .ld{font:300 19px/1.55 var(--texte);color:#F2E6D6;margin-top:22px;max-width:560px}
+.ini-main dl,.ini dl{display:grid;gap:12px;margin-top:26px}
+.ini-main dl>div,.ini dl>div{display:grid;grid-template-columns:150px 1fr;gap:16px;border-top:1px solid var(--n-line);padding-top:12px}
+.ini-main dt,.ini dt{font:400 10px/1.5 var(--titre);letter-spacing:.14em;text-transform:uppercase;color:var(--n-dim)}
+.ini-main dd,.ini dd{font:300 15px/1.5 var(--texte);color:var(--n-txt)}
+.ini-main .first{margin-top:28px;display:inline-block;align-self:flex-start;background:var(--beige);color:var(--nuit);font:400 11px/1 var(--titre);letter-spacing:.14em;text-transform:uppercase;padding:13px 16px 12px}
+.ini{display:grid;grid-template-columns:repeat(2,1fr);gap:2px}
+.ini article{background:#1C1714;padding:0 0 34px}
+.ini .im{aspect-ratio:16/9;overflow:hidden;margin-bottom:28px}
+.ini article>*:not(.im){margin-left:clamp(24px,3vw,40px);margin-right:clamp(24px,3vw,40px)}
+.ini h3{font:300 34px/1.1 var(--texte);color:var(--beige);margin-top:12px}
+.ini p{font:300 16px/1.55 var(--texte);color:var(--n-txt);margin-top:12px}
+.rel{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.rel>div{background:var(--g-seuil);padding:26px 26px 22px;display:flex;flex-direction:column}
+.rel .n{font:400 10px/1 var(--titre);letter-spacing:.14em;color:#F6D7A6}
+.rel b{font:300 24px/1.2 var(--texte);color:var(--beige);margin-top:14px}
+.rel i{font:400 10px/1.4 var(--titre);letter-spacing:.14em;text-transform:uppercase;color:#F6D7A6;font-style:normal;margin-top:6px}
+.rel p{font:300 15px/1.5 var(--texte);color:#F2E6D6;margin-top:14px;flex:1}
+.rel .w{font:400 10px/1.4 var(--titre);letter-spacing:.12em;text-transform:uppercase;color:var(--beige);margin-top:18px;border-top:1px solid rgba(246,245,238,.25);padding-top:12px}
+.rel-all{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid var(--n-line);padding-top:24px}
+.rel-all b{display:block;font:400 10.5px/1.4 var(--titre);letter-spacing:.14em;text-transform:uppercase;color:var(--flamme)}
+.rel-all span{display:block;font:300 15px/1.6 var(--texte);color:var(--n-txt);margin-top:8px}
+@media(max-width:900px){.ini-main,.ini,.rel,.rel-all{grid-template-columns:1fr}.ini-main .im{aspect-ratio:4/3}.ini-main dl>div,.ini dl>div{grid-template-columns:1fr;gap:4px}}
 </style>
 </head>
 <body>
 <header class="bar">
   <a href="#top" class="lg" aria-label="Muse"></a>
   <nav>
-    <a href="#livrables">Mission</a><a href="#parcours">Parcours</a><a href="#marque">La marque</a><a href="#degrades">Dégradés</a><a href="#charte">Avant, après</a><a href="#photo">Charte photo</a><a href="#brief">Brief photo</a><a href="#reseaux">Réseaux</a><a href="#site">Site</a><a href="#suite">Feuille de route</a><a href="#fichiers">Fichiers</a>
+    <a href="#livrables">Mission</a><a href="#notoriete">Notoriété</a><a href="#parcours">Parcours</a><a href="#marque">La marque</a><a href="#degrades">Dégradés</a><a href="#charte">Avant, après</a><a href="#photo">Charte photo</a><a href="#brief">Brief photo</a><a href="#reseaux">Réseaux</a><a href="#site">Site</a><a href="#suite">Feuille de route</a><a href="#fichiers">Fichiers</a>
   </nav>
   <span class="arkt">ARKT Conseil</span>
 </header>
@@ -184,10 +213,83 @@
     <p class="intro" data-r style="--i:2">Proposition du 20 octobre 2026. Deux lots au forfait. Chaque ligne ouvre le livrable.</p></div>
     <div class="lvg mt" data-r>
       <div><div class="lot"><span class="k">Lot 1</span><b>Stratégie de marque et fondations visuelles</b><em>2 200 € HT</em></div><div class="files mt2"><a href="../#a-marque"><div><b>Audit de la marque existante</b><span>Marque, notoriété, site, réseaux</span></div><i class="st ok">Livré</i></a><a href="#marque"><div><b>Plateforme de marque</b><span>Raison d’être, mission, valeurs, promesse</span></div><i class="st ok">Livré</i></a><a href="#marque"><div><b>Positionnement et territoire créatif</b><span>Bouger dans le noir, le rituel, Corps, Esprit, Lieu</span></div><i class="st ok">Livré</i></a><a href="../#m-editorial"><div><b>Charte de ton et d’écriture</b><span>Règles, formulations types, tournures à éviter</span></div><i class="st ok">Livré</i></a><a href="toolbox/#logo"><div><b>Évolution du logo et déclinaisons</b><span>Bloc-marque, logotype, MU, quatre couleurs, SVG et PNG</span></div><i class="st ok">Livré</i></a><a href="toolbox/#couleurs"><div><b>Palette de couleurs</b><span>HEX, RVB, CMJN</span></div><i class="st">Pantone à venir</i></a><a href="toolbox/#typo"><div><b>Sélection typographique et règles d’usage</b><span>Aleo et Almarai, hiérarchie</span></div><i class="st ok">Livré</i></a><a href="#reseaux"><div><b>Gabarits Instagram, fil et stories</b><span>Neuf posts, trois stories, fichier source</span></div><i class="st ok">Livré</i></a><a href="toolbox/#papeterie"><div><b>Carte de visite et en-tête de document</b><span>Recto nuit, recto bordeaux, verso, en-tête A4, en PDF et PNG</span></div><i class="st ok">Livré</i></a><a href="toolbox/#papeterie"><div><b>Fichiers sources et exports PDF</b><span>SVG, PNG, PDF de la restitution, de la charte et de la toolbox</span></div><i class="st ok">Livré</i></a><a href="#top"><div><b>Atelier de restitution</b><span>21 décembre 2026</span></div><i class="st">Aujourd’hui</i></a></div></div>
-      <div><div class="lot"><span class="k">Lot 2</span><b>Stratégie de contenu et notoriété</b><em>1 800 € HT</em></div><div class="files mt2"><a href="../#a-contenu"><div><b>Document stratégie de contenu</b><span>Objectifs, cibles, piliers, formats, fréquence, ton</span></div><i class="st ok">Livré</i></a><a href="../#a-calendrier"><div><b>Calendrier éditorial sur 12 semaines</b><span>Thème, format, accroche, visuel, objectif</span></div><i class="st ok">Livré</i></a><a href="../#a-cartographie"><div><b>Cartographie notoriété locale</b><span>17 médias, comptes et partenaires commentés</span></div><i class="st ok">Livré</i></a><a href="../#a-fiches"><div><b>Fiches d’approche</b><span>6 cibles prioritaires</span></div><i class="st ok">Livré</i></a><a href="../#a-activation"><div><b>Note événementielle</b><span>3 formats d’activation</span></div><i class="st ok">Livré</i></a><a href="../#a-brief"><div><b>Brief créatif du premier mois</b><span>Thèmes, visuels, légendes, hashtags</span></div><i class="st ok">Livré</i></a></div>
+      <div><div class="lot"><span class="k">Lot 2</span><b>Stratégie de contenu et notoriété</b><em>1 800 € HT</em></div><div class="files mt2"><a href="../#a-contenu"><div><b>Document stratégie de contenu</b><span>Objectifs, cibles, piliers, formats, fréquence, ton</span></div><i class="st ok">Livré</i></a><a href="../#a-calendrier"><div><b>Calendrier éditorial sur 12 semaines</b><span>Thème, format, accroche, visuel, objectif</span></div><i class="st ok">Livré</i></a><a href="../#a-cartographie"><div><b>Cartographie notoriété locale</b><span>17 médias, comptes et partenaires commentés</span></div><i class="st ok">Livré</i></a><a href="../#a-fiches"><div><b>Fiches d’approche</b><span>6 cibles prioritaires</span></div><i class="st ok">Livré</i></a><a href="#notoriete"><div><b>Note événementielle</b><span>3 formats d’activation</span></div><i class="st ok">Livré</i></a><a href="../#a-brief"><div><b>Brief créatif du premier mois</b><span>Thèmes, visuels, légendes, hashtags</span></div><i class="st ok">Livré</i></a></div>
         <div class="tot"><span>Total de la mission</span><b>4 000 € HT</b></div></div>
     </div>
     <div class="mt" data-r><div class="lot"><span class="k">Au-delà de la proposition</span><b>Travail livré en plus des deux lots</b></div><div class="files mt2 two"><a href="site/"><div><b>Maquette du nouveau site</b><span>Page d’accueil navigable : rituel, cours filtrables, planning Femmes, Comptoir, boutique</span></div><i>Ouvrir</i></a><a href="charte/"><div><b>Charte de marque finale</b><span>Version complète avec la nouvelle direction</span></div><i>Ouvrir</i></a><a href="charte/#cours"><div><b>Noms de cours et intensité</b><span>Noms Muse, couleur par discipline, flammes, public</span></div><i>Ouvrir</i></a><a href="charte/#pour-tous"><div><b>Créneaux mixtes et Femmes</b><span>Règles d’accueil, planning</span></div><i>Ouvrir</i></a><a href="charte/#rituel"><div><b>Rituel, salle dans le noir dès l’entrée</b><span>Déroulé en six temps</span></div><i>Ouvrir</i></a><a href="charte/#lieu"><div><b>Charte déco du lieu</b><span>Trois intensités de lumière, plan, matériauthèque, signalétique</span></div><i>Ouvrir</i></a><a href="charte/#boutique"><div><b>Stratégie boutique et six photos produits</b><span>Bougie, tote, sweat, chaussettes, tasse, infusion. Vagues de lancement, mise en vente</span></div><i>Ouvrir</i></a><a href="charte/#comptoir"><div><b>Le Comptoir</b><span>Carte avant, après, le soir, le week-end</span></div><i>Ouvrir</i></a><a href="#degrades"><div><b>Les dégradés ambrés</b><span>Aube, Seuil, Braise, Retour, en PNG 4:5, 9:16, 16:9</span></div><i>Ouvrir</i></a><a href="#photo"><div><b>Direction photo et série de 14 images</b><span>Flash, grain, nuit</span></div><i>Ouvrir</i></a><a href="kit/muse-nuit.cube"><div><b>Réglage Muse Nuit</b><span>Fichier couleur pour Lightroom et Premiere</span></div><i>Ouvrir</i></a><a href="#brief"><div><b>Brief photographe</b><span>Matériel, flash, exposition, liste de plans</span></div><i>Ouvrir</i></a><a href="toolbox-2025/"><div><b>Toolbox de la charte 2025</b><span>Charte actuelle vectorisée et documentée</span></div><i>Ouvrir</i></a><a href="#suite"><div><b>Feuille de route du premier trimestre</b><span>Janvier à mars, indicateurs</span></div><i>Ouvrir</i></a></div></div>
+  </div>
+</section>
+
+<section class="dk" id="notoriete">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="k" data-r>Faire connaître Muse</span><h2 data-r style="--i:1">Cinq initiatives <em>pour se faire connaître</em></h2></div>
+      <p class="intro" data-r style="--i:2">Chacune amène un public nouveau dans la salle et produit du contenu pour Instagram et la presse. Elles s’appuient sur dix-sept relais marseillais identifiés et commentés.</p>
+    </div>
+
+    <article class="ini-main mt" data-r>
+      <div class="im"><img src="img/muse-flash-07-duo.jpg" alt=""></div>
+      <div class="tx">
+        <span class="rt">Initiative 1 · chaque mois</span>
+        <h3>La Nuit Muse</h3>
+        <p class="ld">Le premier jeudi du mois à 21 h. Une Lueur prolongée dans le noir, dix minutes de pause, la terrasse ensuite. Le rendez-vous qui donne un sujet aux médias et une raison de venir à ceux qui ne connaissent pas encore Muse.</p>
+        <dl>
+          <div><dt>Public</dt><dd>Abonnées en priorité, puis ouvert. Deux places réservées à la presse ou à des créatrices.</dd></div>
+          <div><dt>Capacité</dt><dd>8 places</dd></div>
+          <div><dt>Ce que ça produit</dt><dd>Un Reel, une série de stories, des photos pour la presse.</dd></div>
+          <div><dt>Mesure</dt><dd>Remplissage, abonnements vendus dans les 7 jours, retombées.</dd></div>
+        </dl>
+        <p class="first">Première édition : jeudi 4 février 2027</p>
+      </div>
+    </article>
+
+    <div class="ini mt2" data-stagger>
+      <article>
+        <div class="im"><img src="img/muse-flash-04-homme-profil.jpg" alt=""></div>
+        <span class="rt">Initiative 2 · chaque mois</span>
+        <h3>L’atelier des coureurs</h3>
+        <p>Un samedi matin, 60 minutes d’Ombre sur Reformer pour les membres d’un running club partenaire. Dos, hanches, gainage.</p>
+        <dl><div><dt>Relais</dt><dd>Maison Mère, Food Running Club, Gâtés Running Club</dd></div><div><dt>Public</dt><dd>Sportifs, hommes et femmes</dd></div><div><dt>Mesure</dt><dd>Part d’hommes, passage à un carnet</dd></div></dl>
+      </article>
+      <article>
+        <div class="im"><img src="img/muse-flash-13-bol.jpg" alt=""></div>
+        <span class="rt">Initiative 3 · février 2027, un mois</span>
+        <h3>Le pop-up Repeat au Comptoir</h3>
+        <p>Repeat, adresse marseillaise de protein food, sert ses sandwichs et smoothies au Comptoir pendant un mois.</p>
+        <dl><div><dt>Offre croisée</dt><dd>Un smoothie Repeat avec l’offre découverte Reformer. Une Lueur pour les clients Repeat, sur code.</dd></div><div><dt>Public</dt><dd>Communauté Repeat, sportifs</dd></div><div><dt>Mesure</dt><dd>Codes utilisés des deux côtés, nouveaux clients</dd></div></dl>
+      </article>
+      <article>
+        <div class="im"><img src="img/muse-flash-12-comptoir.jpg" alt=""></div>
+        <span class="rt">Initiative 4 · chaque trimestre</span>
+        <h3>Le Camas ouvert</h3>
+        <p>Un samedi de portes ouvertes avec la Brûlerie Möka, torréfacteur du quartier. Séances découverte de 30 minutes toutes les heures, café Möka au Comptoir.</p>
+        <dl><div><dt>Public</dt><dd>Habitants du Camas et des quartiers voisins</dd></div><div><dt>Capacité</dt><dd>8 places par séance</dd></div><div><dt>Mesure</dt><dd>Offres découverte vendues, avis Google laissés</dd></div></dl>
+      </article>
+      <article>
+        <div class="im"><img src="img/muse-flash-05-nuque.jpg" alt=""></div>
+        <span class="rt">Initiative 5 · chaque saison</span>
+        <h3>L’exposition au studio</h3>
+        <p>Les photographies de Camille Goter (Noushka Studio) exposées dans le studio et au Comptoir. Le vernissage a lieu pendant une Nuit Muse, ouvert à la presse et aux partenaires.</p>
+        <dl><div><dt>Public</dt><dd>Clientèle, voisins, réseau de la photographe</dd></div><div><dt>Durée</dt><dd>Une saison, puis un autre artiste</dd></div><div><dt>Mesure</dt><dd>Visiteurs, retombées presse, nouveaux abonnés</dd></div></dl>
+      </article>
+    </div>
+
+    <h3 class="mt" data-r>Les relais à activer en premier</h3>
+    <div class="rel mt2" data-r>
+      <div><span class="n">01</span><b>Le Bonbon Marseille</b><i>Média lifestyle</i><p>Cite déjà Muse dans son top Pilates. Deux places à la Nuit Muse n° 1 pour la rédaction, avec un dossier court.</p><span class="w">Envoi semaine du 11 janvier</span></div>
+      <div><span class="n">02</span><b>Toutma</b><i>Média beauté et bien-être</i><p>Une Lueur suivie d’un soin au Salon. Angle : le Pilates comme rituel de soin.</p><span class="w">Février</span></div>
+      <div><span class="n">03</span><b>Maison Mère Running Club</b><i>Communauté sportive</i><p>Le plus grand running club de Marseille. Premier atelier des coureurs réservé à ses membres.</p><span class="w">Contact en janvier, atelier en février</span></div>
+      <div><span class="n">04</span><b>Brûlerie Möka</b><i>Torréfacteur du Camas</i><p>Le café du Comptoir torréfié dans le quartier, nommé sur la carte. Offre croisée et Camas ouvert.</p><span class="w">Accord en janvier</span></div>
+      <div><span class="n">05</span><b>Exo</b><i>Plateforme</i><p>Muse y est classée dans le top 10 Reformer. Fiche mise à jour avec les visuels et les noms de cours.</p><span class="w">Semaine 1</span></div>
+      <div><span class="n">06</span><b>Noushka Studio</b><i>Photographe</i><p>Séance photo signature selon le brief photographe, puis exposition au studio.</p><span class="w">Séance en janvier, vernissage le 4 mars</span></div>
+    </div>
+    <div class="rel-all mt2" data-r>
+      <div><b>Médias</b><span>Le Bonbon · Toutma · Exo · Made in Marseille · Time Out Marseille · Le Tarpin Bien · Numéro</span></div>
+      <div><b>Communautés</b><span>Maison Mère Running Club · Food Running Club · Gâtés Running Club · Local Food Marseille</span></div>
+      <div><b>Quartier et sport</b><span>Brûlerie Möka · Les Filles du Camas · Marseille-Cassis · Bloc Session</span></div>
+      <div><b>Création et food</b><span>Noushka Studio · Repeat</span></div>
+    </div>
+    <p class="small mt2" data-r><a href="../#a-cartographie" style="color:inherit">Les dix-sept relais commentés</a> · <a href="../#a-fiches" style="color:inherit">Les fiches d’approche</a> · <a href="../#a-calendrier" style="color:inherit">Le calendrier éditorial</a></p>
   </div>
 </section>
 
@@ -201,7 +303,7 @@
       <div><span class="d">1<sup>er</sup> décembre · Version 1</span><h4>Audit et plateforme</h4><p>Audits de marque, de notoriété, du site et des réseaux. Plateforme, rituel, voix, première charte.</p><a href="../">Ouvrir la version 1</a></div>
       <div><span class="d">11 décembre · Version 2</span><h4>Vos six retours</h4><p>Noms de cours lisibles, créneaux Femmes, salle dans le noir dès l’entrée, charte déco, boutique, Comptoir.</p><a href="charte/">Ouvrir la charte finale</a></div>
       <div class="now"><span class="d">21 décembre · Finale</span><h4>Les outils</h4>
-        <ul style="margin-top:16px"><li>Deux toolbox : la charte 2025 remise au propre, la charte 2026 complète</li><li>Charte photo, série de visuels, réglage Muse Nuit et brief photographe</li><li>Neuf posts et trois stories prêts à publier</li><li>La maquette du nouveau site</li><li>La feuille de route du premier trimestre</li></ul></div>
+        <ul style="margin-top:16px"><li>Deux toolbox : la charte 2025 remise au propre, la charte 2026 complète</li><li>Charte photo, série de visuels, réglage Muse Nuit et brief photographe</li><li>Neuf posts et trois stories prêts à publier</li><li>La maquette du nouveau site</li><li>Cinq initiatives de notoriété et six relais prioritaires</li><li>La feuille de route du premier trimestre</li></ul></div>
     </div>
   </div>
 </section>
@@ -397,7 +499,7 @@
   <div class="wrap">
     <div class="head">
       <div><span class="k" data-r>Feuille de route</span><h2 data-r style="--i:1">Le premier trimestre, <em>mois par mois</em></h2></div>
-      <p class="intro" data-r style="--i:2">L’ordre compte : les images et les noms de cours d’abord, le site ensuite, les événements une fois la marque visible partout.</p>
+      <p class="intro" data-r style="--i:2">Les relais sont contactés dès janvier. La première Nuit Muse ouvre février, en même temps que le site et le pop-up Repeat.</p>
     </div>
     <div class="road mt" data-r>
       <div><span class="k">Janvier</span><h4>Mettre la marque en place</h4><ul>
@@ -406,17 +508,20 @@
         <li>Ouvrir les trois premiers créneaux Femmes</li>
         <li>Générer et retoucher la première série d’images</li>
         <li>Publier les neuf posts de relance</li>
+        <li>Contacter les six relais prioritaires, mettre à jour la fiche Exo</li>
+        <li>Séance photo signature avec Noushka Studio</li>
       </ul></div>
-      <div><span class="k">Février</span><h4>Ouvrir le nouveau site</h4><ul>
+      <div><span class="k">Février</span><h4>Ouvrir le site, première Nuit Muse</h4><ul>
         <li>Mettre en ligne le site, réservation bsport intégrée</li>
         <li>Signalétique et carte du Comptoir à la charte</li>
         <li>Boutique, vague 1 : chaussettes, bougie Muse, tote</li>
-        <li>Séance photo signature avec Noushka Studio</li>
-        <li>Premier mois du partenaire food au Comptoir</li>
+        <li>Nuit Muse n° 1, jeudi 4 février</li>
+        <li>Pop-up Repeat au Comptoir tout le mois</li>
+        <li>Premier atelier des coureurs avec Maison Mère</li>
       </ul></div>
       <div><span class="k">Mars</span><h4>Faire parler de Muse</h4><ul>
-        <li>Première Nuit Muse</li>
-        <li>Exposition Noushka Studio dans le studio</li>
+        <li>Nuit Muse n° 2 et vernissage de l’exposition, jeudi 4 mars</li>
+        <li>Premier Camas ouvert avec la Brûlerie Möka</li>
         <li>Envoi presse : la salle, le rituel, les créneaux Femmes</li>
         <li>Premier bilan bsport sur huit semaines</li>
         <li>Ajuster le nombre de créneaux Femmes</li>
