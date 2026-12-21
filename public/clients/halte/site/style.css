@@ -912,7 +912,7 @@ body, .page { color: #3A2A20; }
     linear-gradient(180deg, rgba(120,50,15,.22) 0%, rgba(120,50,15,0) 38%, rgba(70,32,12,.42) 100%),
     linear-gradient(135deg, rgba(221,124,62,.16), rgba(255,237,159,.06));
 }
-.s-title { background: #9F9459; }
+.s-title { background: linear-gradient(135deg, #AE3D14 0%, #DD7C3E 48%, #E3B178 100%); }
 .s-title__h, .s-title__h em, .s-title__lead, .s-title__sig, .s-title .cta--link { color: #FFF8E9; }
 .s-presta { background: #F7EBDC; color: #3A2A20; }
 .s-team { background: linear-gradient(180deg, #F6E3CC 0%, #F1D6B8 100%); color: #3A2A20; }
@@ -1067,3 +1067,14 @@ body, .page { color: #3A2A20; }
 .needs__list { width: calc(46% - 12px); }
 .need__body { left: calc(46% + 40px); right: 0; }
 @media (max-width: 819px) { .needs__list { width: 100%; } }
+
+/* ---------- Le lieu : rendus de la boutique ---------- */
+.s-place__rendus { width: var(--contenu); margin: 0 auto; padding: 0; grid-template-columns: repeat(3, 1fr); }
+.s-place__rendus .s-place__mb { aspect-ratio: 4 / 3; }
+.s-place__rendus .s-place__mb:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 8; }
+.s-place__rendus figcaption { position: absolute; left: 14px; bottom: 14px; background: rgba(253,249,243,.92); color: #3A2A20;
+  font-family: Sora, Helvetica, sans-serif; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; padding: 7px 12px; border-radius: 99px; }
+.s-place__note { width: var(--contenu); margin: 12px auto 0; font-family: Sora, Helvetica, sans-serif; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: #6B645C; }
+@media (max-width: 700px) { .s-place__rendus { grid-template-columns: 1fr; } }
+
+/* ---------- Titre « Le temps de se retrouver » : dégradé orangé au lieu de l'aplat olive ---------- */
