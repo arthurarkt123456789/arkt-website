@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://arkt-conseil.com/</loc>
     <changefreq>monthly</changefreq>
@@ -16,4 +16,66 @@
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
+  <!-- labourdette -->
+  <url>
+    <loc>https://arkt-conseil.com/labourdette/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://arkt-conseil.com/labourdette/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arkt-conseil.com/labourdette/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arkt-conseil.com/labourdette/"/>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-5917.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-5923.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-5924.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-5940.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-5943.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-5950.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-5964.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-5989.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6019.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6030.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6032.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6050.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6067.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6073.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6086.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6093.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6122.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6194.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6202.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6208.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6218.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6221.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6231.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://arkt-conseil.com/labourdette/en/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://arkt-conseil.com/labourdette/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arkt-conseil.com/labourdette/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arkt-conseil.com/labourdette/"/>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-5917.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-5923.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-5924.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-5940.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-5943.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-5950.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-5964.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-5989.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6019.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6030.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6032.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6050.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6067.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6073.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6086.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6093.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6122.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6194.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6202.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6208.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6218.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6221.webp</image:loc></image:image>
+    <image:image><image:loc>https://arkt-conseil.com/labourdette/photos/appartement-marseille-6231.webp</image:loc></image:image>
+  </url>
+  <!-- /labourdette -->
 </urlset>

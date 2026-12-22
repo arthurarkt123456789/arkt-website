@@ -106,3 +106,24 @@
   to = "/hypercopy/"
   status = 301
   force = true
+
+# Labourdette : présentation de l'appartement (FR et EN)
+[[headers]]
+  for = "/labourdette/photos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/labourdette/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[redirects]]
+  from = "/LABOURDETTE"
+  to = "/labourdette/"
+  status = 301
+
+[[redirects]]
+  from = "/LABOURDETTE/*"
+  to = "/labourdette/:splat"
+  status = 301
