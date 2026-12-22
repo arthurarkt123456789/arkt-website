@@ -1,5 +1,5 @@
-// Demandes de visite et offres : arkt-conseil.com/labourdette
-// POST /api/labourdette { motif, nom, email, tel, montant, message, langue, site }
+// Demandes d'informations : arkt-conseil.com/labourdette
+// POST /api/labourdette { nom, email, tel, message, langue, site }
 // Envoi par Resend (RESEND_API_KEY). "site" est un champ piège, invisible pour les visiteurs.
 export const config = { path: "/api/labourdette" };
 
@@ -18,16 +18,13 @@ export default async (req) => {
   if (d.site) return rep(200, { ok: true });
 
   const nom = net(d.nom, 120).replace(/\s+/g, " "), email = net(d.email, 200), tel = net(d.tel, 40), message = net(d.message, 4000);
-  const offre = d.motif === "offre";
-  const montant = offre ? String(d.montant ?? "").replace(/\D/g, "").slice(0, 10) : "";
-  if (!nom || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email) || (offre && !montant)) return rep(422, { ok: false });
+  if (!nom || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)) return rep(422, { ok: false });
 
   const cle = process.env.RESEND_API_KEY;
   if (!cle) { console.error("RESEND_API_KEY manquante"); return rep(503, { ok: false }); }
 
-  const euros = montant ? `${Number(montant).toLocaleString("fr-FR")} €` : "";
-  const sujet = offre ? `Labourdette : offre à ${euros}, ${nom}` : `Labourdette : demande de visite, ${nom}`;
-  const lignes = [["Demande", offre ? "Offre" : "Visite"], ["Montant", euros], ["Nom", nom], ["E-mail", email], ["Téléphone", tel], ["Langue", d.langue === "en" ? "anglais" : "français"], ["Message", message]].filter(([, v]) => v);
+  const sujet = `Labourdette : demande de ${nom}`;
+  const lignes = [["Nom", nom], ["E-mail", email], ["Téléphone", tel], ["Langue", d.langue === "en" ? "anglais" : "français"], ["Message", message]].filter(([, v]) => v);
   const html = `<div style="font-family:sans-serif;max-width:600px;line-height:1.5">${lignes.map(([k, v]) => `<p style="margin:0 0 12px"><strong>${k}</strong><br>${esc(v).replace(/\n/g, "<br>")}</p>`).join("")}</div>`;
   const text = lignes.map(([k, v]) => `${k} : ${v}`).join("\n");
 
