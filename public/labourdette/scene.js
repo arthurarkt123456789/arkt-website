@@ -67,8 +67,10 @@ export function build(THREE){
   wall(9.75,11.01,9.97,10.48,{s:F,e:F,n:'ocre',w:'ocre'});
   room=6; wall(10.5,11.01,2.67,3.47,{e:F}); room=5; wall(10.5,11.01,3.47,6.78,{e:F,w:'carreau'}); room=7; wall(10.5,11.01,6.78,9.97,{e:F,w:'ocre'});
   // piliers de béton en saillie entre les balcons
-  room=0;for(const[a,b]of[[-.49,.665],[3.085,3.896],[6.316,7.14],[9.56,10.48]])wall(-1.29,-.505,a,b,{w:F,n:F,s:F,e:F});
-  for(const[a,b]of[[-.505,.093],[2.513,3.91],[6.42,7.46],[9.75,11.01]])wall(a,b,10.48,11.45,{w:F,n:F,s:F,e:F});
+  // voiles de 40 cm centrés entre les baies ; les balcons occupent tout l'espace entre deux voiles
+  const VO=[[-.49,-.09],[3.29,3.69],[6.53,6.93],[10.08,10.48]],VS=[[-.505,-.105],[3.01,3.41],[6.74,7.14],[10.61,11.01]];
+  const BO=VO.slice(1).map((v,i)=>[VO[i][1],v[0]]),BS=VS.slice(1).map((v,i)=>[VS[i][1],v[0]]);
+  room=0;for(const[a,b]of VO)wall(-1.29,-.505,a,b,{w:F,n:F,s:F,e:F});for(const[a,b]of VS)wall(a,b,10.48,11.45,{w:F,n:F,s:F,e:F});
   // linteaux
   room=0; for(const[a,p,s,e]of WINDOWS){ if(a=='x')wall(-.505,0,s,e,{w:F},2.3,HC); else {room=s<3?0:s<7?3:7;wall(s,e,9.97,10.48,{s:F,n:s>7?'noir':M},2.3,HC);} }
   // cuisine / buanderie
@@ -106,9 +108,11 @@ export function build(THREE){
   floor('leopard',7,7.6,10.5,6.96,9.97); floor('leopard',7,7.22,7.6,7.5,9.97);
   floor('bleut',5,8.66,10.5,4.82,6.65); floor('bleut',5,8.7,10.5,3.47,4.82,.06); floor('bleut',6,8.7,10.5,2.6,3.47);
   quad('bleut',V(8.74,0,4.82),V(1.76,0,0),V(0,.06,0),.04,5);
-  for(const[a,p,d,e]of WINDOWS)if(a=='x'){floor('dalle',0,-1.29,0,d,e,-.02,.05);quad('facade',V(-1.29,-.25,d),V(0,0,e-d),V(0,.23,0),.08,0)}else{floor('dalle',0,d,e,9.97,11.45,-.02,.05);quad('facade',V(d,-.25,11.45),V(e-d,0,0),V(0,.23,0),.08,0)}
-  for(const[a,b]of[[-.49,.665],[3.085,3.896],[6.316,7.14],[9.56,10.48]])quad('facade',V(-1.29,-.25,a),V(0,0,b-a),V(0,.25,0),.08,0);
-  for(const[a,b]of[[-.505,.093],[2.513,3.91],[6.42,7.46],[9.75,11.01]])quad('facade',V(a,-.25,11.45),V(b-a,0,0),V(0,.25,0),.08,0);
+  for(const[a,p,d,e]of WINDOWS)a=='x'?floor('dalle',0,-.505,0,d,e,-.02,.05):floor('dalle',0,d,e,9.97,10.48,-.02,.05);
+  for(const[d,e]of BO){floor('dalle',0,-1.29,-.505,d,e,-.02,.05);quad('facade',V(-1.29,-.25,d),V(0,0,e-d),V(0,.23,0),.08,0)}
+  for(const[d,e]of BS){floor('dalle',0,d,e,10.48,11.45,-.02,.05);quad('facade',V(d,-.25,11.45),V(e-d,0,0),V(0,.23,0),.08,0)}
+  for(const[a,b]of VO)quad('facade',V(-1.29,-.25,a),V(0,0,b-a),V(0,.25,0),.08,0);
+  for(const[a,b]of VS)quad('facade',V(a,-.25,11.45),V(b-a,0,0),V(0,.25,0),.08,0);
   const nc=charts.length; quad('fond',V(-9,-.26,20),V(29,0,0),V(0,0,-30),.09,0);
   // rangement des surfaces dans l'atlas
   const A=2048,order=charts.map((c,i)=>i).sort((a,b)=>charts[b].h-charts[a].h||charts[b].w-charts[a].w);
@@ -188,7 +192,7 @@ export function build(THREE){
   togo('orange',T(1.15,0,9.42,Math.PI+.12),1.35);togo('orange',T(1.0,0,8.52,.1),.82,0);
   // balcon : garde-corps et jardinières visibles sur les photos
   { const gc=(x0,z0,x1,z1)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.round(L/.14);for(let i=0;i<=n;i++)cyl('metal',.008,.008,.92,x0+(x1-x0)*i/n,.46,z0+(z1-z0)*i/n,null,5,3);for(const y of[.12,.92])B('metal',Math.min(x0,x1)-.015,Math.max(x0,x1)+.015,y,y+.035,Math.min(z0,z1)-.015,Math.max(z0,z1)+.015,.004,{s:.3})};
-    for(const[a,p,d,e]of WINDOWS)a=='x'?gc(-1.24,d+.02,-1.24,e-.02):gc(d+.02,11.4,e-.02,11.4);
+    for(const[d,e]of BO)gc(-1.24,d+.02,-1.24,e-.02);for(const[d,e]of BS)gc(d+.02,11.4,e-.02,11.4);
     plante(-.85,5.9,1.2,.42,'feuille',.26,.45);plante(-.9,5.2,.52,.2,'feuille',.17,.32);plante(-.9,4.3,.62,.34,'feuille',.2,.38);plante(-.85,1.7,1.1,.4,'feuille',.24,.42);plante(-.85,9.15,1.15,.36,'feuille',.24,.42);plante(.5,10.95,.8,.28,'feuille',.2,.38);plante(2.1,10.98,.6,.28,'feuille',.22,.4);plante(4.3,10.95,1.0,.26,'feuille',.2,.4);}
   // Bar de l'entrée
   room=1; B('noyerf',4.51,4.99,.0,.88,3.08,3.62);B('marbre',4.5,5,.88,.92,3.05,3.64,.004);S(4.5,5,3,3.65);
