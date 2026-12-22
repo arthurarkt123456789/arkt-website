@@ -2,7 +2,7 @@
 // x vers la droite du plan, z vers le bas du plan, y vers le haut. Partagé entre la page et le calcul de lumière.
 export const HC = 1.45; // hauteur de coupe de la maquette, comme sur le plan
 export const MATS = {
-  mur:    { c:'#ece6dc', g:.0 }, plafond:{ c:'#f4f1ea', g:0 }, facade:{ c:'#cfc7ba', g:0 },
+  mur:    { c:'#ece6dc', g:.0 }, plafond:{ c:'#ffffff', g:0 }, facade:{ c:'#cfc7ba', g:0 },
   ardoise:{ c:'#a9bacb', g:.35, r:4 }, bordeaux:{ c:'#7d1a34', g:.9, r:3 }, noir:{ c:'#a39b8f', g:.5, r:4 },
   sapin:  { c:'#0a9a66', g:1.3, r:2 }, nuit:{ c:'#8a5f42', g:.4, r:4 },
   sol:    { c:'#e6d3b8' },
@@ -20,7 +20,7 @@ export const MATS = {
   blanc:  { c:'#f3f1ec', g:.5, r:3 }, ecran:{ c:'#060607', g:2, r:.4 }, damier:{ t:'damier', s:.4, avg:'#6b6322', g:1, r:2 },
   v1:{ c:'#4a1220', g:0 }, v2:{ c:'#d9d0c2', g:0 }, v3:{ c:'#33476e', g:0 }, v4:{ c:'#8d7a63', g:0 }, v5:{ c:'#1c1c1e', g:0 },
   rouge:{ c:'#a3152f', g:0 }, orange:{ c:'#d9581c', g:0 }, inox:{ c:'#b4b8bb', g:0 }, ocre:{ c:'#a87a3a', g:0 }, bleut:{ c:'#33508f', g:0 }, feuille:{ c:'#5d9a4a', g:0 }, pot:{ c:'#ddd3c4', g:0 }, briques:{ c:'#e0b52f', g:0 },
-  fond:{ c:'#6b1429', g:0 }, coupe:  { c:'#84243b', g:0 }, lampe:{ c:'#fff0b8', g:0, e:1 }
+  voisin:{ c:'#dcd6cf', g:0 }, fond:{ c:'#ffffff', g:0 }, coupe:  { c:'#2d2826', g:0 }, lampe:{ c:'#fff0b8', g:0, e:1 }
 };
 // Sondes de réflexion : volume de chaque pièce
 export const ROOMS = [
@@ -247,6 +247,6 @@ export function build(THREE){
     bar(s,s+.045,0,2.3);bar(e-.045,e,0,2.3);bar(m-.04,m+.04,0,2.3);bar(s,e,2.255,2.3);bar(s,e,0,.05);solids.push(a=='x'?[p-.1,p+.1,s,e]:[s,e,p-.1,p+.1]);}
   room=2;for(const x of[3.91,4.8,5.685])B('metal',x,x+.045,0,HC,-.28,-.22,.004,{s:.3});solids.push([3.91,5.73,-.4,-.2]);
   // tranches de coupe visibles en maquette
-  room=0;for(const b of boxes)if(b.y1==HC){const g=new THREE.PlaneGeometry(b.x1-b.x0,b.z1-b.z0);g.rotateX(-Math.PI/2);part('coupe',g,T((b.x0+b.x1)/2,HC+.001,(b.z0+b.z1)/2),{cap:1,ghost:1});}
+  room=0;for(const b of boxes)if(b.y1==HC){const g=new THREE.PlaneGeometry(b.x1-b.x0,b.z1-b.z0);g.rotateX(-Math.PI/2);part(b.x0>=5.7&&b.z1<=2.68?'voisin':'coupe',g,T((b.x0+b.x1)/2,HC+.001,(b.z0+b.z1)/2),{cap:1,ghost:1});}
   return {parts,charts,atlas:[A,atlasH],solids,walls};
 }

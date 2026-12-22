@@ -27,20 +27,20 @@ const region=(x,z)=>{const i=PIECES.findIndex(q=>dedans(q.p,x,z));return i<0?NR-
 
 const cv=$('#vue'),st=$('#visite');let W=1,H=1,R;
 try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){cv.hidden=true;throw e}
-R.outputColorSpace=THREE.LinearSRGBColorSpace;R.setClearColor(0x6b1429,1);
+R.outputColorSpace=THREE.LinearSRGBColorSpace;R.setClearColor(0xffffff,1);
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(20,1,1,120);
 const U={uOmb:{value:null},uSel:{value:new Float32Array(NR)},uFoc:{value:0},uRise:{value:calme?1:0}};
 const VS=`attribute float omb,reg;attribute vec2 luv;varying vec2 vU,vL;varying float vO,vS;varying vec3 vP,vN;uniform float uRise,uSel[${NR}];
 void main(){vU=uv;vL=luv;vO=omb;vP=position;vN=normal;vS=uSel[int(reg+.5)];vec3 p=position;float d=clamp(uRise*2.2-length(p.xz-vec2(5.2,5.))*.16,0.,1.);d=1.-pow(1.-d,4.);if(p.y>0.)p.y*=mix(.004,1.,d);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`;
 // Couleurs posées en aplat : ivoire au repos, teinte de la pièce quand elle est choisie
-const FS=`precision highp float;varying vec2 vU,vL;varying float vO,vS;varying vec3 vP,vN;uniform sampler2D uOmb,uMap;uniform vec3 uK;uniform float uFoc,uS,uRise;uniform bool uVx,uTex,uCut,uFond,uUv;
+const FS=`precision highp float;varying vec2 vU,vL;varying float vO,vS;varying vec3 vP,vN;uniform sampler2D uOmb,uMap;uniform vec3 uK;uniform float uFoc,uS,uRise;uniform bool uVx,uTex,uCut,uFond,uUv,uPoche;
 void main(){float o=uVx?vO:texture2D(uOmb,vL).r;o=o*o*2.;vec3 k=uK;
  if(uTex){vec3 a=abs(vN);vec4 t=texture2D(uMap,uUv?vU:(a.y>.6?vP.xz:a.x>a.z?vP.zy:vP.xy)/uS);if(uCut&&t.a<.5)discard;k=t.rgb;}
  float l=clamp(o/1.72,0.,1.08);
- if(uFond){float e=smoothstep(4.,1.,abs(vP.x-5.)-9.)*smoothstep(4.,1.,abs(vP.z-5.)-9.);float m=mix(1.,clamp(o/1.80,0.,1.),e*uRise);gl_FragColor=vec4(uK*mix(vec3(.50,.40,.46),vec3(1.),m),1.);return;}
- vec3 iv=vec3(.985,.945,.905);vec3 c=mix(iv,k,vS);
- vec3 ombre=mix(vec3(.60,.36,.38),vec3(.52,.42,.46),vS);c*=mix(ombre,vec3(1.),smoothstep(.0,1.,l)*.55+l*.45);
- c=mix(c,mix(c,vec3(.47,.10,.18),.70),uFoc*(1.-vS));
+ if(uFond){float e=smoothstep(4.,1.,abs(vP.x-5.)-9.)*smoothstep(4.,1.,abs(vP.z-5.)-9.);float m=mix(1.,smoothstep(.0,1.,clamp(o/1.60,0.,1.)),e*uRise);gl_FragColor=vec4(uK*mix(vec3(.80,.785,.77),vec3(1.),m),1.);return;}
+ if(uPoche){gl_FragColor=vec4(mix(uK,vec3(.90,.885,.87),uFoc*.72),1.);return;}vec3 iv=vec3(.965,.95,.93);vec3 c=mix(iv,k,vS);
+ vec3 ombre=mix(vec3(.66,.63,.61),vec3(.50,.47,.47),vS);c*=mix(ombre,vec3(1.),smoothstep(.0,1.,l)*.55+l*.45);
+ c=mix(c,mix(c,vec3(.965,.957,.945),.66),uFoc*(1.-vS));
  gl_FragColor=vec4(c+(fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))-.5)/255.,1.);}`;
 const img=u=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ko(new Error(u));i.src=BASE+u});
 async function charge(){
@@ -57,7 +57,7 @@ async function charge(){
  const bl=new THREE.DataTexture(new Uint8Array([255,255,255,255]),1,1);bl.needsUpdate=true;
  for(const g of B.values()){const m=MATS[g.m],geo=new THREE.BufferGeometry(),f=(n,a,s)=>geo.setAttribute(n,new THREE.Float32BufferAttribute(a,s));f('position',g.p,3);f('normal',g.n,3);f('uv',g.u,2);f('luv',g.l,2);f('reg',g.r,1);geo.setAttribute('omb',new THREE.BufferAttribute(new Uint8Array(g.o),1,true));geo.setIndex(g.x);
   const h=m.c||'#ffffff',col=new THREE.Vector3(...[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255));
-  const me=new THREE.Mesh(geo,new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:FS,side:g.vx?THREE.DoubleSide:THREE.FrontSide,uniforms:{...U,uK:{value:col},uMap:{value:m.t?T[m.t]:bl},uTex:{value:!!m.t},uCut:{value:g.m=='tigre'},uUv:{value:!!m.uv},uS:{value:m.s||1},uVx:{value:g.vx},uFond:{value:g.m=='fond'}}}));me.frustumCulled=false;if(g.m=='fond')me.renderOrder=-1;scene.add(me)}
+  const me=new THREE.Mesh(geo,new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:FS,side:g.vx?THREE.DoubleSide:THREE.FrontSide,uniforms:{...U,uK:{value:col},uMap:{value:m.t?T[m.t]:bl},uTex:{value:!!m.t},uCut:{value:g.m=='tigre'},uUv:{value:!!m.uv},uS:{value:m.s||1},uVx:{value:g.vx},uFond:{value:g.m=='fond'},uPoche:{value:g.m=='coupe'||g.m=='voisin'}}}));me.frustumCulled=false;if(g.m=='fond')me.renderOrder=-1;scene.add(me)}
  // vitrages
  const vm=new THREE.MeshBasicMaterial({color:0xcfe6ea,transparent:true,opacity:.26,depthWrite:false,side:THREE.DoubleSide});
  for(const[a,p,s,e]of[...WINDOWS,['z',-.25,3.91,5.73]]){const g=new THREE.PlaneGeometry(e-s,HC-.02);if(a=='x')g.rotateY(Math.PI/2);const m=new THREE.Mesh(g,vm);m.position.set(a=='x'?p:(s+e)/2,HC/2,a=='x'?(s+e)/2:p);scene.add(m);verres.push(m)}
@@ -96,7 +96,7 @@ let traits=[],oeil=null;const vis={x:0,z:0,a:0,ok:0};const NS='http://www.w3.org
 const GENERAL=[[0,-.75,3.67,-.75,'3,67 m'],[3.91,-.75,6.58,-.75,'2,67 m'],[-1.65,0,-1.65,9.96,'9,96 m'],[0,11.9,3.7,11.9,'3,70 m'],[3.91,11.9,7.19,11.9,'3,28 m'],[7.25,11.9,10.5,11.9,'3,24 m'],[11.45,3.51,11.45,6.61,'3,09 m'],[11.45,6.95,11.45,9.97,'3,02 m']];
 const NOMS={entree:[6.75,4.15,'Entrée'],cuisine:[1.55,2.62,'Cuisine'],sejour:[2.55,3.98,'Séjour'],salon:[1.6,7.45,'Salon'],bureau:[4.62,7.1,'Bureau'],suite:[8.75,8.55,'Suite'],dressing:[6.75,6.33,'Dressing'],eau:[9.62,5.15,'Salle','d’eau'],wc:[9.62,3.06,'WC'],buanderie:[5.12,1.75,'Buan-','derie'],balcon:[5.17,10.9,'Balcon']};let noms=[];
 if(EN){Object.assign(NOMS,{entree:[6.75,4.15,'Entrance'],cuisine:[1.55,2.62,'Kitchen'],sejour:[2.55,3.98,'Dining'],salon:[1.6,7.45,'Living'],bureau:[4.62,7.1,'Study'],suite:[8.75,8.55,'Bedroom'],eau:[9.62,5.15,'Shower','room'],buanderie:[5.12,1.75,'Laun-','dry'],balcon:[5.17,10.9,'Balcony']});for(const g of GENERAL)g[4]=g[4].replace(',','.')}
-function cotes(){const L=sel>=0?PIECES[sel].c.slice(0,etroit()?2:9):vue=='plan'&&!etroit()?GENERAL:[],s=$('#cotes');s.replaceChildren();noms=vue=='plan'?PIECES.map((p,i)=>{const[x,z,...l]=NOMS[p.id],t=document.createElementNS(NS,'text');t.setAttribute('class','nom'+(i==sel?' on':sel>=0?' loin':''));l.forEach((w,k)=>{const n=document.createElementNS(NS,'tspan');n.textContent=w;n.dataset.k=k-(l.length-1)/2;t.append(n)});if(i!=sel)s.append(t);return{t,v:new THREE.Vector3(x,.03,z),on:i!=sel}}).filter(n=>n.on):[];s.classList.toggle('g',sel<0);oeil=null;if(sel>=0&&PIECES[sel].f.length){const o=document.createElementNS(NS,'polygon'),c=document.createElementNS(NS,'circle');o.id='oeil';c.id='pt';c.setAttribute('r',6);s.append(o,c);oeil={o,c}}traits=L.map(([a,b,c,d,t])=>{const g=document.createElementNS(NS,'g'),l=[0,1,2].map(()=>g.appendChild(document.createElementNS(NS,'line'))),r=g.appendChild(document.createElementNS(NS,'rect')),x=g.appendChild(document.createElementNS(NS,'text'));x.textContent=t;const w=t.length*8+12;r.setAttribute('width',w);r.setAttribute('height',24);r.setAttribute('rx',12);if(sel<0)l.forEach(e=>e.style.stroke='#ffeaa3');s.append(g);return{g,l,r,x,w,a:new THREE.Vector3(a,.03,b),b:new THREE.Vector3(c,.03,d)}});}
+function cotes(){const L=sel>=0?PIECES[sel].c.slice(0,etroit()?2:9):vue=='plan'&&!etroit()?GENERAL:[],s=$('#cotes');s.replaceChildren();noms=vue=='plan'?PIECES.map((p,i)=>{const[x,z,...l]=NOMS[p.id],t=document.createElementNS(NS,'text');t.setAttribute('class','nom'+(i==sel?' on':sel>=0?' loin':''));l.forEach((w,k)=>{const n=document.createElementNS(NS,'tspan');n.textContent=w;n.dataset.k=k-(l.length-1)/2;t.append(n)});if(i!=sel)s.append(t);return{t,v:new THREE.Vector3(x,.03,z),on:i!=sel}}).filter(n=>n.on):[];s.classList.toggle('g',sel<0);oeil=null;if(sel>=0&&PIECES[sel].f.length){const o=document.createElementNS(NS,'polygon'),c=document.createElementNS(NS,'circle');o.id='oeil';c.id='pt';c.setAttribute('r',6);s.append(o,c);oeil={o,c}}traits=L.map(([a,b,c,d,t])=>{const g=document.createElementNS(NS,'g'),l=[0,1,2].map(()=>g.appendChild(document.createElementNS(NS,'line'))),r=g.appendChild(document.createElementNS(NS,'rect')),x=g.appendChild(document.createElementNS(NS,'text'));x.textContent=t;const w=t.length*8+12;r.setAttribute('width',w);r.setAttribute('height',24);r.setAttribute('rx',12);if(sel<0)l.forEach(e=>e.style.stroke='var(--or)');s.append(g);return{g,l,r,x,w,a:new THREE.Vector3(a,.03,b),b:new THREE.Vector3(c,.03,d)}});}
 const v1=new THREE.Vector3,v2=new THREE.Vector3;
 function traceCotes(op){for(const n of noms){v1.copy(n.v).project(cam);const x=((v1.x+1)/2*W).toFixed(1),y=(1-v1.y)/2*H;for(const c of n.t.children){c.setAttribute('x',x);c.setAttribute('y',(y+c.dataset.k*15).toFixed(1))}n.t.style.opacity=Math.max(0,1-cur.ph*5)*U.uRise.value}
  for(const t of traits){v1.copy(t.a).project(cam);v2.copy(t.b).project(cam);const ax=(v1.x+1)/2*W,ay=(1-v1.y)/2*H,bx=(v2.x+1)/2*W,by=(1-v2.y)/2*H,L=Math.hypot(bx-ax,by-ay)||1,nx=-(by-ay)/L*6,ny=(bx-ax)/L*6,mx=(ax+bx)/2,my=(ay+by)/2;
