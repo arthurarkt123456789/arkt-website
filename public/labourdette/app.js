@@ -119,7 +119,10 @@ cv.addEventListener('pointermove',e=>{const p=pt.get(e.pointerId);if(!p){if(e.po
  if(bouge<6)return;if(vue=='plan')glisse(dx,dy);else{but.th-=dx*.006;but.ph=Math.max(.12,Math.min(1.22,but.ph-dy*.005))}});
 const fin=e=>{if(!pt.delete(e.pointerId))return;if(e.type=='pointerup'&&bouge<6){const i=sous(e);if(i>=0)choisir(i);else if(sel>=0)choisir(sel)}if(e.pointerType!='mouse')surv=-1};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);cv.addEventListener('pointerleave',()=>{if(!pt.size)surv=-1});
 const zoom=k=>{if(etroit())return;but.r=Math.max(.32,Math.min(1.6,but.r*k));repos=performance.now()};
-cv.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();zoom(Math.exp(e.deltaY*.008))}},{passive:false});
+// geste à dominante horizontale : la maquette tourne, la page reste en place
+{let d=null,tient=null;cv.addEventListener('touchstart',e=>{const t=e.touches[0];d=[t.clientX,t.clientY];tient=e.touches.length>1?true:null},{passive:true});
+cv.addEventListener('touchmove',e=>{if(!d)return;if(tient===null){const x=Math.abs(e.touches[0].clientX-d[0]),y=Math.abs(e.touches[0].clientY-d[1]);if(x+y<3){return}tient=x>y*.6}if(tient&&e.cancelable)e.preventDefault()},{passive:false})}
+cv.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey&&Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();if(vue=='volume')but.th+=e.deltaX*.004;repos=performance.now();return}if(e.ctrlKey||e.metaKey){e.preventDefault();zoom(Math.exp(e.deltaY*.008))}},{passive:false});
 cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-.2,0],ArrowRight:[.2,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key];if(k){if(vue=='volume')but.th+=k[0];if(vue=='volume')but.ph=Math.max(.12,Math.min(1.22,but.ph+k[1]));repos=performance.now();e.preventDefault()}if(e.key=='+')zoom(.85);if(e.key=='-')zoom(1.18)});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&sel>=0&&!loupe.open)choisir(sel)});
 
@@ -138,5 +141,5 @@ function image(t){const dt=Math.min(.05,(t-der)/1000||.016);der=t;const k=calme?
  cadre._+=(cadre()-cadre._)*k;verres.forEach(m=>m.visible=U.uRise.value>.8);
  traceCotes(Math.max(0,1-Math.abs(cur.r-but.r)*4-Math.abs(cur.ph-but.ph)*2));R.render(scene,cam)}
 taille();cadre._=cadre();
-charge().then(()=>{voir('plan');Object.assign(cur,{x:but.x,z:but.z});Object.assign(cur,{th:0,ph:0.0001,r:1});taille();cadre._=cadre();repos=performance.now();if(window.__TEST){window.__B={choisir,voir,montre,fini(){U.uRise.value=1;for(let i=0;i<140;i++)image(der+50)},survol(i){surv=i}};return}
+charge().then(()=>{voir('volume');Object.assign(cur,{x:but.x,z:but.z});taille();cadre._=cadre();repos=performance.now();if(window.__TEST){window.__B={choisir,voir,montre,fini(){U.uRise.value=1;for(let i=0;i<140;i++)image(der+50)},survol(i){surv=i}};return}
  der=performance.now();const b=t=>{requestAnimationFrame(b);if(actif)image(t);else der=t};requestAnimationFrame(b)}).catch(e=>{console.error(e);cv.hidden=true});

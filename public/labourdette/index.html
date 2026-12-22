@@ -124,7 +124,7 @@ figure.p img{aspect-ratio:3/4;height:auto}figure.l img{aspect-ratio:4/3;height:a
 #pieces button:hover,#pieces button.vu{transform:translateX(6px)}#pieces button[aria-pressed=true]{color:var(--or);transform:translateX(12px)}
 #volet{position:absolute;right:0;top:0;bottom:0;width:46%;display:flex;flex-direction:column;transform:translateX(102%);transition:transform .9s cubic-bezier(.2,.75,.2,1),visibility .9s;visibility:hidden;background:var(--bg)}
 #volet.ou{transform:none;visibility:visible}
-#bande{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}#bande::-webkit-scrollbar{display:none}
+#bande{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}#bande,#pieces{overscroll-behavior-x:contain}#bande::-webkit-scrollbar{display:none}
 #bande button{flex:0 0 100%;scroll-snap-align:start;padding:0;height:100%;cursor:zoom-in;min-width:0}#bande button:focus-visible{outline-offset:-6px}
 #fiche{display:grid;grid-template-columns:1fr auto;gap:4px 20px;align-items:end;padding:22px var(--g) 26px 28px}
 #fiche h2{font-size:clamp(34px,3.7vw,56px)}#fiche p{grid-column:1/-1}#dim{color:var(--or);margin-top:8px}#txt:empty{display:none}
@@ -146,9 +146,9 @@ figure.p img{aspect-ratio:3/4;height:auto}figure.l img{aspect-ratio:4/3;height:a
 </style>
 <section id="visite" aria-label="Plan interactif">
 <canvas id="vue" tabindex="0" aria-label="Maquette 3D de l’appartement. Flèches pour tourner."></canvas><svg id="cotes" aria-hidden="true"></svg>
-<div id="vues" role="group" aria-label="Vue"><button data-v="plan" aria-pressed="true">Plan</button><button data-v="volume" aria-pressed="false">Volume</button></div>
+<div id="vues" role="group" aria-label="Vue"><button data-v="volume" aria-pressed="true">Volume</button><button data-v="plan" aria-pressed="false">Plan</button></div>
 <nav id="pieces" aria-label="Pièces"></nav>
-<p id="invite">Touchez une pièce pour voir ses photos et ses cotes.</p>
+<p id="invite">Glissez pour tourner. Touchez une pièce pour voir ses photos.</p>
 <div id="volet" aria-live="polite"><div id="bande"></div><div id="fiche"><h2 id="nom"></h2><div class="fl" id="nav1"><button id="p1" aria-label="Photo précédente"><svg class="ic" viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></button><span id="n1"></span><button id="s1" aria-label="Photo suivante"><svg class="ic" viewBox="0 0 20 20"><path d="M8 4l6 6-6 6"/></svg></button></div><p id="dim"></p><p id="txt"></p></div>
 <button id="ferme" class="x" aria-label="Revenir à l’ensemble"><svg class="ic" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
 </section>
@@ -175,9 +175,9 @@ footer{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;a
 </style>
 <footer><span>Labourdette, Marseille</span><a href="#une">Revenir au début</a></footer>
 <style>
-#versplan{position:fixed;z-index:5;right:var(--g);bottom:calc(var(--g) + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;min-height:52px;padding:0 24px 0 20px;border-radius:99px;background:var(--ink);color:#fff;font-size:17px;text-decoration:none;box-shadow:0 0 0 1px rgba(255,255,255,.35);transition:background .25s,opacity .3s,visibility .3s}#versplan:hover{background:var(--vin)}#versplan.off{opacity:0;visibility:hidden}
+#versplan{position:fixed;z-index:5;right:var(--g);bottom:calc(var(--g) + env(safe-area-inset-bottom));display:flex;align-items:center;gap:13px;min-height:66px;padding:0 30px 0 24px;border-radius:99px;background:#ff6a26;color:var(--ink);font-size:20px;font-weight:500;text-decoration:none;box-shadow:0 6px 22px rgba(20,18,17,.28);transition:background .25s,opacity .3s,visibility .3s}#versplan .ic{width:27px}#versplan:hover{background:#ff8347}#versplan.off{opacity:0;visibility:hidden}
 </style>
-<a id="versplan" href="#visite"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v14H3zM3 11h5M9 3v4M12 17v-6h5"/></svg>Voir le plan</a>
+<a id="versplan" href="#visite"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v14H3zM3 11h5M9 3v4M12 17v-6h5"/></svg>Voir le plan 3D</a>
 <dialog id="loupe" aria-label="Photo en plein écran"><img id="grande" alt=""><button class="x" id="lx" aria-label="Fermer"><svg class="ic" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button><div class="fl"><button id="p2" aria-label="Photo précédente"><svg class="ic" viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></button><span id="n2"></span><button id="s2" aria-label="Photo suivante"><svg class="ic" viewBox="0 0 20 20"><path d="M8 4l6 6-6 6"/></svg></button></div></dialog>
 <script type="importmap">{"imports":{"three":"/labourdette/three.module.min.js"}}</script>
 <script type="module">
