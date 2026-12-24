@@ -138,3 +138,10 @@
   from = "/n"
   to = "/noel/"
   status = 302
+
+# Carte de Noël : jamais indexée (page, photos, places)
+[[headers]]
+  for = "/noel/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    Cache-Control = "no-cache"

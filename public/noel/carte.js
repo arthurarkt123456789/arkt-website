@@ -5,7 +5,7 @@ let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
 const {sin,cos,PI,abs,min,max,atan2,acos,hypot,floor}=Math;
 
 /* papier déchiré */
-$$('.p>span,#billet>div,#act a,#act button').forEach(e=>{
+$$('.p>span,#billet>div,#suivant,#act a,#act button').forEach(e=>{
   const n=13,a=[];
   const j=()=>(rnd()*3.4).toFixed(1);
   for(let i=0;i<=n;i++)a.push(`${(i/n*100).toFixed(1)}% ${j()}px`);
@@ -60,11 +60,11 @@ const pm='#f0c3a0',pw='#f3cdae',nz='#1c2547';
 $('#couple').innerHTML=`<ellipse cx="0" cy="3" rx="112" ry="9" fill="#2b1020" opacity=".4"/>
 <g id="H">${jambe('m','L',M,'#27315c','#2b1020',-1)}${jambe('m','R',M,'#27315c','#2b1020',1)}${bras('m','O',M,nz,pm)}
  <g id="mT"><path class="cut" fill="${nz}" d="M-25-82C-14-90 14-90 25-82L18-34 20 8H-20L-18-34z"/><path fill="#fff4df" d="M-9-87H9L0-42z"/><path fill="#c4252b" d="M-10-86 0-81 10-86V-74L0-79-10-74z"/><circle fill="#f5c04a" cy="-30" r="2.600"/><circle fill="#f5c04a" cy="-16" r="2.600"/>
- <g id="mH"><path class="cut" fill="${pm}" d="M-19-6C-19-24 19-24 19-6 19 14 9 21 0 21-9 21-19 14-19-6z"/><path fill="#17120f" d="M-20-10H-15V4L-20 2zM20-10H15V4L20 2z"/>${visage}${bonnet}</g></g></g>
+ <g id="mH"><g transform="translate(0 20) scale(1.24) translate(0 -20)"><g class="v"><image href="pierre.webp" x="-25.4" y="-42" width="50.8" height="66"/></g><g transform="translate(0 -20) scale(1.16)">${bonnet}</g></g></g></g></g>
 <g id="F">${jambe('w','L',W,pw,'#f5c04a',-1)}${jambe('w','R',W,pw,'#f5c04a',1)}${bras('w','O',W,pw,pw)}
  <path id="jupe" class="cut" fill="#e4501b"/><path id="jupe2" fill="#f5c04a"/>
  <g id="wT"><path class="cut" fill="#e4501b" d="M-17-72C-10-66 10-66 17-72L12-26 15 4H-15L-12-26z"/><path fill="#f5c04a" d="M-13-24H13L14-15H-14z"/>
- <g id="wH"><path class="cut" fill="#b9762f" d="M-22-6C-23-28 23-28 22-6 25 8 24 18 19 24H-19C-24 18-25 8-22-6z"/><path fill="${pw}" d="M-15-8H15C16 12 8 19 0 19-8 19-16 12-15-8z"/>${visage}${bonnet}</g></g></g>
+ <g id="wH"><path class="cut" fill="#b9762f" d="M-22-6C-23-28 23-28 22-6 25 8 24 18 19 24H-19C-24 18-25 8-22-6z"/><path fill="${pw}" d="M-15-8H15C16 12 8 19 0 19-8 19-16 12-15-8z"/><g transform="translate(0 20) scale(1.24) translate(0 -20)"><g class="v"><image href="brigitte.webp" x="-26.6" y="-42" width="53.3" height="66"/></g><g transform="translate(0 -20) scale(1.16)">${bonnet}</g></g></g></g></g>
 <g id="A">${bras('m','I',M,nz,pm)}<g id="FA">${bras('w','I',W,pw,pw)}</g><g id="v1">${flute}</g><g id="v2">${flute}</g></g>`;
 const E={};$$('#couple [id]').forEach(e=>E[e.id]=e);
 const T=(id,s)=>E[id].setAttribute('transform',s),deg=a=>a*180/PI,f1=n=>n.toFixed(1);
@@ -141,26 +141,23 @@ function lanceSon(){try{if(!ctx){graphe(new(window.AudioContext||window.webkitAu
   if(!muet)ctx.resume()}catch(e){}}
 
 /* déroulé */
-const DUREE=[0,6,7.5,8,8,8.5,0],scenes=$$('.scene'),barres=$('#barres');
+const scenes=$$('.scene'),barres=$('#barres');
 barres.innerHTML='<i><b></b></i>'.repeat(6);const bs=[...barres.querySelectorAll('b')];
-let s=0,ecoule=0,arret=false,avant=performance.now(),horloge=0,img=-1;
-function va(n){s=max(1,min(6,n));ecoule=0;stage.dataset.s=s;$('#couple').classList.toggle('fini',s==6);scenes.forEach((e,i)=>e.classList.toggle('on',i==s-1));bs.forEach((b,i)=>b.style.transform=`scaleX(${i<s-1||s==6?1:0})`);$('#pause').style.display=s==6?'none':''}
-function pause(v){arret=v;$('#pause').setAttribute('aria-label',v?'Reprendre':'Pause');$('#pause path').setAttribute('d',v?'M8 5v14l11-7z':'M8 5v14M16 5v14');if(ctx&&!muet)v?ctx.suspend():ctx.resume()}
+let s=0,arret=false,avant=performance.now(),horloge=0,img=-1;
+function va(n){s=max(1,min(6,n));stage.dataset.s=s;$('#couple').classList.toggle('fini',s==6);scenes.forEach((e,i)=>e.classList.toggle('on',i==s-1));bs.forEach((b,i)=>b.style.transform=`scaleX(${i<s?1:0})`)}
 $('#cadeau').onclick=()=>{if(s)return;lanceSon();$('#cadeau').classList.add('parti');stage.classList.add('ouvert');
   if(!calme)for(let i=0;i<46;i++){const c=document.createElement('i'),t=8+rnd()*12;c.className='conf';c.style.cssText=`width:${t}px;height:${t*(.5+rnd())}px;background:${['#f5c04a','#e4501b','#fff4df','#1c2547','#c4252b'][i%5]};--x:${(rnd()-.5)*115}cqw;--y:${-60+rnd()*95}cqh;--a:${rnd()*900-450}deg`;stage.append(c);setTimeout(()=>c.remove(),2300)}
   s=.5;setTimeout(()=>va(1),1300)};
 const[prec,suiv]=$$('#nav button');
-suiv.onclick=()=>{if(s>=1){if(arret)pause(false);va(s+1)}};prec.onclick=()=>{if(s>=1){if(arret)pause(false);va(s-1)}};
+suiv.onclick=()=>{if(s>=1)va(s+1)};$('#suivant').onclick=suiv.onclick;prec.onclick=()=>{if(s>=1)va(s-1)};
 addEventListener('keydown',e=>{if(s<1)return;if(e.key=='ArrowRight')suiv.onclick();if(e.key=='ArrowLeft')prec.onclick()});
-$('#pause').onclick=()=>pause(!arret);
-$('#rejouer').onclick=()=>{pause(false);va(1)};
+$('#rejouer').onclick=()=>{va(1)};
 $('#son').onclick=()=>{muet=!muet;$('#son .on').style.display=muet?'none':'';$('#son .off').style.display=muet?'':'none';$('#son').setAttribute('aria-label',muet?'Remettre le son':'Couper le son');if(ctx)muet?ctx.suspend():!arret&&ctx.resume()};
 document.addEventListener('visibilitychange',()=>{if(ctx&&!muet&&!arret)document.hidden?ctx.suspend():ctx.resume()});
 function boucle(t){const d=min(.1,(t-avant)/1000);avant=t;
   if(!arret&&!document.hidden){horloge+=d;
-    if(s>=1&&s<6){ecoule+=d;bs[s-1].style.transform=`scaleX(${min(1,ecoule/DUREE[s])})`;if(ecoule>=DUREE[s])va(s+1)}
     const i=floor(horloge*14);if(i!=img&&!(calme&&img>=0&&i%14)){img=i;dessine(floor(s),i/14/SP)}}
   requestAnimationFrame(boucle)}
 dessine(1,0);requestAnimationFrame(boucle);
-window.__carte={va,dessine,pause,graphe,sequence,SP};
+window.__carte={va,dessine,graphe,fige:v=>arret=v,sequence,SP};
 })();
