@@ -60,7 +60,7 @@ const pm='#f0c3a0',pw='#f3cdae',nz='#1c2547';
 $('#couple').innerHTML=`<ellipse cx="0" cy="3" rx="112" ry="9" fill="#2b1020" opacity=".4"/>
 <g id="H">${jambe('m','L',M,'#27315c','#2b1020',-1)}${jambe('m','R',M,'#27315c','#2b1020',1)}${bras('m','O',M,nz,pm)}
  <g id="mT"><path class="cut" fill="${nz}" d="M-25-82C-14-90 14-90 25-82L18-34 20 8H-20L-18-34z"/><path fill="#fff4df" d="M-9-87H9L0-42z"/><path fill="#c4252b" d="M-10-86 0-81 10-86V-74L0-79-10-74z"/><circle fill="#f5c04a" cy="-30" r="2.600"/><circle fill="#f5c04a" cy="-16" r="2.600"/>
- <g id="mH"><path class="cut" fill="${pm}" d="M-19-6C-19-24 19-24 19-6 19 14 9 21 0 21-9 21-19 14-19-6z"/><path fill="#8d8a90" d="M-20-10H-15V4L-20 2zM20-10H15V4L20 2z"/>${visage}${bonnet}</g></g></g>
+ <g id="mH"><path class="cut" fill="${pm}" d="M-19-6C-19-24 19-24 19-6 19 14 9 21 0 21-9 21-19 14-19-6z"/><path fill="#17120f" d="M-20-10H-15V4L-20 2zM20-10H15V4L20 2z"/>${visage}${bonnet}</g></g></g>
 <g id="F">${jambe('w','L',W,pw,'#f5c04a',-1)}${jambe('w','R',W,pw,'#f5c04a',1)}${bras('w','O',W,pw,pw)}
  <path id="jupe" class="cut" fill="#e4501b"/><path id="jupe2" fill="#f5c04a"/>
  <g id="wT"><path class="cut" fill="#e4501b" d="M-17-72C-10-66 10-66 17-72L12-26 15 4H-15L-12-26z"/><path fill="#f5c04a" d="M-13-24H13L14-15H-14z"/>

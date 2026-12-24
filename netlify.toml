@@ -127,3 +127,14 @@
   from = "/LABOURDETTE/*"
   to = "/labourdette/:splat"
   status = 301
+
+# Carte de Noël : adresse courte du QR code tracé à la main
+[[redirects]]
+  from = "/N"
+  to = "/noel/"
+  status = 302
+
+[[redirects]]
+  from = "/n"
+  to = "/noel/"
+  status = 302
