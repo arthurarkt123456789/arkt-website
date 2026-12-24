@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#7d0f16">
+<title>Un cadeau pour Pierre et Brigitte</title>
+<meta property="og:title" content="Un cadeau pour Pierre et Brigitte">
+<meta property="og:description" content="De la part d'Anne-Sophie, Xavier et Arthur">
+<meta property="og:image" content="https://www.arkt-conseil.com/noel/apercu.jpg">
+<link rel="icon" href="data:,">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:block}
+@font-face{font-family:Brush;src:url(caveat-brush.woff2) format("woff2");font-display:block}
+:root{--nuit:#1c2547;--orange:#e4501b;--rouge:#a4151c;--bordeaux:#5d0b14;--or:#f5c04a;--creme:#fff4df;--encre:#2b1020}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--bordeaux);color:var(--encre);font-family:Archivo,sans-serif;-webkit-tap-highlight-color:transparent}
+body{display:grid;place-items:center}
+button,a{font:inherit;color:inherit}
+#stage{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden;container-type:size;user-select:none;-webkit-user-select:none;background:var(--nuit)}
+@media (min-width:600px){#stage{width:min(100vw,60dvh);height:min(100dvh,960px);border-radius:14px}}
+#stage{--u:1cqw}
+@supports (width:min(1cqw,1cqh)){#stage>*{--u:min(1cqw,.52cqh)}}
+.fill{position:absolute;inset:0;width:100%;height:100%}
+#grain{background:url(grain.png);mix-blend-mode:multiply;opacity:.55;pointer-events:none;z-index:30}
+#ciel{background:linear-gradient(#27356b 0,#7b4a7c 24%,#e9774a 46%,#ffc06b 62%)}
+#nuit{background:linear-gradient(#0d1330 0,#2a1a4d 45%,#8a2a4b 70%);opacity:0;transition:opacity 1.2s}
+#stage[data-s="5"] #nuit{opacity:1}
+#monde{pointer-events:none}
+.cut{stroke:var(--creme);stroke-width:5;stroke-linejoin:round;paint-order:stroke}
+.ball{animation:flotte 7s steps(28) infinite alternate}
+.ball.b{animation-duration:9s;animation-delay:-4s}
+@keyframes flotte{to{transform:translate(8px,-22px) rotate(3deg)}}
+.bulb{animation:clign 1.6s steps(1) infinite}
+.bulb:nth-child(3n){animation-delay:-.5s}.bulb:nth-child(3n+1){animation-delay:-1s}
+@keyframes clign{50%{fill:#fff6c9}75%{fill:#e89a2c}}
+.tile{animation:sol 2.2s steps(1) infinite}
+@keyframes sol{33%{fill:#f5c04a}66%{fill:#c8323a}}
+#feux{opacity:0;transition:opacity .8s}
+#stage[data-s="5"] #feux{opacity:1}
+#feux g{animation:feu 1.8s steps(9) infinite;transform-box:fill-box;transform-origin:center}
+#feux g:nth-child(2){animation-delay:-.7s}#feux g:nth-child(3){animation-delay:-1.2s}
+@keyframes feu{0%{transform:scale(.1)}60%{transform:scale(1);opacity:1}100%{transform:scale(1.12);opacity:0}}
+#couple{position:absolute;left:50%;bottom:3cqh;height:49cqh;width:100cqw;transform:translateX(-50%);transition:transform .7s steps(9);transform-origin:50% 100%;filter:drop-shadow(0 4px 3px #2b102066)}
+#stage[data-s="6"] #couple{transform:translateX(-50%) translateY(1.5cqh) scale(.34)}
+.neige{position:absolute;top:-4%;background:#fff;border-radius:46% 54% 50% 50%;animation:tombe linear infinite;pointer-events:none}
+@keyframes tombe{to{transform:translate(6cqw,110cqh) rotate(300deg)}}
+.rideau{position:absolute;top:0;height:100%;width:54%;transition:transform 1.7s steps(20);z-index:8;pointer-events:none;filter:drop-shadow(0 0 5px #2b102088)}
+.rideau svg{width:100%;height:100%;display:block}
+.rideau.g{left:-2%}.rideau.d{right:-2%;transform:scaleX(-1)}
+.ouvert .rideau.g{transform:translateX(-84%)}.ouvert .rideau.d{transform:translateX(84%) scaleX(-1)}
+
+.scene{position:absolute;inset:0;z-index:12;padding:max(8cqh,62px,calc(env(safe-area-inset-top) + 50px)) 5cqw 0;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.1);visibility:hidden;text-align:center;pointer-events:none}
+.scene.on{visibility:visible}
+.p{position:relative;filter:drop-shadow(0 3px 2px #2b102059);transform:rotate(var(--r,-3deg))}
+.on .p{animation:colle .42s steps(5) both;animation-delay:calc(var(--i)*.34s + .25s)}
+@keyframes colle{from{opacity:0;transform:rotate(calc(var(--r,-3deg) + 14deg)) scale(1.7)}to{opacity:1;transform:rotate(var(--r,-3deg))}}
+.p>span{display:block;background:var(--creme);padding:calc(var(--u)*2) calc(var(--u)*4.4);font-weight:650;font-size:calc(var(--u)*4.75);line-height:1.18;white-space:nowrap}
+.p.o>span{background:var(--orange);color:#fff}
+.p.r>span{background:var(--rouge);color:#fff}
+.p.j>span{background:var(--or)}
+.p.n>span{background:var(--nuit);color:#fff}
+.p.xl>span{font-weight:900;font-stretch:125%;font-size:calc(var(--u)*14.5);line-height:1;letter-spacing:-.025em;padding:calc(var(--u)*2.4) calc(var(--u)*5)}
+.p.l>span{font-weight:850;font-stretch:118%;font-size:calc(var(--u)*6.5);line-height:1.05;letter-spacing:-.015em}
+.p.h>span{font-family:Brush,cursive;font-weight:400;font-size:calc(var(--u)*8);line-height:1}
+
+#cadeau{position:absolute;inset:0;z-index:14;border:0;background:none;width:100%;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqh}
+#cadeau svg{width:calc(var(--u)*74);overflow:visible;filter:drop-shadow(0 7px 5px #2b102080);animation:gigote 2.4s steps(1) infinite}
+@keyframes gigote{0%,62%,100%{transform:none}66%,78%,90%{transform:rotate(-3deg)}72%,84%{transform:rotate(3deg)}}
+#cadeau .p{animation:none}
+#couv{transition:transform .8s steps(10);transform-box:fill-box}
+#cadeau.parti{pointer-events:none;transition:opacity .4s 1s,visibility 0s 1.5s;opacity:0;visibility:hidden}
+#cadeau.parti #couv{transform:translate(90px,-520px) rotate(70deg)}
+#cadeau.parti #boite{transition:transform .7s .5s steps(8);transform:translateY(700px)}
+#cadeau.parti .p{visibility:hidden}
+.conf{position:absolute;left:50%;top:52%;z-index:15;pointer-events:none;animation:conf 2.2s cubic-bezier(.12,.7,.4,1) forwards}
+@keyframes conf{60%{opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--a));opacity:0}}
+
+#barres{position:absolute;z-index:20;left:4cqw;right:4cqw;top:max(1.6cqh,env(safe-area-inset-top));display:flex;gap:5px;opacity:0;transition:opacity .5s;pointer-events:none}
+.ouvert #barres{opacity:1}
+#barres i{flex:1;height:5px;border-radius:3px;background:#fff6;overflow:hidden}
+#barres b{display:block;height:100%;width:100%;background:var(--creme);transform-origin:0;transform:scaleX(0)}
+#nav{position:absolute;inset:0;z-index:16;display:none}
+.ouvert #nav{display:flex}
+#stage[data-s="6"] #nav{display:none}
+#nav button{border:0;background:none;height:100%;width:68%;cursor:pointer}#nav button:first-child{width:32%}
+#outils{position:absolute;z-index:21;right:3cqw;top:calc(max(1.6cqh,env(safe-area-inset-top)) + 11px);display:none;gap:8px}
+.ouvert #outils{display:flex}
+#outils button{width:44px;height:44px;border-radius:50%;border:0;background:#2b1020a6;color:#fff;display:grid;place-items:center;cursor:pointer}
+#outils svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--or);outline-offset:-4px}
+
+#fin{padding-top:calc(max(1.6cqh,env(safe-area-inset-top)) + 58px);gap:0;z-index:18}
+#fin.on{pointer-events:auto}
+#billet{width:calc(var(--u)*88);--r:-1.2deg}
+#billet>div{background:var(--creme);padding:calc(var(--u)*5) calc(var(--u)*5) calc(var(--u)*4);text-align:left}
+#billet h2{white-space:nowrap;font-weight:900;font-stretch:125%;font-size:calc(var(--u)*5.7);line-height:1;letter-spacing:-.025em;color:var(--orange)}
+#billet .lieu{font-size:calc(var(--u)*4.1);font-weight:600;margin-top:calc(var(--u)*1.8);line-height:1.3}
+#billet ul{list-style:none;padding:0;margin:calc(var(--u)*3) 0}
+#billet li{display:grid;grid-template-columns:calc(var(--u)*18.5) 1fr;gap:calc(var(--u)*2.5);padding:calc(var(--u)*2.3) 0;border-top:2px dashed #2b102055;font-size:calc(var(--u)*4.1);line-height:1.28;align-items:start}
+#billet li>b{font-weight:900;font-stretch:112%;font-size:calc(var(--u)*5);color:var(--rouge);font-variant-numeric:tabular-nums;line-height:1.12}
+#billet li strong{display:block;font-weight:850;font-size:calc(var(--u)*4.9);line-height:1.15}
+#billet .sig{font-family:Brush,cursive;font-size:calc(var(--u)*6.4);line-height:1.05;color:var(--rouge);border-top:2px dashed #2b102055;padding-top:calc(var(--u)*2.8)}
+#act{display:flex;gap:8px;margin-top:calc(var(--u)*3);width:calc(var(--u)*88)}
+#act a,#act button{flex:1;min-height:46px;border:0;background:var(--or);color:var(--encre);font-weight:750;font-size:max(14px,calc(var(--u)*3.8));text-decoration:none;display:grid;place-items:center;text-align:center;line-height:1.1;cursor:pointer;padding:4px 6px}
+#act button{background:var(--creme)}
+@container (max-height:680px){#couple.fini{opacity:0}}
+@media (prefers-reduced-motion:reduce){.neige,.conf{display:none}.ball,.bulb,.tile,#feux g,#cadeau svg{animation:none}}
+</style>
+</head>
+<body>
+<main id="stage" data-s="0">
+  <div id="ciel" class="fill"></div><div id="nuit" class="fill"></div>
+  <svg id="monde" class="fill" viewBox="0 0 390 844" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <svg id="couple" viewBox="-150 -292 300 304" aria-hidden="true"></svg>
+  <div class="rideau g"></div><div class="rideau d"></div>
+  <div id="neiges"></div>
+
+  <button id="cadeau" aria-label="Ouvrir le cadeau">
+    <div class="p xl j" style="--r:-4deg"><span style="font-size:calc(var(--u)*11)">Joyeux Noël</span></div>
+    <svg viewBox="-150 -170 300 300">
+      <g id="boite">
+        <path class="cut" fill="#e4501b" d="M-108-30 106-34 101 122-103 126z"/>
+        <g fill="#f5c04a"><circle cx="-72" cy="8" r="7"/><circle cx="-58" cy="62" r="7"/><circle cx="-82" cy="100" r="7"/><circle cx="60" cy="2" r="7"/><circle cx="78" cy="52" r="7"/><circle cx="52" cy="92" r="7"/></g>
+        <path fill="#1c2547" d="M-17-31 17-32 16 124-16 124z"/>
+      </g>
+      <g id="couv">
+        <path class="cut" fill="#c93f12" d="M-122-76 119-80 121-28-120-23z"/>
+        <path fill="#1c2547" d="M-18-78 18-79 18-26-18-25z"/>
+        <path class="cut" fill="#1c2547" d="M0-80C-24-150-96-160-92-118-89-90-40-80 0-80zM0-80C22-152 98-158 92-116 88-90 40-80 0-80z"/>
+        <path fill="#36437a" d="M-14-88C-32-124-72-134-72-114-70-100-40-92-14-88zM14-88C32-126 74-132 72-112 68-98 40-92 14-88z"/>
+        <circle class="cut" fill="#1c2547" cy="-82" r="14"/>
+      </g>
+    </svg>
+    <div class="p h" style="--r:2deg"><span>Pierre et Brigitte</span></div>
+    <div class="p n" style="--r:-1deg"><span>Touchez le cadeau pour l'ouvrir</span></div>
+  </button>
+
+  <section class="scene" aria-live="polite">
+    <div class="p h" style="--r:-3deg"><span>Pierre, Brigitte,</span></div>
+    <div class="p l" style="--r:2deg"><span>préparez vos</span></div>
+    <div class="p xl o" style="--r:-4deg"><span style="font-size:calc(var(--u)*12.4)">chaussures</span></div>
+    <div class="p xl j" style="--r:1.5deg"><span style="font-size:calc(var(--u)*13)">de danse&nbsp;!</span></div>
+  </section>
+  <section class="scene">
+    <div class="p" style="--r:2deg"><span>Une journée avec les danseurs de</span></div>
+    <div class="p xl r" style="--r:-4deg"><span style="font-size:calc(var(--u)*11.6)">Danse avec<br>les stars</span></div>
+    <div class="p l j" style="--r:2deg"><span>Samedi 15 mai 2027</span></div>
+    <div class="p" style="--r:-1.5deg"><span>À Lyon, au Dance Concept Event</span></div>
+  </section>
+  <section class="scene">
+    <div class="p l j" style="--r:3deg"><span>13h30</span></div>
+    <div class="p xl o" style="--r:-5deg"><span style="font-size:calc(var(--u)*17)">Rumba</span></div>
+    <div class="p l" style="--r:1.5deg"><span>avec Anthony Colette</span></div>
+    <div class="p n" style="--r:-1.5deg"><span>Vainqueur de Danse avec les stars 2024</span></div>
+    <div class="p h" style="--r:2deg"><span>un cours pour vous deux</span></div>
+  </section>
+  <section class="scene">
+    <div class="p l j" style="--r:-3deg"><span>16h30</span></div>
+    <div class="p xl r" style="--r:4deg"><span style="font-size:calc(var(--u)*17)">Salsa</span></div>
+    <div class="p l" style="--r:-2deg"><span>avec Christophe Licata</span></div>
+    <div class="p n" style="--r:1.5deg"><span>Danseur de Danse avec les stars</span></div>
+    <div class="p h" style="--r:-2deg"><span>un deuxième cours, à deux</span></div>
+  </section>
+  <section class="scene">
+    <div class="p l j" style="--r:3deg"><span>20h30</span></div>
+    <div class="p xl o" style="--r:-3deg"><span style="font-size:calc(var(--u)*11.4)">La grande<br>soirée</span></div>
+    <div class="p" style="--r:1.5deg"><span>Spectacle, danse et champagne</span></div>
+    <div class="p l r" style="--r:-1.5deg"><span>Votre table VIP pour 4</span></div>
+    <div class="p h" style="--r:2deg"><span>invitez deux amis&nbsp;!</span></div>
+  </section>
+  <section class="scene" id="fin">
+    <div class="p" id="billet"><div>
+      <h2>Votre journée de danse</h2>
+      <p class="lieu">Samedi 15 mai 2027, avec les danseurs de Danse avec les stars<br>Espace Albert Camus, 1 rue Maryse Bastié, Bron (Lyon)</p>
+      <ul>
+        <li><b>13h30</b><div><strong>Cours de rumba</strong>Anthony Colette, jusqu'à 14h45</div></li>
+        <li><b>16h30</b><div><strong>Cours de salsa</strong>Christophe Licata, <span style="white-space:nowrap">jusqu'à 17h45</span></div></li>
+        <li><b>20h30</b><div><strong>Soirée spectacle et danse</strong>Table VIP pour vous deux et deux amis, une coupe de champagne chacun</div></li>
+      </ul>
+      <p class="sig">Joyeux Noël&nbsp;!<br>Anne-Sophie, Xavier et Arthur</p>
+    </div></div>
+    <div id="act">
+      <a href="danse.ics">Ajouter à l'agenda</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Espace+Albert+Camus+1+rue+Maryse+Basti%C3%A9+69500+Bron" target="_blank" rel="noopener">Itinéraire</a>
+      <button id="rejouer">Revoir</button>
+    </div>
+  </section>
+
+  <div id="nav"><button aria-label="Précédent"></button><button aria-label="Suivant"></button></div>
+  <div id="barres"></div>
+  <div id="outils">
+    <button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+    <button id="son" aria-label="Couper le son"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" style="display:none" d="m17 9 5 6m0-6-5 6"/></svg></button>
+  </div>
+  <div id="grain" class="fill"></div>
+</main>
+<script src="carte.js"></script>
+</body>
+</html>
