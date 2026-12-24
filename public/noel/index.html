@@ -44,7 +44,11 @@ button,a{font:inherit;color:inherit}
 #feux g:nth-child(2){animation-delay:-.7s}#feux g:nth-child(3){animation-delay:-1.2s}
 @keyframes feu{0%{transform:scale(.1)}60%{transform:scale(1);opacity:1}100%{transform:scale(1.12);opacity:0}}
 #couple{position:absolute;left:50%;overflow:visible;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 74px);height:42cqh;width:100cqw;transform:translateX(-50%);transition:transform .7s steps(9);transform-origin:50% 100%;filter:drop-shadow(0 4px 3px #2b102066)}
-#stage[data-s="6"] #couple{transform:translateX(-50%) translateY(60px) scale(.3)}
+#stage[data-s="7"] #couple{transform:translateX(-50%) translateY(60px) scale(.3)}
+#trio{position:absolute;left:50%;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 66px);height:min(50cqh,96cqw);width:100cqw;transform:translate(-50%,130%);overflow:visible;visibility:hidden;filter:drop-shadow(0 4px 3px #2b102066)}
+#stage[data-s="6"] #trio{visibility:visible;transform:translate(-50%,0);transition:transform .8s .3s steps(10)}
+#couple{transition:transform .7s steps(9),opacity .2s}
+#stage[data-s="6"] #couple{opacity:0}
 .neige{position:absolute;top:-4%;background:#fff;border-radius:46% 54% 50% 50%;animation:tombe linear infinite;pointer-events:none}
 @keyframes tombe{to{transform:translate(6cqw,110cqh) rotate(300deg)}}
 .rideau{position:absolute;top:0;height:100%;width:54%;transition:transform 1.7s steps(20);z-index:8;pointer-events:none;filter:drop-shadow(0 0 5px #2b102088)}
@@ -84,7 +88,7 @@ button,a{font:inherit;color:inherit}
 #barres b{display:block;height:100%;width:100%;background:var(--creme);transform-origin:0;transform:scaleX(0)}
 #nav{position:absolute;inset:0;z-index:16;display:none}
 .ouvert #nav{display:flex}
-#stage[data-s="6"] #nav{display:none}
+#stage[data-s="7"] #nav{display:none}
 #nav button{border:0;background:none;height:100%;width:68%;cursor:pointer}#nav button:first-child{width:32%}
 #outils{position:absolute;z-index:21;right:3cqw;top:calc(max(1.6cqh,env(safe-area-inset-top)) + 11px);display:none;gap:8px}
 .ouvert #outils{display:flex}
@@ -93,7 +97,7 @@ button,a{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--or);outline-offset:-4px}
 
 #suiv{position:absolute;z-index:19;left:5cqw;right:5cqw;bottom:max(12px,env(safe-area-inset-bottom));visibility:hidden;filter:drop-shadow(0 4px 3px #2b102080)}
-#stage:is([data-s="1"],[data-s="2"],[data-s="3"],[data-s="4"],[data-s="5"]) #suiv{visibility:visible;animation:appel 2.6s 2.2s steps(12) infinite}
+#stage:is([data-s="1"],[data-s="2"],[data-s="3"],[data-s="4"],[data-s="5"],[data-s="6"]) #suiv{visibility:visible;animation:appel 2.6s 2.2s steps(12) infinite}
 @keyframes appel{0%,70%,100%{transform:none}80%{transform:scale(1.045) rotate(-1deg)}90%{transform:scale(1.02) rotate(1deg)}}
 #suivant{width:100%;height:66px;border:0;background:var(--or);color:var(--encre);font-weight:900;font-stretch:120%;font-size:28px;display:flex;align-items:center;justify-content:center;gap:14px;cursor:pointer}
 #suivant svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:3.6}
@@ -121,6 +125,7 @@ button,a{font:inherit;color:inherit}
   <div id="ciel" class="fill"></div><div id="nuit" class="fill"></div>
   <svg id="monde" class="fill" viewBox="0 0 390 844" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
   <svg id="couple" viewBox="-150 -292 300 304" aria-hidden="true"></svg>
+  <svg id="trio" viewBox="0 0 390 400" aria-hidden="true"></svg>
   <div class="rideau g"></div><div class="rideau d"></div>
   <div id="neiges"></div>
 
@@ -176,6 +181,11 @@ button,a{font:inherit;color:inherit}
     <div class="p" style="--r:1.5deg"><span>Spectacle, danse et champagne</span></div>
     <div class="p l r" style="--r:-1.5deg"><span>Votre table VIP pour 4</span></div>
     <div class="p h" style="--r:2deg"><span>invitez deux amis&nbsp;!</span></div>
+  </section>
+  <section class="scene">
+    <div class="p h" style="--r:-3deg"><span>Joyeux Noël&nbsp;!</span></div>
+    <div class="p l" style="--r:2deg"><span>De la part de</span></div>
+    <div class="p xl o" style="--r:-3deg"><span style="font-size:calc(var(--u)*11.6)">vos trois<br>enfants</span></div>
   </section>
   <section class="scene" id="fin">
     <div class="p" id="billet"><div>

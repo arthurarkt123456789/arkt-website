@@ -66,7 +66,26 @@ $('#couple').innerHTML=`<ellipse cx="0" cy="3" rx="112" ry="9" fill="#2b1020" op
  <g id="wT"><path class="cut" fill="#e4501b" d="M-17-72C-10-66 10-66 17-72L12-26 15 4H-15L-12-26z"/><path fill="#f5c04a" d="M-13-24H13L14-15H-14z"/>
  <g id="wH"><path class="cut" fill="#b9762f" d="M-22-6C-23-28 23-28 22-6 25 8 24 18 19 24H-19C-24 18-25 8-22-6z"/><path fill="${pw}" d="M-15-8H15C16 12 8 19 0 19-8 19-16 12-15-8z"/><g transform="translate(0 20) scale(1.24) translate(0 -20)"><g class="v"><image href="brigitte.webp" x="-26.6" y="-42" width="53.3" height="66"/></g><g transform="translate(0 -20) scale(1.16)">${bonnet}</g></g></g></g></g>
 <g id="A">${bras('m','I',M,nz,pm)}<g id="FA">${bras('w','I',W,pw,pw)}</g><g id="v1">${flute}</g><g id="v2">${flute}</g></g>`;
-const E={};$$('#couple [id]').forEach(e=>E[e.id]=e);
+$('#trio').innerHTML=`<g transform="translate(195 172)"><g id="b1">
+<path class="cut" fill="#e4501b" d="M-26 6C-56 12-64 34-66 70L-70 300H70L66 70C64 34 56 12 26 6 12 18-12 18-26 6z"/>
+<path fill="#1c2547" d="M-65 62-54 78-43 62-32 78-21 62-10 78 1 62 12 78 23 62 34 78 45 62 56 78 65 62V72L56 88 45 72 34 88 23 72 12 88 1 72-10 88-21 72-32 88-43 72-54 88-66 74z"/>
+<path class="cut" fill="#f0c3a0" d="M-17-14H17V10C8 20-8 20-17 10z"/>
+<g id="t1"><g transform="scale(.8)"><image href="xavier.webp" x="-50.2" y="-126" width="100.4" height="132"/><g transform="translate(0 -98) scale(2.06)">${bonnet}</g></g></g>
+<g transform="translate(44 40)"><g id="k1"><path class="cut" fill="#e4501b" d="M-13 6C-15-14 15-14 13 6L10 -74H-10z"/><g id="q1" transform="translate(0 -72)"><path class="cut" fill="#e4501b" d="M-11 4V-44H11V4C11 12-11 12-11 4z"/><path class="cut" fill="#1c2547" d="M-13-52H13V-40H-13z"/><path class="cut" fill="#f0c3a0" d="M-13-54C-17-70-15-78-15-94-15-101-7-101-7-94V-100C-7-108 1-108 1-100V-98C1-106 9-106 9-98V-92C9-99 16-98 16-91L15-74 22-82C27-87 33-82 29-76L15-54z"/></g></g></g>
+<g transform="translate(0 116) rotate(2)"><path class="cut" fill="#fff4df" d="M-55-14 54-16 56 13-53 15z"/><text text-anchor="middle" y="7" font-family="Brush,cursive" font-size="22" fill="#a4151c">Xavier</text></g></g></g><g transform="translate(94 268)"><g id="b0">
+<path class="cut" fill="#154534" d="M-26 6C-56 12-64 34-66 70L-70 300H70L66 70C64 34 56 12 26 6 12 18-12 18-26 6z"/>
+<path fill="#fff4df" d="M-65 62-54 78-43 62-32 78-21 62-10 78 1 62 12 78 23 62 34 78 45 62 56 78 65 62V72L56 88 45 72 34 88 23 72 12 88 1 72-10 88-21 72-32 88-43 72-54 88-66 74z"/>
+<path class="cut" fill="#f0c3a0" d="M-17-14H17V10C8 20-8 20-17 10z"/>
+<g id="t0"><g transform="scale(.8)"><image href="anne-sophie.webp" x="-53.8" y="-126" width="107.6" height="132"/><g transform="translate(0 -98) scale(2.20)">${bonnet}</g></g></g>
+<g transform="translate(-44 40)"><g id="k0"><path class="cut" fill="#154534" d="M-13 6C-15-14 15-14 13 6L10 -74H-10z"/><g id="q0" transform="translate(0 -72)"><path class="cut" fill="#154534" d="M-11 4V-44H11V4C11 12-11 12-11 4z"/><path class="cut" fill="#fff4df" d="M-13-52H13V-40H-13z"/><path class="cut" fill="#f0c3a0" d="M-13-54C-17-70-15-78-15-94-15-101-7-101-7-94V-100C-7-108 1-108 1-100V-98C1-106 9-106 9-98V-92C9-99 16-98 16-91L15-74 22-82C27-87 33-82 29-76L15-54z"/></g></g></g>
+<g transform="translate(0 116) rotate(-3)"><path class="cut" fill="#fff4df" d="M-55-14 54-16 56 13-53 15z"/><text text-anchor="middle" y="7" font-family="Brush,cursive" font-size="22" fill="#a4151c">Anne-Sophie</text></g></g></g><g transform="translate(298 268)"><g id="b2">
+<path class="cut" fill="#1c2547" d="M-26 6C-56 12-64 34-66 70L-70 300H70L66 70C64 34 56 12 26 6 12 18-12 18-26 6z"/>
+<path fill="#f5c04a" d="M-65 62-54 78-43 62-32 78-21 62-10 78 1 62 12 78 23 62 34 78 45 62 56 78 65 62V72L56 88 45 72 34 88 23 72 12 88 1 72-10 88-21 72-32 88-43 72-54 88-66 74z"/>
+<path class="cut" fill="#f0c3a0" d="M-17-14H17V10C8 20-8 20-17 10z"/>
+<g id="t2"><g transform="scale(.8)"><image href="arthur.webp" x="-44.8" y="-126" width="89.5" height="132"/><g transform="translate(0 -98) scale(1.83)">${bonnet}</g></g></g>
+<g transform="translate(44 40)"><g id="k2"><path class="cut" fill="#1c2547" d="M-13 6C-15-14 15-14 13 6L10 -74H-10z"/><g id="q2" transform="translate(0 -72)"><path class="cut" fill="#1c2547" d="M-11 4V-44H11V4C11 12-11 12-11 4z"/><path class="cut" fill="#f5c04a" d="M-13-52H13V-40H-13z"/><path class="cut" fill="#f0c3a0" d="M-13-54C-17-70-15-78-15-94-15-101-7-101-7-94V-100C-7-108 1-108 1-100V-98C1-106 9-106 9-98V-92C9-99 16-98 16-91L15-74 22-82C27-87 33-82 29-76L15-54z"/></g></g></g>
+<g transform="translate(0 116) rotate(3)"><path class="cut" fill="#fff4df" d="M-55-14 54-16 56 13-53 15z"/><text text-anchor="middle" y="7" font-family="Brush,cursive" font-size="22" fill="#a4151c">Arthur</text></g></g></g>`;
+const E={};$$('#couple [id],#trio [id]').forEach(e=>E[e.id]=e);
 const T=(id,s)=>E[id].setAttribute('transform',s),deg=a=>a*180/PI,f1=n=>n.toFixed(1);
 function ik(ax,ay,tx,ty,l1,l2,b){
   let dx=tx-ax,dy=ty-ay,d=max(12,min(hypot(dx,dy),l1+l2-.5)),a=atan2(dy,dx);
@@ -103,7 +122,10 @@ function pose(s,b){
     Object.assign(m,{x:-31+k*13,y:-104+abs(k)*4,lean:k*6,tilt:k*6+6,fL:pas(-46+k*8,p,6),fR:pas(-18+k*8,p+PI,6),hI:[34+k*13,-124],hO:[-112+k*8,-176-k*28,1]});
     Object.assign(w,{x:36+k*13,y:-97+abs(k)*4,lean:k*7,tilt:k*6-7,fL:pas(24+k*8,p+PI,6),fR:pas(50+k*8,p,6),hI:[-20+k*15,-176],hO:[116+k*6,-176+k*28,1]});fl=-k*12}
   m.y-=8;w.y-=7;return{m,w,spin,fl,verres}}
-function dessine(s,b){
+function trio(b){for(let i=0;i<3;i++){const p=b*PI+i*1.3;
+  T('b'+i,`translate(0 ${f1(-abs(sin(p/2))*7)}) rotate(${f1(sin(p/2)*1.5)})`);T('t'+i,`rotate(${f1(sin(p/2+.6)*5)})`);
+  T('k'+i,`rotate(${[-20,16,20][i]})`);T('q'+i,`translate(0 -72) rotate(${f1([10,-6,-10][i]+sin(p)*20)})`)}}
+function dessine(s,b){if(s==6)return trio(b);
   const{m,w,spin,fl,verres}=pose(s,b);
   let c=cos(spin);c=(c<0?-1:1)*max(.24,abs(c));
   const tr=`translate(${f1(w.x)} 0) scale(${c.toFixed(3)} 1) translate(${f1(-w.x)} 0)`;
@@ -142,9 +164,9 @@ function lanceSon(){try{if(!ctx){graphe(new(window.AudioContext||window.webkitAu
 
 /* déroulé */
 const scenes=$$('.scene'),barres=$('#barres');
-barres.innerHTML='<i><b></b></i>'.repeat(6);const bs=[...barres.querySelectorAll('b')];
+barres.innerHTML='<i><b></b></i>'.repeat(7);const bs=[...barres.querySelectorAll('b')];
 let s=0,arret=false,avant=performance.now(),horloge=0,img=-1;
-function va(n){s=max(1,min(6,n));stage.dataset.s=s;$('#couple').classList.toggle('fini',s==6);scenes.forEach((e,i)=>e.classList.toggle('on',i==s-1));bs.forEach((b,i)=>b.style.transform=`scaleX(${i<s?1:0})`)}
+function va(n){s=max(1,min(7,n));stage.dataset.s=s;$('#couple').classList.toggle('fini',s==7);scenes.forEach((e,i)=>e.classList.toggle('on',i==s-1));bs.forEach((b,i)=>b.style.transform=`scaleX(${i<s?1:0})`)}
 $('#cadeau').onclick=()=>{if(s)return;lanceSon();$('#cadeau').classList.add('parti');stage.classList.add('ouvert');
   if(!calme)for(let i=0;i<46;i++){const c=document.createElement('i'),t=8+rnd()*12;c.className='conf';c.style.cssText=`width:${t}px;height:${t*(.5+rnd())}px;background:${['#f5c04a','#e4501b','#fff4df','#1c2547','#c4252b'][i%5]};--x:${(rnd()-.5)*115}cqw;--y:${-60+rnd()*95}cqh;--a:${rnd()*900-450}deg`;stage.append(c);setTimeout(()=>c.remove(),2300)}
   s=.5;setTimeout(()=>va(1),1300)};
